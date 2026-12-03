@@ -261,8 +261,8 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
     g('pod').textContent = p >= 82 ? 'POD SEALED' : p >= 80 ? 'POD · 2 ABOARD' : 'BEES FEED · 2 TRACES';
     // ending
     show('reachship', p >= 103); show('plume', p >= 108);
-    // Triage tags, shown in the aft section as the text assigns them (Robert, 2026-11-21).
-    // The two survivors take the gel row's place once they are aboard the pod (Robert, 2026-11-21).
+    // Triage tags, shown in the aft section as the text assigns them (the author, 2026-11-21).
+    // The two survivors take the gel row's place once they are aboard the pod (the author, 2026-11-21).
     show('pod-row', p >= 80); g('pod-val').textContent = p >= 104 ? 'IN THE NET' : p >= 82 ? 'SEALED · 2' : '2 ABOARD';
     show('triage', p >= 43 && p < 109); show('tr-dead', p >= 43); show('tr-capt', p >= 54); show('tr-red', p >= 78); show('tr-t2', p >= 79);
     svg.classList.toggle('whiteout', p >= 109 && p < 111); svg.classList.toggle('off', p >= 111);

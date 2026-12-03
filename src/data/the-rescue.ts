@@ -1,5 +1,5 @@
 // Chapter Four, "The Rescue", of The Jovian Crisis: approved by Robert Hasleton (2026-11-21) as the site's
-// one public excerpt. Robert's prose, unedited. Paragraph start times (seconds) match /audio/read/the-rescue.mp3.
+// one public excerpt. The author's prose, unedited. Paragraph start times (seconds) match /audio/read/the-rescue.mp3.
 export const PARAS: string[] = [
 "Kade’s breath filled the helmet, close and warm, scraping faintly against the mic pickup before the fan pulled it away. The fan held a steady, low hum he’d heard a thousand times. Underneath, his pulse hammered through the bone behind his ear, a rhythm his body had built without his permission. Carrie’s <a class=\"gl\" href=\"/wiki/glossary/#pressors\">pressors</a> doing exactly what she’d promised, an elevated baseline running hot before he’d done anything to earn it.",
 "He pushed off, and the stars ahead held perfectly still, hard points of light with no atmosphere to soften them. He drifted at a fixed, unhurried velocity, the sled’s tether running taut off his hip, a physical line he could feel tugging with every small correction Dustin made behind him.",

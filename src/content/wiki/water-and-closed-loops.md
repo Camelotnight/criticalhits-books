@@ -10,7 +10,7 @@ infobox:
   - ["Cooper’s Reach", "Catalytic oxidation, vacuum distillation, silver ions"]
   - ["Taste", "Flat, faintly metallic"]
 related: ["minerva-station", "daily-life", "heat", "the-belt"]
-sources: ["Minerva Station §2 (atmosphere & life support), §3", "The Cooper’s Reach dossier (hydrological recovery)", "SOL System Habitability §2.2–2.3", "Robert, 2026-11-19 (research account)"]
+sources: ["Minerva Station §2 (atmosphere & life support), §3", "The Cooper’s Reach dossier (hydrological recovery)", "SOL System Habitability §2.2–2.3", "The author, 2026-11-19 (research account)"]
 ---
 
 In the outer system nothing is thrown away. Air, water and nutrients run in **closed loops**, recovered and cleaned and used again. The standard for any serious habitat is the **99.9 percent loop**: lose no more than one part in a thousand per cycle.

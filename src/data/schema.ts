@@ -1,5 +1,5 @@
 // schema.org structured data (JSON-LD) for the home page and /book/. Values come from src/config.ts.
-import { ASIN, AMAZON_URL, KINDLE_PRICE, PREORDER, RELEASE_ISO } from '../config';
+import { ASIN, AMAZON_URL, COVER_ARTIST, KINDLE_PRICE, PREORDER, RELEASE_ISO } from '../config';
 
 export const personSchema = (site: URL) => ({
   '@context': 'https://schema.org',
@@ -15,6 +15,7 @@ export const bookSchema = (site: URL, image: string) => ({
   url: new URL('/book/', site).href,
   image,
   author: { '@type': 'Person', name: 'Robert Hasleton', url: new URL('/about/', site).href },
+  illustrator: { '@type': 'Person', name: COVER_ARTIST },
   isPartOf: { '@type': 'BookSeries', name: 'The Capa Incident' },
   position: 1,
   bookFormat: 'https://schema.org/EBook',
