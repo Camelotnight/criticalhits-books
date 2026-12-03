@@ -46,8 +46,8 @@ export const shipItems: ExplorerItem[] = [
     title: 'Oversized helium-3/deuterium torch',
     html: `
       <dl>
-        <dt>Routine cruise</dt><dd>0.2–0.5 g</dd>
-        <dt>Emergency burns</dt><dd>1.2–1.5 g and up</dd>
+        <dt>Routine cruise</dt><dd>0.2–0.5 gravity</dd>
+        <dt>Emergency burns</dt><dd>1.2–1.5 gravity and up</dd>
       </dl>
       <p>More engine than a cutter this size should carry, and too non-standard to clear port certification.</p>`,
   },

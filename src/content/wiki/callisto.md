@@ -8,7 +8,7 @@ infobox:
   - ["Orbit", "1.88 million km from Jupiter"]
   - ["Surface dose", "about 0.01 rem a day"]
   - ["Role", "USN capital at Jupiter; refineries"]
-  - ["City", "Skuld City, 0.8 gee on a 9° cant"]
+  - ["City", "Skuld City, 0.8 gravity on a 9° cant"]
   - ["Registry", "Jovian Claim Registry"]
   - ["Orbital port", "Hell One (Callisto Logistics Node One)"]
 related: ["jovian-leasehold", "helium-3", "jovian-system", "spin-gravity", "qern"]
@@ -27,7 +27,7 @@ Callisto is also on the rim of Jupiter’s gravity well, the cheapest place to l
 
 ## Skuld City
 
-Built into a ninety-kilometer impact crater, **Skuld City** is a ring that turns inside a **cowl**: a fixed shell of insulation built into the crater wall that the ring never touches. The ring spins to give eight-tenths of a gee. Callisto has gravity of its own, though, so “down” on the ring tips nine degrees off the floor. Water falling from a tap curves. Newcomers walk the ring in a lean. Most need three or four days before they stop leaning the wrong way.
+Built into a ninety-kilometer impact crater, **Skuld City** is a ring that turns inside a **cowl**: a fixed shell of insulation built into the crater wall that the ring never touches. The ring spins to give 0.8 gravity. Callisto has gravity of its own, though, so “down” on the ring tips nine degrees off the floor. Water falling from a tap curves. Newcomers walk the ring in a lean. Most need three or four days before they stop leaning the wrong way.
 
 - A pod ride from the hub at the spin axis down to the rim takes about ninety seconds.
 - The **Skuld Maglev** runs in the vacuum gap between ring and cowl.

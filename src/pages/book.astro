@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cover from '../components/Cover.astro';
+import CoverZoom from '../components/CoverZoom.astro';
 import { AMAZON_URL, AMAZON_LABEL, AMAZON_INTL, FORMATS_LINE, RELEASE, RELEASE_ISO, isPlaceholder } from '../config';
 import { getImage } from 'astro:assets';
 import coverSrc from '../assets/cover.jpg';
@@ -13,7 +13,7 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
   <section class="section">
     <div class="wrap grid">
       <div class="side">
-        <Cover width={340} />
+        <CoverZoom width={340} />
         <dl class="facts">
           <dt>Series</dt><dd>The Capa Incident, Book One</dd>
           <dt>Release</dt><dd><time datetime={RELEASE_ISO}>{RELEASE}</time></dd>

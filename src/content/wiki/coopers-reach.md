@@ -9,7 +9,7 @@ infobox:
   - ["Registry", "Ceres"]
   - ["Captain", "Kade Holloway"]
   - ["Charter", "Civilian search and rescue"]
-  - ["Spin ring", "16 m, ~8.3 RPM, 0.6 gee"]
+  - ["Spin ring", "16 m, ~8.3 RPM, 0.6 gravity"]
   - ["Weapons", "None"]
 related: ["search-and-rescue", "spin-gravity", "caretaker", "fusion-torch", "daily-life"]
 sources: ["The Cooper’s Reach dossier", "src/data/ship.ts (canon-checked)", "LEX-26", "Store blurb S1", "Act 1 CH 01"]
@@ -25,7 +25,7 @@ She is overbuilt for her size. Her fusion torch is more engine than a cutter sho
 
 ## Aboard
 
-- A **spin ring** sixteen meters across at six-tenths of a gee holds the galley, the crew’s quarters and a four-bed medbay. Its worn bearing chirps once every 7.2 seconds. See [Spin gravity](/wiki/spin-gravity/).
+- A **spin ring** sixteen meters across at 0.6 gravity holds the galley, the crew’s quarters and a four-bed medbay. Its worn bearing chirps once every 7.2 seconds. See [Spin gravity](/wiki/spin-gravity/).
 - The **command deck** sits outside the ring, unspun.
 - **The Pelt**, her layered armor, catches debris before it reaches the hull.
 - **The Curtain**, her droplet radiators, deploys in the shadow of her tapered stern. See [Heat](/wiki/heat/).

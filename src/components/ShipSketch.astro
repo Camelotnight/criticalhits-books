@@ -1,6 +1,6 @@
 ---
 // The Ship page's figure: an impression drawing of Cooper's Reach (side view and top view on a faint grid,
-// with stencilled dimension marks), beside an index of its nine systems and each system's detail text.
+// with dimension marks in Capa Display), beside an index of its nine systems and each system's detail text.
 // A sketch, not a deck plan (ruled 2026-12-03). The drag-to-turn 3D model (ShipModel.astro and
 // src/scripts/ship-model.js) is kept in the repo, unused, so it can come back.
 import { shipItems } from '../data/ship';
@@ -83,8 +83,8 @@ const gridLines = [
   .ln { fill: none; stroke: var(--limb); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
   .ln2 { fill: none; stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
   .dim { fill: none; stroke: var(--gold); stroke-width: 1; }
-  /* draught-mark numerals: the only stencil on the drawing */
-  .mark { font-family: var(--font-stencil); font-weight: 500; font-size: 30px; fill: var(--gold); letter-spacing: 0.06em; }
+  /* the measurements, in Capa Display at its one weight (never synthesised bold) */
+  .mark { font-family: var(--font-capa); font-weight: 400; font-synthesis: none; font-size: 30px; fill: var(--gold); letter-spacing: 0.06em; }
   .lbl { font-family: var(--font-body); font-size: 17px; fill: var(--cream); }
   figcaption { font-size: 15px; margin-top: 12px; max-width: 62ch; }
 

@@ -1,0 +1,63 @@
+---
+// The cover as a button that opens it full size (1200 x 1855) in a native dialog over a dimmed page.
+// Esc, the Close button and a click outside the image close it; focus returns to the cover; the page
+// behind does not scroll; reduced motion skips the opening animation. Used on the landing page and The Book.
+import Cover from './Cover.astro';
+import { COVER_ALT } from '../config';
+
+interface Props {
+  width?: number;
+  eager?: boolean;
+}
+const { width = 400, eager = false } = Astro.props;
+---
+<button type="button" class="cover-open" aria-haspopup="dialog" aria-controls="cover-dialog" data-cover-open>
+  <Cover width={width} eager={eager} />
+</button>
+<dialog class="cover-dialog" id="cover-dialog" aria-label="The cover, full size" data-cover-dialog>
+  <img src="/images/cover-large.jpg" width="1200" height="1855" alt={COVER_ALT} loading="lazy" decoding="async" />
+  <form method="dialog"><button class="btn cover-close" type="submit">Close</button></form>
+</dialog>
+<script>
+  const opener = document.querySelector<HTMLButtonElement>('[data-cover-open]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-cover-dialog]');
+  if (opener && dialog && typeof dialog.showModal === 'function') {
+    opener.addEventListener('click', () => {
+      document.documentElement.classList.add('cover-lock');
+      dialog.showModal();
+      dialog.querySelector<HTMLButtonElement>('.cover-close')?.focus();
+    });
+    // A click anywhere but the image or the Close button closes it.
+    dialog.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (!t.closest('img, .cover-close')) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.classList.remove('cover-lock');
+      opener.focus();
+    });
+  }
+</script>
+
+<style>
+  .cover-open { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; }
+
+  /* the full-size view */
+  :global(html.cover-lock) { overflow: hidden; }
+  .cover-dialog {
+    width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+    margin: 0; padding: 16px; border: 0; background: transparent;
+    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  }
+  .cover-dialog[open] { display: flex; animation: cover-in 0.2s ease-out; }
+  .cover-dialog::backdrop { background: rgba(10, 13, 19, 0.86); }
+  .cover-dialog img {
+    display: block; width: auto; height: auto;
+    max-width: calc(100vw - 32px); max-height: calc(100dvh - 92px);
+    object-fit: contain; cursor: default;
+  }
+  .cover-dialog form { margin: 0; }
+  .cover-close { background: var(--void); }
+  @keyframes cover-in { from { opacity: 0; transform: scale(0.98); } }
+  @media (prefers-reduced-motion: reduce) { .cover-dialog[open] { animation: none; } }
+</style>

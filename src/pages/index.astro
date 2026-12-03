@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Cover from '../components/Cover.astro';
+import CoverZoom from '../components/CoverZoom.astro';
 import SignUp from '../components/SignUp.astro';
-import { AMAZON_URL, AMAZON_LABEL, FORMATS, RELEASE, TAGLINE, SIGNUP_CTA, COVER_ALT } from '../config';
+import { AMAZON_URL, AMAZON_LABEL, FORMATS, RELEASE, TAGLINE, SIGNUP_CTA } from '../config';
 import { getImage } from 'astro:assets';
 import coverSrc from '../assets/cover.jpg';
 import { bookSchema, personSchema } from '../data/schema';
@@ -12,9 +12,7 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
 <Base title="Home" description={`${TAGLINE} The Jovian Crisis, Book One of The Capa Incident, by Robert Hasleton. ${RELEASE}.`} jsonLd={jsonLd} planetFooter>
   <section class="wrap hero">
     <div class="hero-cover">
-      <button type="button" class="cover-open" aria-haspopup="dialog" aria-controls="cover-dialog" data-cover-open>
-        <Cover width={400} eager />
-      </button>
+      <CoverZoom width={400} eager />
     </div>
     <div class="hero-text">
       <h1>The Jovian Crisis</h1>
@@ -48,31 +46,6 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
     <path d="M0,10 Q520,22 1000,90" fill="none" stroke="#EFEEE0" stroke-opacity=".22" stroke-width="10" vector-effect="non-scaling-stroke" />
     <path d="M0,10 Q520,22 1000,90" fill="none" stroke="#EFEEE0" stroke-width="2.5" vector-effect="non-scaling-stroke" />
   </svg>
-  <!-- The cover, full size (1200 x 1855), over a dimmed page -->
-  <dialog class="cover-dialog" id="cover-dialog" aria-label="The cover, full size" data-cover-dialog>
-    <img src="/images/cover-large.jpg" width="1200" height="1855" alt={COVER_ALT} loading="lazy" decoding="async" />
-    <form method="dialog"><button class="btn cover-close" type="submit">Close</button></form>
-  </dialog>
-  <script>
-    const opener = document.querySelector<HTMLButtonElement>('[data-cover-open]');
-    const dialog = document.querySelector<HTMLDialogElement>('[data-cover-dialog]');
-    if (opener && dialog && typeof dialog.showModal === 'function') {
-      opener.addEventListener('click', () => {
-        document.documentElement.classList.add('cover-lock');
-        dialog.showModal();
-        dialog.querySelector<HTMLButtonElement>('.cover-close')?.focus();
-      });
-      // A click anywhere but the image or the Close button closes it.
-      dialog.addEventListener('click', (e) => {
-        const t = e.target as HTMLElement;
-        if (!t.closest('img, .cover-close')) dialog.close();
-      });
-      dialog.addEventListener('close', () => {
-        document.documentElement.classList.remove('cover-lock');
-        opener.focus();
-      });
-    }
-  </script>
 
   <div class="planet">
     <div class="wrap arc">
@@ -85,26 +58,6 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
   .hero { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 64px; align-items: start; padding-top: 40px; padding-bottom: 32px; }
   /* the whole cover, never cropped or recoloured */
   .hero-cover :global(img) { width: 100%; height: auto; box-shadow: none; border-radius: 0; }
-  .cover-open { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; }
-
-  /* the full-size view */
-  :global(html.cover-lock) { overflow: hidden; }
-  .cover-dialog {
-    width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
-    margin: 0; padding: 16px; border: 0; background: transparent;
-    display: none; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-  }
-  .cover-dialog[open] { display: flex; animation: cover-in 0.2s ease-out; }
-  .cover-dialog::backdrop { background: rgba(10, 13, 19, 0.86); }
-  .cover-dialog img {
-    display: block; width: auto; height: auto;
-    max-width: calc(100vw - 32px); max-height: calc(100dvh - 92px);
-    object-fit: contain; cursor: default;
-  }
-  .cover-dialog form { margin: 0; }
-  .cover-close { background: var(--void); }
-  @keyframes cover-in { from { opacity: 0; transform: scale(0.98); } }
-  @media (prefers-reduced-motion: reduce) { .cover-dialog[open] { animation: none; } }
   .hero-text p { max-width: 62ch; }
   .hero-text h1 { margin: 0; }
   .series { font-size: 1.125rem; color: var(--cream); margin: 14px 0 30px; }

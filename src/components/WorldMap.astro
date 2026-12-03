@@ -149,17 +149,16 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
           <button type="button" data-unit="lb" aria-pressed="true">lb</button><button type="button" data-unit="kg" aria-pressed="false">kg</button>
         </div>
       </div>
-      <ol class="wg-list" id="wglist" aria-label="Minerva, from the axis to the skin"></ol>
+      <ol class="wg-list" id="wglist" aria-label="Minerva, from the axis to the rim"></ol>
       <p class="wg-spin">Minerva spins for its gravity: the farther you ride from the axis, the heavier you get.</p>
       <p class="sr-only" id="wgsay" aria-live="polite"></p>
     </section>
 
     <figure class="drawing" id="drawing">
       <div class="canvas" id="canvas">
-        <div class="hud" aria-hidden="true"><span class="field" id="field"></span><span class="lag">Light, L4 to Jupiter · 43 min</span></div>
+        <div class="hud" aria-hidden="true"><span class="field" id="field"></span></div>
           <!-- 02 LEADING TROJANS -->
           <svg class="layer" data-layer="1" viewBox="0 0 800 560" aria-hidden="true">
-            <g id="swarm"></g>
             <!-- Minerva, Hercules I and Hercules II: an equal-sided triangle, ~50,000 km a side (the author, 2026-11-20) -->
             <g class="corr"><path d="M240 370 L352 178"/><path d="M246 380 L424 380"/><path d="M372 178 L484 360"/></g>
             <text class="lbl-c" transform="translate(282 268) rotate(-60)" text-anchor="middle">~50,000 KM</text>
@@ -179,7 +178,6 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
             <g stroke="#a59b88" fill="none" stroke-width="1.2"><path d="M700 92h80M772 86l8 6-8 6"/><path d="M700 520l70 0M762 514l8 6-8 6"/></g>
             <text x="780" y="80" text-anchor="end" class="lbl-s">JUPITER · 5.2 AU</text>
             <text x="780" y="508" text-anchor="end" class="lbl-s">SUN · INNER SYSTEM</text>
-            <text x="24" y="534" class="lbl-s">EQUAL SIDES · POSITIONS STYLIZED</text>
           </svg>
           <!-- 03 THE CORRIDOR -->
           <svg class="layer" data-layer="2" viewBox="0 0 800 560" aria-hidden="true">
@@ -210,7 +208,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
             <rect x="331" y="454" width="12" height="12" fill="none" stroke="#f1c485" transform="rotate(45 337 460)"/>
             <line class="burn" x1="348" y1="460" x2="392" y2="460"/>
             <text x="318" y="486" class="lbl-a" style="font-size:10.5px">IGNITION</text>
-            <text x="318" y="442" class="lbl-a" style="font-size:10.5px">90 S · 1.2 GEE</text>
+            <text x="318" y="442" class="lbl-a" style="font-size:10.5px">90 S · 1.2 GRAVITY</text>
             <path class="corr" d="M392 460 L500 460"/>
             <text x="398" y="486" class="lbl-c">COAST · ~14 H</text>
             <text x="250" y="552" class="lbl-c">CORRIDOR · ~50,000 KM</text>
@@ -234,7 +232,6 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
             <g stroke="#f1c485" stroke-opacity=".6" fill="none"><path d="M790 236 L712 330" stroke-dasharray="4 4"/><path d="M712 318l0 12 11 -4"/></g>
             <g fill="#f1c485" fill-opacity=".8"><circle cx="764" cy="268" r="3"/><circle cx="751" cy="284" r="3"/><circle cx="738" cy="300" r="3"/></g>
             <text x="780" y="222" text-anchor="end" class="lbl-s" style="fill:#b98a4d">VENUS FEEDSTOCK CONVOY</text>
-            <text x="780" y="52" text-anchor="end" class="lbl-s">EQUAL SIDES, ~50,000 KM EACH · NOT TO SCALE</text>
             <text x="780" y="68" text-anchor="end" class="lbl-s">HERCULES IS FAR LARGER THAN MINERVA</text>
           </svg>
 
@@ -247,7 +244,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
             <circle cx="290" cy="380" r="200" fill="url(#callistoShade)"/>
             <g id="craters"></g>
             <text x="150" y="520" class="lbl-s" style="fill:#c3b8a3">CALLISTO · GREEN ZONE</text>
-            <text x="150" y="536" class="lbl-s">ABOUT 0.01 REM A DAY · 1/8 GEE AT THE SURFACE</text>
+            <text x="150" y="536" class="lbl-s">ABOUT 0.01 REM A DAY · 1/8 GRAVITY AT THE SURFACE</text>
             <!-- Skuld City, foreshortened on the limb -->
             <g transform="rotate(-35 395 262)">
               <ellipse cx="395" cy="262" rx="30" ry="13" fill="#1b1d21" stroke="#7d6c5a"/>
@@ -277,13 +274,11 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
             <text x="780" y="96" text-anchor="end" class="lbl-s" style="fill:#b98a4d">SCOOP SHIPS · UP FROM THE DIVE</text>
             <g stroke="#a59b88" fill="none" stroke-width="1.2"><path d="M700 58h80M772 52l8 6-8 6"/></g>
             <text x="694" y="62" text-anchor="end" class="lbl-s">JUPITER · 1.88 MILLION KM</text>
-            <text x="780" y="548" text-anchor="end" class="lbl-s">POSITIONS AND SIZES STYLIZED</text>
           </svg>
 
           <!-- 07 PATROCLUS -->
           <svg class="layer" data-layer="6" viewBox="0 0 800 560" aria-hidden="true">
             <defs><linearGradient id="wilds" x1="0" x2="1"><stop offset="0" stop-color="#171d29" stop-opacity="0"/><stop offset="1" stop-color="#05070a" stop-opacity=".95"/></linearGradient></defs>
-            <g id="swarm5"></g>
             <rect x="640" y="0" width="160" height="560" fill="url(#wilds)"/>
             <text transform="translate(778 300) rotate(90)" text-anchor="middle" class="lbl" style="letter-spacing:.4em">THE WILDS</text>
             <ellipse cx="430" cy="276" rx="150" ry="44" transform="rotate(-12 430 276)" fill="none" stroke="#4d4f52" stroke-dasharray="3 6"/>
@@ -314,7 +309,6 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
             <g stroke="#a59b88" fill="none" stroke-width="1.2"><path d="M100 58h-80M28 52l-8 6 8 6"/><path d="M560 58h80M632 52l8 6-8 6"/></g>
             <text x="106" y="62" class="lbl-s">JUPITER · 5.2 AU</text>
             <text x="554" y="62" text-anchor="end" class="lbl-s">SATURN · THE OUTER SYSTEM</text>
-            <text x="24" y="534" class="lbl-s">POSITIONS AND SIZES STYLIZED</text>
           </svg>
         <div id="hots"></div>
       </div>
@@ -358,7 +352,6 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 </div>
 
 <style is:global>
-@keyframes wm-hexout{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes wm-ping{0%{box-shadow:0 0 0 2px rgba(241,196,133,.45)}100%{box-shadow:0 0 0 14px rgba(241,196,133,0)}}
 @keyframes wm-tape{to{transform:translateX(-50%)}}
 @keyframes wm-blink{50%{opacity:.25}}
@@ -370,6 +363,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 @keyframes wm-fall{to{stroke-dashoffset:-18}}
 @keyframes wm-climb{to{transform:translate(-10px,14px)}}
 @keyframes wm-in{from{opacity:0}}
+@keyframes wm-pulse{0%{box-shadow:0 0 0 0 rgba(241,196,133,.7)}70%{box-shadow:0 0 0 9px rgba(241,196,133,0)}100%{box-shadow:0 0 0 0 rgba(241,196,133,0)}}
 
 .wm{
   /* ---- Layout. First view: the title, sentence, places and radio on the left, the map on the right. ---- */
@@ -392,10 +386,12 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 
   /* ---- The place list ---- */
   .wm-places{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
-  .wm-places li{border-bottom:1px solid var(--rule);padding:14px 0 15px;transition:padding .15s,border-color .15s}
+  .wm-places li{position:relative;border-bottom:1px solid var(--rule);padding:14px 0 15px}
   .wm-places a{font-size:19px}
   .wm-places span{display:block;font-size:15px;line-height:1.4;margin-top:4px}
-  .wm-places li.hov{box-shadow:inset 3px 0 0 var(--gold);padding-left:12px}
+  /* hover and focus change colour only; the gold bar sits in the gutter and takes no space */
+  .wm-places li::before{content:'';position:absolute;left:-14px;top:14px;bottom:15px;width:3px;background:var(--gold);opacity:0;transition:opacity .15s}
+  .wm-places li.hov::before{opacity:1}
 
   /* ---- The map ---- */
   .wm-map{margin:0;display:flex;flex-direction:column;align-items:flex-end}
@@ -442,12 +438,12 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .layer.on{opacity:1;visibility:visible;transition:transform .65s cubic-bezier(.3,.1,.2,1),opacity .5s ease .1s,visibility 0s}
   .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:1rem;padding:.6rem .8rem;font-size:13px;pointer-events:none;z-index:3}
   .hud .field{color:var(--gold)}
-  .hud .lag{color:var(--cream);text-align:right}
   .hot{position:absolute;z-index:2;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}
   .hot::before{content:'';position:absolute;inset:9px;border-radius:50%;border:1.5px solid var(--limb);box-shadow:0 0 0 4px rgba(239,238,224,.12)}
   .hot[aria-pressed="true"]::before{border-color:var(--gold);box-shadow:0 0 0 5px rgba(241,196,133,.22);animation:wm-ping 2.4s ease-out infinite}
-  .hot .tip{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);white-space:nowrap;background:var(--void);border:1px solid var(--line-strong);font-size:13px;padding:.1rem .4rem;opacity:0;pointer-events:none;transition:opacity .15s;color:var(--limb)}
-  .hot:hover .tip{opacity:1}
+  .hot.hov::before{border-color:var(--gold)}
+  .items button.hov{border-color:var(--limb);color:var(--limb)}
+  .hud .field.hov{color:var(--limb)}
   .lbl{fill:#c3b8a3;font-size:12px;letter-spacing:.14em}
   .lbl-s{fill:#a59b88;font-size:10.5px;letter-spacing:.12em}
   .lbl-a{fill:#f1c485;font-size:12px;letter-spacing:.16em}
@@ -540,19 +536,28 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   /* ---- The radio ---- */
   .traffic{font-family:var(--font-body)}
   .tr-dock{display:none}
+  /* the phone's one line: calls crossfade in place */
+  .tr-last{display:block;position:relative;height:1.3em}
+  .tr-last span{position:absolute;inset:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .5s ease}
+  .tr-last span.in,.tr-last span.out{opacity:0}
   .tr-title{margin:0;display:flex;align-items:center;gap:9px;font-weight:600;font-size:17px;color:var(--limb)}
-  .live{flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold);animation:wm-blink 2s steps(2) infinite}
+  .live{flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+  .live.pulse{animation:wm-pulse 1s ease-out}
   .tr-lag{margin:2px 0 0 16px;font-size:14px;color:var(--cream)}
-  .tr-lag[hidden]{display:none}
-  .tr-log{list-style:none;margin:12px 0 0;padding:0;height:15rem;overflow-y:auto;display:flex;flex-direction:column;gap:0;scrollbar-width:thin}
-  .tr-log li{font-size:15px;line-height:1.5;color:var(--cream);padding:8px 0;border-top:1px solid var(--rule);animation:wm-fadein .5s ease}
+  .tr-lag.off{visibility:hidden}
+  /* a fixed window: its height never changes and it never scrolls; the newest call sits at the foot */
+  .tr-log{list-style:none;margin:12px 0 0;padding:0;height:15rem;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  .tr-log li{flex:none;font-size:15px;line-height:1.5;color:var(--cream);padding:8px 0;border-top:1px solid var(--rule);transition:transform .4s cubic-bezier(.25,.7,.25,1),opacity .4s ease}
+  .tr-log li.gone{opacity:0}
+  .tr-log li.fade{animation:wm-in .5s ease}
+  .tr-log li .rest{visibility:hidden}
   .tr-log li:last-child{box-shadow:inset 2px 0 0 var(--gold);padding-left:8px}
   .tr-log li .ts{color:var(--limb);font-variant-numeric:tabular-nums;margin-right:.45rem}
   .tr-log li .cs{color:var(--limb);margin-right:.3rem;font-weight:600}
   .tr-log li .cs a{color:inherit;text-decoration:underline;text-decoration-color:var(--gold)}
   .tr-log li.reach .cs,.tr-log li.reach .cs a{color:var(--gold)}
   .tr-log li .ship{font-style:italic}
-  .tr-log li .hex{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px;letter-spacing:.06em;color:var(--cream);word-spacing:.2em;display:block;margin-top:.1rem;animation:wm-hexout .9s steps(24,end) both}
+  .tr-log li .hex{font-family:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;font-size:13px;letter-spacing:.06em;color:var(--cream);word-spacing:.2em;display:block;margin-top:.1rem}
   .tr-log li .gloss{display:block;margin-top:.15rem;font-size:14px;color:var(--cream)}
   .tr-log li .lagtag{display:inline-block;margin-right:.35rem;padding:0 .3rem;border:1px solid var(--rule);font-size:12px;color:var(--limb)}
   .tr-log li.weak{font-style:italic;opacity:.75}
@@ -560,16 +565,15 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .tr-ctl{display:flex;gap:10px;margin-top:16px}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   &[data-view="first"] .wm-radio{margin-top:30px}
-  &[data-view="first"] .tr-log{height:auto;max-height:9.5rem}
+  &[data-view="first"] .tr-log{height:9.5rem}
   &[data-view="deep"] .wm-radio{border-left:1px solid var(--rule);padding-left:22px;align-self:stretch}
   &[data-view="deep"] .traffic{position:sticky;top:16px}
   &[data-view="deep"] .tr-log{height:min(28rem,60vh)}
 
   /* ---- Motion off, and reduced motion ---- */
-  &.still .strobe,&.still .lane,&.still .drones,&.still .hot[aria-pressed="true"]::before,&.still .scoops,&.still .sparks,&.still .fleet,&.still .live,&.still .tr-log li{animation:none!important}
+  &.still .strobe,&.still .lane,&.still .drones,&.still .hot[aria-pressed="true"]::before,&.still .scoops,&.still .sparks,&.still .fleet,&.still .live{animation:none!important}
   &.still .layer,&.still .pod{transition:opacity .15s!important}
   &.still .reachmk{transition:opacity .2s}
-  &.still .tr-log li .hex{animation:none}
   &.still .tk-run{animation:none;flex-wrap:wrap;white-space:normal;row-gap:.35rem}
   &.still .tk-run .tk-dup{display:none}
   &.still .tk-tape{-webkit-mask-image:none;mask-image:none}
@@ -608,7 +612,6 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     .keys{display:none}
     .wm-stage{margin-top:24px}
     .hud{font-size:11px;padding:.4rem .5rem}
-    .hud .lag{display:none}
     .items{grid-template-columns:1fr 1fr}
     .wg-list button{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
     .wg-list .wg-w{grid-column:2;grid-row:1}
@@ -628,12 +631,11 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     .traffic.open #trnext{display:inline-block}
     .traffic.open .tr-last{display:none}
     .tr-lag{margin-left:0}
-    &[data-view] .tr-log{height:auto;max-height:52vh}
+    &[data-view] .tr-log{height:50vh}
   }
 
   @media (prefers-reduced-motion:reduce){
     .layer,.layer.on,.pod{transition:opacity .15s!important}
-    .tr-log li .hex{animation:none}
     .sysmap.zoom{transition:none}
   }
 }
@@ -653,7 +655,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     { name: 'Leading Trojans', field: 'Field · L4, the leading Trojans · stylized', crumbs: ['Sun', 'L4'], focus: pc(360, 300), items: [
       { id: 'minerva', label: 'Minerva Station', at: pc(230, 380), kicker: 'USN anchor at L4', title: 'Minerva Station',
         html: '<p>A McKendree cylinder of carbon weave, small beside the Hercules cylinders: port, registry, seat of government and factory floor. Its Arachne spinnery weaves the filament that is building Hercules.</p>',
-        facts: [['Type', 'McKendree cylinder'], ['Gravity', '0 at the axis to 1.2 gee at the skin'], ['Governed by', 'The Directorate (USN)']],
+        facts: [['Type', 'McKendree cylinder'], ['Gravity', '0 at the axis to 1.2 gravity at the rim'], ['Governed by', 'The Directorate (USN)']],
         wiki: ['minerva-station', 'Minerva Station'], zoom: [2, 'Zoom in on the corridor'] },
       { id: 'hercules', label: 'Hercules I', at: pc(362, 155), kicker: 'The Hercules yards · finished', title: 'Hercules I',
         html: '<p>The largest construction project in human history: habitat cylinders built from Trojan rock and Venusian carbon, each far bigger than Minerva. Hercules I is finished and clad. Minerva and the two cylinders sit at the corners of a triangle, about 50,000 km on a side.</p>',
@@ -671,13 +673,13 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
         wiki: ['titan-technate', 'Titan Technate Collective'] },
     ]},
     { name: 'The Corridor', field: 'Field · Minerva to Hercules · ~50,000 km', crumbs: ['Sun', 'L4', 'Corridor'], focus: pc(160, 460), items: [
-      { id: 'stack', label: 'The holding stack', at: pc(250, 460), kicker: 'Minerva endcap · zero gee', title: 'The holding stack',
+      { id: 'stack', label: 'The holding stack', at: pc(250, 460), kicker: 'Minerva endcap · zero gravity', title: 'The holding stack',
         html: '<p>Ships queue off Minerva’s endcap for the locks, under strobing collar lights. On a bad day the stack backs up past the secondary collar, and a corporate hauler, dark on the public registry, can still cut straight to the front.</p>',
         facts: [['Cleared by', 'Minerva Traffic'], ['Weight', 'zero, on the docking axis']],
         wiki: ['minerva-station', 'Minerva Station'], zoom: [3, 'Zoom in on Minerva’s tiers'] },
       { id: 'burn', label: 'Ignition marker', at: pc(362, 460), kicker: 'Minerva Traffic · cleared', title: 'Out to the yards',
         html: '<p>Traffic queues your vector and gives you a window to reach the ignition marker before the next freighter comes through your lane. Then it is short and hot: one hard burn, and a long coast on momentum, because thrust costs fuel and fuel costs shu.</p>',
-        facts: [['Insertion burn', '90 seconds at 1.2 gee'], ['Coast', 'about 14 hours'], ['Distance', 'about 50,000 km']],
+        facts: [['Insertion burn', '90 seconds at 1.2 gravity'], ['Coast', 'about 14 hours'], ['Distance', 'about 50,000 km']],
         wiki: ['fusion-torch', 'The fusion torch'] },
       { id: 'hercules', label: 'Hercules I', at: pc(245, 140), kicker: 'Finished · regolith clad', title: 'Hercules I',
         html: '<p>The finished cylinder turns slowly against the stars, plated in rock mined from the Trojan swarm and fused into a grey-brown skin. Docking traffic cycles at the endcap under strobing collar lights.</p>',
@@ -692,27 +694,27 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
         facts: [['From', 'the cloud platforms of Venus'], ['Route', 'a slow Hohmann transfer']],
         wiki: ['arachne-weavers', 'Arachne weavers'] },
     ]},
-    { name: 'Minerva', field: 'Field · Minerva, Axis to Skin · not to scale', crumbs: ['Sun', 'L4', 'Corridor', 'Minerva'], items: [
-      { id: 'axis', g: 0, label: 'The axis · 0 gee', at: pc(400, 64), kicker: '0 gee', title: 'The docking axis',
-        html: '<p>Weightless. The holding stack, the Minerva locks and the endcap collars. Corridors run off the axis on radial arms, and radial elevators carry you down toward the skin.</p>',
+    { name: 'Minerva', field: 'Field · Minerva, Axis to Rim · not to scale', crumbs: ['Sun', 'L4', 'Corridor', 'Minerva'], items: [
+      { id: 'axis', g: 0, label: 'The axis · 0 gravity', at: pc(400, 64), kicker: '0 gravity', title: 'The docking axis',
+        html: '<p>Weightless. The holding stack, the Minerva locks and the endcap collars. Corridors run off the axis on radial arms, and radial elevators carry you down toward the rim.</p>',
         facts: [['Weight', 'zero']], wiki: ['spin-gravity', 'Spin gravity'] },
-      { id: 'general', g: 0.8, label: 'Minerva General · 0.8 gee', kicker: '0.8 gee', title: 'Minerva General',
-        html: '<p>The station hospital, up where the weight is gentle.</p>', facts: [['Weight', '0.8 gee']], wiki: ['minerva-station', 'Minerva Station'] },
-      { id: 'admin', g: 0.9, label: 'Administrative tier · 0.9 gee', kicker: '0.9 gee', title: 'The administrative tier',
-        html: '<p>Offices sit where the gravity is gentle and the air is quiet. Weight here is also class. Up here the ground is a terrace or a garden.</p>', facts: [['Weight', '0.9 gee'], ['Ground', 'terrace · garden']], wiki: ['minerva-station', 'Minerva Station'] },
-      { id: 'senior', g: 1.0, label: 'Senior offices · 1.0 gee', kicker: '1.0 gee', title: 'Senior offices',
-        html: '<p>One tier down from the administrative tier. Going toward the skin, from a lighter tier to a heavier one, is going <em>down</em>.</p>', facts: [['Weight', '1.0 gee']], wiki: ['minerva-station', 'Minerva Station'] },
-      { id: 'sump', g: 1.2, label: 'The Sump · 1.2 gee', kicker: '1.2 gee · the skin', title: 'The Sump',
-        html: '<p>The outer industrial ring: heat, roar and sweet, resin-thick air, with the spinnery extruders throbbing through the floor. People born here grow thick-boned to carry 1.2 gee all their lives. Down here the ground is a floor or a concourse.</p><div class="stripes"><span style="border-color:#a59b88">grey · line crews</span><span style="border-color:#f1c485">amber · supervisors</span><span style="border-color:#5f8fd6">blue · skips the queue</span></div>',
-        facts: [['Weight', '1.2 gee'], ['Industry', 'the Arachne spinnery']], wiki: ['arachne-weavers', 'Arachne weavers'] },
+      { id: 'general', g: 0.8, label: 'Minerva General · 0.8 gravity', kicker: '0.8 gravity', title: 'Minerva General',
+        html: '<p>The station hospital, up where the weight is gentle.</p>', facts: [['Weight', '0.8 gravity']], wiki: ['minerva-station', 'Minerva Station'] },
+      { id: 'admin', g: 0.9, label: 'Administrative tier · 0.9 gravity', kicker: '0.9 gravity', title: 'The administrative tier',
+        html: '<p>Offices sit where the gravity is gentle and the air is quiet. Weight here is also class. Up here the ground is a terrace or a garden.</p>', facts: [['Weight', '0.9 gravity'], ['Ground', 'terrace · garden']], wiki: ['minerva-station', 'Minerva Station'] },
+      { id: 'senior', g: 1.0, label: 'Senior offices · 1.0 gravity', kicker: '1.0 gravity', title: 'Senior offices',
+        html: '<p>One tier down from the administrative tier. Going toward the rim, from a lighter tier to a heavier one, is going <em>down</em>.</p>', facts: [['Weight', '1.0 gravity']], wiki: ['minerva-station', 'Minerva Station'] },
+      { id: 'sump', g: 1.2, label: 'The Sump · 1.2 gravity', kicker: '1.2 gravity · the rim', title: 'The Sump',
+        html: '<p>The outer industrial ring: heat, roar and sweet, resin-thick air, with the spinnery extruders throbbing through the floor. People born here grow thick-boned to carry 1.2 gravity all their lives. Down here the ground is a floor or a concourse.</p><div class="stripes"><span style="border-color:#a59b88">grey · line crews</span><span style="border-color:#f1c485">amber · supervisors</span><span style="border-color:#5f8fd6">blue · skips the queue</span></div>',
+        facts: [['Weight', '1.2 gravity'], ['Industry', 'the Arachne spinnery']], wiki: ['arachne-weavers', 'Arachne weavers'] },
     ]},
     // ---- Callisto branch (green v4). Card text is blue's red-checked set (/root/round4/blue.md), trimmed per the
     // coordinator: no Hell One structure, no pod-ride duration, no Patroclus sizes, and the yards are "Patroclus yards" (LEX-32).
     // Cards marked (green) are new, built from the same safe-texture list and run through red's five questions.
-    { name: 'Callisto', field: 'Field · Callisto and Hell One · stylized', lagline: 'Light, Callisto to L4 · 43 min', items: [
+    { name: 'Callisto', field: 'Field · Callisto and Hell One · stylized', items: [
       { id: 'moon', label: 'Callisto', at: pc(230, 450), kicker: 'Galilean moon · the Green Zone', title: 'Callisto from orbit',
         html: '<p>The quietest of Jupiter’s big moons, and the busiest sky. It sits outside the main radiation belts, so baseline people can live here, and its old, cold crust is the steadiest ground at Jupiter. Fuel comes up from it, scoop catch goes down to it, and workers on rotation pass through one logistics node overhead.</p>',
-        facts: [['From Jupiter', '1.88 million km'], ['Surface dose', 'about 0.01 rem a day'], ['Surface gravity', 'about an eighth of a gee']],
+        facts: [['From Jupiter', '1.88 million km'], ['Surface dose', 'about 0.01 rem a day'], ['Surface gravity', 'about 1/8 gravity']],
         wiki: ['callisto', 'Callisto'] },
       { id: 'hellone', label: 'Hell One', at: pc(566, 290), kicker: 'Callisto Logistics Node One', title: 'Hell One',
         html: '<p>The workforce named it, and the name stuck. Hell One is the busiest port at Jupiter, always overbooked with refinery traffic, and the drop shuttles to Skuld City run from here.</p>',
@@ -723,13 +725,13 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
         facts: [['Yield', 'about a kilogram of helium-3 an hour'], ['A run', 'days or weeks'], ['Paid', 'by tonnage delivered']],
         wiki: ['helium-3', 'Helium-3'] },
       { id: 'skuld', label: 'Skuld City', at: pc(395, 262), kicker: 'Callisto · USN capital at Jupiter', title: 'Skuld City',
-        html: '<p>A bright ring turning high on the inner wall of a ninety-kilometer crater, with the cowl around it, the curtains above it and the refineries below. The spin gives eight-tenths of a gee, but Callisto pulls too, so down sits nine degrees off true. Its concourses are warm and crowded. At the Callisto Basin Resources Pavilion, wealth shows in mass: a desk of real mahogany grown under a sun, and clean water running over black basalt into a pool.</p>',
-        facts: [['Ring', '0.8 gee on a 9° cant'], ['Crater', '90 km across'], ['Ring from the axis', 'about 40 to 45 km']],
+        html: '<p>A bright ring turning high on the inner wall of a ninety-kilometer crater, with the cowl around it, the curtains above it and the refineries below. The spin gives 0.8 gravity, but Callisto pulls too, so down sits nine degrees off true. Its concourses are warm and crowded. At the Callisto Basin Resources Pavilion, wealth shows in mass: a desk of real mahogany grown under a sun, and clean water running over black basalt into a pool.</p>',
+        facts: [['Ring', '0.8 gravity on a 9° cant'], ['Crater', '90 km across'], ['Ring from the axis', 'about 40 to 45 km']],
         wiki: ['callisto', 'Callisto'] },
     ]},
     null, // the Skuld City cutaway is removed (ruling 24)
     // ---- L5 branch (green v4). Patroclus as a home: never a fortress or a refuge.
-    { name: 'Patroclus', field: 'Field · L5, Patroclus · stylized', lagline: 'Light, L5 to Jupiter · 43 min', items: [
+    { name: 'Patroclus', field: 'Field · L5, Patroclus · stylized', items: [
       { id: 'pair', label: 'Patroclus', at: pc(320, 300), kicker: 'Jupiter L5 · the trailing Trojans', title: 'Patroclus',
         html: '<p>Two worlds orbiting each other, and a town in the calm between them. Patroclus and Menoetius are ice and frozen mud, lighter than water.</p><p class="sci">The pair is real: 617 Patroclus and Menoetius, a binary Trojan that NASA’s Lucy mission is set to visit.</p>',
         facts: [['Made of', 'ice and frozen mud'], ['Best departure point for', 'Saturn and the outer system']],
@@ -753,16 +755,12 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   ];
   STOPS[3].items.forEach((it) => { it.g = it.g || 0; });
 
-  // Deterministic scatter (same seed, same sky).
+  // Deterministic scatter for the craters and clusters. The star fields are removed (cleanup pass).
   const rng = (seed) => { let s = seed; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; };
   const NS = 'http://www.w3.org/2000/svg';
   const dot = (g, x, y, r, cls = 'rock') => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', r.toFixed(2)); c.setAttribute('class', cls); g.appendChild(c); };
-  { const g = document.getElementById('swarm'), r = rng(777);
-    for (let i = 0; i < 420; i++) dot(g, r() * 800, 40 + r() * 500, .6 + r() * r() * 3.2); }
   { const g = document.getElementById('craters'), r = rng(4711);
     for (let i = 0; i < 90; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 186, x = 290 + d * Math.cos(a), y = 380 + d * Math.sin(a); if (y < 505) dot(g, x, y, .8 + r() * r() * 7, 'crater'); } }
-  { const g = document.getElementById('swarm5'), r = rng(5151);
-    for (let i = 0; i < 260; i++) dot(g, r() * 800, 40 + r() * 500, .6 + r() * r() * 3); }
   { const g = document.getElementById('clusters');
     [[160, 140], [220, 460], [600, 470], [690, 150], [560, 120]].forEach(([x, y]) => { dot(g, x, y, 7, 'crock'); [[-9, -4], [8, 3], [2, -9], [-4, 8]].forEach(([dx, dy]) => dot(g, x + dx, y + dy, 1.4, 'clight')); }); }
 
@@ -774,7 +772,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   };
   const HASH = { 1: 'minerva', 2: 'minerva/corridor', 3: 'minerva/tiers', 4: 'callisto', 6: 'patroclus' };
   const PLACE_OF = { 1: 'minerva', 2: 'minerva', 3: 'minerva', 4: 'callisto', 6: 'patroclus' };
-  const RAIL = { 1: ['The Trojans', 'L4'], 2: ['The Corridor', '~50,000 km'], 3: ['Minerva', 'Axis to Skin'], 4: ['Callisto', '1.88M km'], 6: ['Patroclus', 'L5'] };
+  const RAIL = { 1: ['The Trojans', 'L4'], 2: ['The Corridor', '~50,000 km'], 3: ['Minerva', 'Axis to Rim'], 4: ['Callisto', '1.88M km'], 6: ['Patroclus', 'L5'] };
   const PARENT = { 1: 0, 2: 1, 3: 2, 4: 0, 6: 0 };
   const FOCUS_IN = { 2: STOPS[1].focus, 3: STOPS[2].focus };
   const parse = () => { const h = decodeURIComponent(location.hash.slice(1)); const n = Object.keys(HASH).find((k) => HASH[k] === h); return n ? +n : 0; };
@@ -782,7 +780,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   const root = document.getElementById('wm');
   const sysmap = document.getElementById('sysmap');
   const itemsEl = document.getElementById('items'), card = document.getElementById('card'), hots = document.getElementById('hots');
-  const drawing = document.getElementById('drawing');
+  const drawing = document.getElementById('drawing'); const field = document.getElementById('field');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const layerOf = (n) => document.querySelector(`.wm .layer[data-layer="${n}"]`);
   let stop = 0, sel = 0, hoverBand = 1;
@@ -822,7 +820,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   }
 
   // One canon figure per place where the book has one; the rest stay bare (no numbering, no filler).
-  const FACT = { 'The turntable ring': '0.8 gee', 'The Registry': 'in person', 'Skuld City': '90 km', 'Callisto': '1/8 gee' };
+  const FACT = { 'The turntable ring': '0.8 gravity', 'The Registry': 'in person', 'Skuld City': '90 km', 'Callisto': '1/8 gravity' };
   function renderItems() {
     const s = STOPS[stop];
     itemsEl.innerHTML = ''; hots.innerHTML = '';
@@ -834,10 +832,15 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
       const h = document.createElement('button');
       h.type = 'button'; h.className = 'hot'; h.tabIndex = -1; h.setAttribute('aria-hidden', 'true');
       h.style.left = it.at[0] + '%'; h.style.top = it.at[1] + '%'; h.setAttribute('aria-pressed', i === sel);
-      h.innerHTML = `<span class="tip">${it.label}</span>`; h.onclick = () => select(i); hots.appendChild(h);
+      h.onclick = () => select(i); hots.appendChild(h);
+      // Hover lights the pair (the place's mark and its row) and names it in the drawing's header line, whose
+      // space is already reserved. Colour only: nothing moves and no label lands on the art.
+      const on = () => { h.classList.add('hov'); b.classList.add('hov'); field.textContent = it.label; field.classList.add('hov'); };
+      const off = () => { h.classList.remove('hov'); b.classList.remove('hov'); field.textContent = s.field; field.classList.remove('hov'); };
+      [h, b].forEach((el) => { el.addEventListener('mouseenter', on); el.addEventListener('mouseleave', off); });
+      b.addEventListener('focus', on); b.addEventListener('blur', off);
     });
-    document.getElementById('field').textContent = s.field;
-    document.querySelector('.wm .hud .lag').textContent = s.lagline || 'Light, L4 to Jupiter · 43 min';
+    field.textContent = s.field; field.classList.remove('hov');
   }
 
   let select = function (i) {
@@ -1072,7 +1075,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     5: [ // Skuld City municipal band. Live, no lag. Arrivals only at the apron.
       [['APRON', 'Drop shuttle from Hell One, Zenith Apron. Pad three is yours. Clamps on before you unbelt.'],
        ['DROP', 'Pad three, clamps on before unbelt.']],
-      [['SKULD', 'Welcome to Skuld City. The hub keeps only the moon’s eighth of a gee. Your weight comes back as the spoke car runs out. New to the ring? Give yourself a few days to find the lean.']],
+      [['SKULD', 'Welcome to Skuld City. The hub keeps only the moon’s 1/8 gravity. Your weight comes back as the spoke car runs out. New to the ring? Give yourself a few days to find the lean.']],
       [['SKULD', 'Spoke cars are running to the ring. Hold the rail as your weight comes on.']],
       [['MAGLEV', 'Rim-side service, doors closing.']],
       [['MAGLEV', 'This car slows to match the rim. You will feel the spin fade as we stop turning.']],
@@ -1143,10 +1146,24 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     if (!ship) return fill(name);
     return pre ? `${pre} <span class="ship">${ship}</span>` : `<span class="ship">${ship}</span>`;
   }
+  // ---- How a call plays (cleanup pass): the log is a fixed window with no scrollbar. A new call announces
+  // itself (the station's dot pulses for about a second), the older calls slide up together and the oldest
+  // fades out of the top, then the new call's text types in place at about 40 characters a second. Its full
+  // size is reserved from the start, so nothing moves as it types. Reduced motion: each call simply fades in.
+  // Pause freezes all of it; Next call finishes the current call at once and starts the next.
   let nextIsReply = false;
-  function call() {
+  const CPS = 40, PULSE = 1000, SLIDE = 400;
+  const typing = () => !(reduce.matches || still());
+  let cur = null; // the call on air: { li, nodes, phase: 'pulse' | 'type', left, typed, total, done }
+  let gapLeft = 0; // time until the next call starts
+  function nextCall() {
     if (!queue[band].length) refill(band);
-    const [who, text, opts, reply] = (() => { const c = queue[band].shift(); return c.length === 3 ? [c[0], c[1], {}, c[2]] : [c[0], c[1], c[2] || {}, c[3]]; })();
+    const c = queue[band].shift();
+    const [who, text, opts] = c.length === 3 ? [c[0], c[1], {}] : [c[0], c[1], c[2] || {}];
+    nextIsReply = !!(queue[band][0] && queue[band][0][queue[band][0].length - 1]);
+    return [who, text, opts];
+  }
+  function buildLi(who, text, opts) {
     beat++;
     const li = document.createElement('li');
     if (who === 'REACH') li.className = 'reach';
@@ -1159,24 +1176,85 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     const body = opts.burst
       ? `<span class="lagtag">data</span><span class="hex" aria-hidden="true">${text}</span><span class="gloss"><span class="visually-hidden">Data burst, decoded: </span>${shipify(opts.burst)}</span>`
       : shipify(fill(text));
-    li.innerHTML = `<span class="ts">${hhmm(mins)}</span><span class="cs">${cs}</span>${who === 'REACH' ? '<span class="who">Cassandra · </span>' : ''}${lag}${body}`;
-    log.appendChild(li);
-    while (log.children.length > 40) log.firstElementChild.remove();
-    log.scrollTop = log.scrollHeight;
-    trLast.textContent = `${hhmm(mins)} ${li.querySelector('.cs').textContent}: ${opts.burst || fill(text)}`;
+    li.innerHTML = `<span class="ts">${hhmm(mins)}</span><span class="cs">${cs}</span>${who === 'REACH' ? '<span class="who">Cassandra · </span>' : ''}${lag}<span class="bd">${body}</span>`;
+    li._line = `${hhmm(mins)} ${nameHtml(who).replace(/<[^>]+>/g, '')}: ${opts.burst || fill(text)}`;
     if (opts.pos) { reachMk.setAttribute('opacity', 1); reachMk.setAttribute('transform', REACH_AT[opts.pos]); say.textContent = SAY[opts.pos]; }
     mins += 1;
-    nextIsReply = !!(queue[band][0] && queue[band][0][queue[band][0].length - 1]);
+    return li;
   }
-  const running = () => !paused && onScreen && !document.hidden && !(reduce.matches || still());
-  function tick() { call(); schedule(); }
-  function schedule() {
-    clearTimeout(timer); timer = null;
-    if (!running()) return;
-    // Replies come quickly; a new exchange waits longer, so the channel breathes unevenly like a real one.
-    const gap = nextIsReply ? 2600 + trng() * 1800 : 6000 + trng() * 5000;
-    timer = setTimeout(tick, gap);
+  // Split each text node of the body into a typed part and a hidden rest that still takes its space.
+  function prepType(li) {
+    const bd = li.querySelector('.bd'), nodes = [];
+    const w = document.createTreeWalker(bd, NodeFilter.SHOW_TEXT); const list = []; let n;
+    while ((n = w.nextNode())) list.push(n);
+    list.forEach((t) => {
+      if (t.parentElement.closest('.visually-hidden')) return;
+      const rest = document.createElement('span'); rest.className = 'rest'; rest.textContent = t.data;
+      nodes.push({ t, rest, full: t.data }); t.data = ''; t.after(rest);
+    });
+    return nodes;
   }
+  function paintType(c) {
+    let k = Math.floor(c.typed);
+    c.nodes.forEach((nd) => { const m = Math.max(0, Math.min(nd.full.length, k)); nd.t.data = nd.full.slice(0, m); nd.rest.textContent = nd.full.slice(m); k -= nd.full.length; });
+  }
+  function setBar(line) { // the phone's pinned line: the new call crossfades in over the old
+    const old = [...trLast.children], sp = document.createElement('span');
+    sp.textContent = line; trLast.appendChild(sp);
+    if (typing()) { sp.classList.add('in'); requestAnimationFrame(() => requestAnimationFrame(() => { sp.classList.remove('in'); old.forEach((o) => o.classList.add('out')); })); setTimeout(() => old.forEach((o) => o.remove()), 600); }
+    else old.forEach((o) => o.remove());
+  }
+  function put(li, slide) { // add a call at the foot of the window; older calls slide up, the oldest fades out
+    const kids = [...log.children], before = kids.map((k) => k.getBoundingClientRect().top);
+    log.appendChild(li);
+    const top = log.getBoundingClientRect().top;
+    if (slide) {
+      kids.forEach((k, i) => { const d = before[i] - k.getBoundingClientRect().top; if (d) { k.style.transition = 'none'; k.style.transform = `translateY(${d}px)`; } });
+      log.getBoundingClientRect();
+      kids.forEach((k) => { k.style.transition = ''; k.style.transform = ''; });
+    } else li.classList.add('fade');
+    kids.forEach((k) => { if (k.getBoundingClientRect().top < top - 1) k.classList.add('gone'); });
+    setTimeout(() => { [...log.children].forEach((k) => { if (k.getBoundingClientRect().bottom <= log.getBoundingClientRect().top + 1 && k !== li) k.remove(); }); }, SLIDE + 80);
+  }
+  const dots = () => document.querySelectorAll('.wm .traffic .live');
+  function finish() { // the call on air completes at once
+    if (!cur) return;
+    dots().forEach((d) => d.classList.remove('pulse'));
+    if (cur.phase === 'pulse') { put(cur.li, false); setBar(cur.li._line); } else { cur.typed = cur.total; paintType(cur); }
+    cur.li.classList.remove('typing');
+    cur = null;
+  }
+  function call(instant) {
+    finish();
+    const li = buildLi(...nextCall());
+    if (instant || !typing()) { put(li, false); setBar(li._line); gapLeft = gap(); return; }
+    cur = { li, phase: 'pulse', left: PULSE };
+    dots().forEach((d) => { d.classList.remove('pulse'); void d.offsetWidth; d.classList.add('pulse'); });
+  }
+  function startTyping() {
+    dots().forEach((d) => d.classList.remove('pulse'));
+    const li = cur.li; li.classList.add('typing');
+    cur.nodes = prepType(li); cur.total = cur.nodes.reduce((a, n) => a + n.full.length, 0); cur.typed = 0;
+    paintType(cur);
+    put(li, true); setBar(li._line);
+    cur.phase = 'type';
+  }
+  // Replies come quickly; a new exchange waits longer, so the channel breathes unevenly like a real one.
+  const gap = () => (nextIsReply ? 2600 + trng() * 1800 : 6000 + trng() * 5000);
+  const running = () => !paused && onScreen && !document.hidden && !still();
+  let last = 0, raf = 0;
+  function frame(t) {
+    raf = 0;
+    const dt = last ? Math.min(t - last, 100) : 0; last = t;
+    if (!running()) { last = 0; return; }
+    if (cur && cur.phase === 'pulse') { cur.left -= dt; if (cur.left <= 0) startTyping(); }
+    else if (cur && cur.phase === 'type') {
+      cur.typed = Math.min(cur.total, cur.typed + dt * CPS / 1000); paintType(cur);
+      if (cur.typed >= cur.total) { cur.li.classList.remove('typing'); cur = null; gapLeft = gap(); }
+    } else { gapLeft -= dt; if (gapLeft <= 0) call(); }
+    raf = requestAnimationFrame(frame);
+  }
+  function schedule() { if (running() && !raf) { last = 0; raf = requestAnimationFrame(frame); } }
   let shownStop = -1;
   // ---- Price ticker: the Skuld City exchange (helium-3 against the standard, metals by the kilo). ----
   // Prices are illustrative and invented (flagged in README), set by the author at 8x the first draft; they wander a little and never jump.
@@ -1230,7 +1308,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     if (TICK[stop] && !(reduce.matches || still()) && !document.hidden) tkTimer = setInterval(tkStep, 2560);
   }
 
-  // ---- Weight calculator on Minerva's tiers: what a scale reads at each tier's gee. ----
+  // ---- Weight calculator on Minerva's tiers: what a scale reads at each tier's gravity. ----
   const wg = document.getElementById('weigh'), wgVal = document.getElementById('wgval'), wgList = document.getElementById('wglist');
   let wgUnit = 'lb';
   try { const m = JSON.parse(localStorage.getItem('minerva-weight') || 'null'); if (m && m.v > 0) { wgVal.value = m.v; wgUnit = m.u === 'kg' ? 'kg' : 'lb'; } } catch (e) {}
@@ -1239,7 +1317,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     wg.querySelectorAll('[data-unit]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.unit === wgUnit));
     if (stop !== 3) return;
     const items = STOPS[3].items;
-    wgList.innerHTML = items.map((it, i) => `<li><button type="button" data-i="${i}" aria-pressed="${i === sel}"><span class="wg-t">${it.title}</span><span class="wg-g">${(it.g || 0).toFixed(1)} gee</span><span class="wg-w">${wgFmt(it.g || 0)}</span></button></li>`).join('');
+    wgList.innerHTML = items.map((it, i) => `<li><button type="button" data-i="${i}" aria-pressed="${i === sel}"><span class="wg-t">${it.title}</span><span class="wg-g">${(it.g || 0).toFixed(1)} gravity</span><span class="wg-w">${wgFmt(it.g || 0)}</span></button></li>`).join('');
     wgList.querySelectorAll('button').forEach((b) => { b.onclick = () => select(+b.dataset.i); });
     try { localStorage.setItem('minerva-weight', JSON.stringify({ v: parseFloat(wgVal.value) || 0, u: wgUnit })); } catch (e) {}
   }
@@ -1258,10 +1336,11 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   function tune() {
     const b = stop === 0 ? hoverBand : stop;
     if (b === band) return;
-    band = b;
+    const prev = band; band = b;
     document.querySelectorAll('.wm [data-band]').forEach((el) => { el.textContent = BAND[b]; });
-    document.getElementById('trlag').hidden = b > 3; // the canon figure is Geneva to Minerva
-    call(); if (nextIsReply) call();
+    // the canon figure is Geneva to Minerva; on other bands the line keeps its space so nothing moves
+    document.getElementById('trlag').classList.toggle('off', b > 3);
+    call(prev === 0 || !onScreen); // the first call on a page load is already on the log
     schedule();
   }
   function sync() {
@@ -1271,24 +1350,23 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     tune();
     schedule();
     pauseBtn.textContent = paused ? 'Resume' : 'Pause'; pauseBtn.setAttribute('aria-pressed', paused);
-    pauseBtn.hidden = calm();
-    requestAnimationFrame(() => { log.scrollTop = log.scrollHeight; }); // the log's height changes with the view
+    pauseBtn.hidden = still();
   }
   new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; sync(); }).observe(tr);
   document.addEventListener('visibilitychange', sync);
   pauseBtn.onclick = () => { paused = !paused; sync(); };
-  nextBtn.onclick = () => call();
+  nextBtn.onclick = () => { call(paused); schedule(); };
   const _setStill = setStill; setStill = (on) => { _setStill(on); sync(); };
   motionBtn.onclick = () => setStill(!still());
   // On a phone the radio is one line; tapping it opens the log.
   const dock = document.getElementById('trdock');
-  dock.onclick = () => { const open = !tr.classList.contains('open'); tr.classList.toggle('open', open); dock.setAttribute('aria-expanded', open); if (open) log.scrollTop = log.scrollHeight; };
+  dock.onclick = () => { const open = !tr.classList.contains('open'); tr.classList.toggle('open', open); dock.setAttribute('aria-expanded', open); };
   tr.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tr.classList.contains('open')) { dock.click(); dock.focus(); e.stopPropagation(); } });
 
   // Start: the address decides the view. ?item=2 picks a place in the step; ?calls=6 fills the log (screenshots).
   const q = new URLSearchParams(location.search);
   const n0 = parse();
   if (n0) { stop = -1; show(n0, +q.get('item') || 0); } else sync();
-  for (let i = 0; i < (+q.get('calls') || 0); i++) call();
+  for (let i = 0; i < (+q.get('calls') || 0); i++) call(true);
 })();
 </script>

@@ -24,7 +24,7 @@ In 2325 many people carry technology inside their bodies, and out past Mars most
 
 ## Who has what
 
-Augmentation follows money and work. Capa crews, who do the hard and dangerous jobs, are often heavily adapted from childhood. Inner-system people are mostly baseline: built for a full gee, thick air and heavy shielding.
+Augmentation follows money and work. Capa crews, who do the hard and dangerous jobs, are often heavily adapted from childhood. Inner-system people are mostly baseline: built for full Earth gravity, thick air and heavy shielding.
 
 ## Medicine meets machinery
 
