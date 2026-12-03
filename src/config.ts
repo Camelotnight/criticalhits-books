@@ -20,8 +20,8 @@ export const AMAZON_INTL = [
   { label: 'Canada', href: 'https://www.amazon.ca/dp/' + ASIN },
   { label: 'Australia', href: 'https://www.amazon.com.au/dp/' + ASIN },
 ];
+/** For the structured data (schema.org Offer) only. Never shown on a page. */
 export const KINDLE_PRICE = '5.99';
-export const PRINT_PAGES = 340;
 
 export const isPlaceholder = (value: string) =>
   value.includes('PLACEHOLDER') || value.startsWith('[');
@@ -36,6 +36,8 @@ export const AMAZON_LABEL = PREORDER ? 'Pre-order on Amazon' : 'Buy on Amazon';
 /** Short form for the header button. */
 export const AMAZON_SHORT = PREORDER ? 'Pre-order' : 'Buy';
 
-/** Formats line for the home hero and /book/. */
-export const FORMATS_LINE = 'Kindle $' + KINDLE_PRICE + ' · Paperback · ' + PRINT_PAGES + ' pages · Read free with Kindle Unlimited · ' + RELEASE;
+/** The buy line, for the home hero and /book/. No price and no page count on the site (ruled 2026-12-03):
+ *  a price goes stale, and Amazon shows it at the moment of purchase. */
+export const FORMATS = ['Kindle', 'Paperback', 'Read free with Kindle Unlimited', RELEASE];
+export const FORMATS_LINE = FORMATS.join(', ');
 export const TAGLINE = 'Hard science fiction from the edge of Jupiter.';

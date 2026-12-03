@@ -45,6 +45,41 @@ walk('.');
   data.split('\n').forEach((line, i) => { if (offPlot.test(line)) hits.push(`WorldApproach.astro channel data, line ${i + 1}: ${line.trim().slice(0, 80)}`); });
 }
 
+// No price and no page count anywhere on the site (ruled 2026-12-03): a price goes stale, and Amazon shows it at
+// the moment of purchase. Checks the visible text of every built page (CI builds before this runs) and, for the
+// page count, every source file too.
+{
+  const priced = /\$\s?\d/;
+  const pages = /\b340\s+pages\b/i;
+  const visible = (html) => html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&#36;|&dollar;/g, '$');
+  const htmlFiles = [];
+  const collect = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) collect(path);
+      else if (name.endsWith('.html')) htmlFiles.push(path);
+    }
+  };
+  try { collect('dist'); } catch { console.warn('No dist/ folder: build first to check the pages for a price.'); }
+  for (const path of htmlFiles) {
+    const text = visible(readFileSync(path, 'utf8'));
+    if (priced.test(text)) hits.push(`${path}: a $ price (${text.match(/.{0,30}\$\s?\d[\d.,]*/)?.[0].trim()})`);
+    if (pages.test(text)) hits.push(`${path}: "340 pages"`);
+  }
+  const srcWalk = (dir) => {
+    for (const name of readdirSync(dir)) {
+      const path = join(dir, name);
+      if (statSync(path).isDirectory()) { srcWalk(path); continue; }
+      if (textFile.test(name) && pages.test(readFileSync(path, 'utf8'))) hits.push(`${path}: "340 pages"`);
+    }
+  };
+  srcWalk('src');
+}
+
 if (hits.length) {
   console.error('Spoiler check FAILED at:\n' + [...new Set(hits)].join('\n'));
   process.exit(1);

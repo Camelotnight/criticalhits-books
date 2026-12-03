@@ -21,8 +21,8 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
         <p class="formats">{FORMATS_LINE}</p>
         {preorderLive ? (
           <>
-            <a class="btn buy" href={AMAZON_URL} rel="noopener">{AMAZON_LABEL}</a>
-            <p class="intl">Also on Amazon {AMAZON_INTL.map((s, i) => <>{i > 0 && ' · '}<a href={s.href} rel="noopener">{s.label}</a></>)}</p>
+            <a class="btn btn-livery buy" href={AMAZON_URL} rel="noopener">{AMAZON_LABEL}</a>
+            <p class="intl">Also on Amazon {AMAZON_INTL.map((s, i) => <>{i > 0 && ', '}<a href={s.href} rel="noopener">{s.label}</a></>)}</p>
           </>
         ) : (
           <span class="btn buy" aria-disabled="true">Pre-order link coming soon</span>
@@ -30,10 +30,9 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
       </div>
 
       <article class="prose blurb">
-        <p class="eyebrow">The Book</p>
         <h1>The Jovian Crisis</h1>
-        <p class="hook"><strong>Some distress calls should stay unanswered.</strong></p>
-        <p class="comp"><em>For readers of The Expanse and Delta-v.</em></p>
+        <p class="hook">Some distress calls should stay unanswered.</p>
+        <p class="comp">For readers of <cite>The Expanse</cite> and <cite>Delta-v</cite>.</p>
         <p>
           Kade Holloway flies rescue out of Minerva Station in Jupiter's Trojans, because it's the last place in the
           system where a captain buried in debt can still make the math work. When a dead ship's beacon lights his
@@ -54,7 +53,7 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
         <p>
           <em>My air is your air.</em> It's the first rule on Kade's ship. Now he has to find out how far it reaches.
         </p>
-        <p><a class="btn btn--ghost" href="/read/the-rescue/">Read the rescue: all of Chapter Four, or listen (22 min)</a></p>
+        <p><a href="/read/the-rescue/">Read the rescue: all of Chapter Four, or listen (22 min)</a></p>
       </article>
     </div>
   </section>
@@ -65,13 +64,13 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
   @media (min-width: 820px) { .grid { grid-template-columns: 340px minmax(0, 1fr); gap: 4rem; align-items: start; } }
   .side { max-width: 300px; width: 100%; margin-inline: auto; }
   @media (min-width: 820px) { .side { max-width: none; position: sticky; top: 6rem; } }
-  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 1.5rem 0; font-size: 0.95rem; }
+  .facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 1.5rem 0; font-size: 16px; }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 0; }
   .buy { width: 100%; }
-  .hook { font-size: 1.2rem; }
+  .hook { font-size: 1.5rem; line-height: 1.35; color: var(--limb); }
   .hook { margin-bottom: 0.25rem; }
   .comp { margin-top: 0; color: var(--muted); }
-  .formats { margin: 0 0 1rem; font-size: 0.9rem; color: var(--muted); }
-  .intl { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--muted); text-align: center; }
+  .formats { margin: 0 0 1.25rem; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-size: 16px; color: var(--limb); }
+  .intl { margin: 0.75rem 0 0; font-size: 15px; color: var(--muted); }
 </style>

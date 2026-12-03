@@ -2,89 +2,80 @@
 import Base from '../layouts/Base.astro';
 import Cover from '../components/Cover.astro';
 import SignUp from '../components/SignUp.astro';
-import { AMAZON_URL, AMAZON_LABEL, FORMATS_LINE, RELEASE, TAGLINE, SIGNUP_CTA } from '../config';
+import { AMAZON_URL, AMAZON_LABEL, FORMATS, RELEASE, TAGLINE, SIGNUP_CTA } from '../config';
 import { getImage } from 'astro:assets';
 import coverSrc from '../assets/cover.jpg';
 import { bookSchema, personSchema } from '../data/schema';
 const coverImg = await getImage({ src: coverSrc, width: 800, format: 'jpg' });
 const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href), personSchema(Astro.site!)];
 ---
-<Base title="Home" description={`${TAGLINE} The Jovian Crisis, Book One of The Capa Incident, by Robert Hasleton. ${RELEASE}.`} jsonLd={jsonLd}>
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-cover">
-        <Cover width={380} eager />
+<Base title="Home" description={`${TAGLINE} The Jovian Crisis, Book One of The Capa Incident, by Robert Hasleton. ${RELEASE}.`} jsonLd={jsonLd} planetFooter>
+  <section class="wrap hero">
+    <div class="hero-cover">
+      <Cover width={400} eager />
+    </div>
+    <div class="hero-text">
+      <h1>The Jovian Crisis</h1>
+      <p class="series">The Capa Incident: Book One</p>
+      <p class="tagline">{TAGLINE}</p>
+      <p class="hook">Some distress calls should stay unanswered.</p>
+      <p>
+        Kade Holloway flies rescue out of Minerva Station in Jupiter's Trojans, because it's the last place in the
+        system where a captain buried in debt can still make the math work. When a dead ship's beacon lights his
+        board, he logs first-responder rights under the Belt Code and goes in.
+      </p>
+      <p class="comps">For readers of <cite>The Expanse</cite> and <cite>Delta-v</cite>.</p>
+      <ul class="facts">{FORMATS.map((f) => <li>{f}</li>)}</ul>
+      <div class="actions">
+        <a class="btn btn-livery" href={AMAZON_URL} rel="noopener">{AMAZON_LABEL}</a>
+        <a class="btn" href="#signup">{SIGNUP_CTA}</a>
       </div>
-      <div class="hero-copy">
-        <p class="eyebrow">The Capa Incident · Book One</p>
-        <h1>The Jovian Crisis</h1>
-        <p class="tagline">{TAGLINE}</p>
-        <p class="hook"><strong>Some distress calls should stay unanswered.</strong></p>
-        <p class="comp"><em>For readers of The Expanse and Delta-v.</em></p>
-        <p class="prose">
-          Kade Holloway flies rescue out of Minerva Station in Jupiter's Trojans, because it's the last place in the
-          system where a captain buried in debt can still make the math work. When a dead ship's beacon lights his
-          board, he logs first-responder rights under the Belt Code and goes in.
-        </p>
-        <p class="formats">{FORMATS_LINE}</p>
-        <div class="actions">
-          <a class="btn" href={AMAZON_URL} rel="noopener">{AMAZON_LABEL}</a>
-          <a class="btn btn--ghost" href="#signup">{SIGNUP_CTA}</a>
-          <a class="btn btn--ghost" href="/book/">About the book</a>
-          <a class="btn btn--ghost" href="/read/the-rescue/">Read Chapter Four</a>
-        </div>
-      </div>
+      <ul class="links">
+        <li><a href="/read/the-rescue/">Read Chapter Four</a></li>
+        <li><a href="/book/">About the book</a></li>
+        <li><a href="/world/">View the setting</a></li>
+        <li><a href="/ship/">View the ship</a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <SignUp />
+  <!-- The limb: the planet's bright edge on the cover, used once on the site -->
+  <svg class="limb" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,10 Q520,22 1000,90 L1000,100 L0,100 Z" fill="#7D614E" />
+    <path d="M0,10 Q520,22 1000,90" fill="none" stroke="#EFEEE0" stroke-opacity=".10" stroke-width="26" vector-effect="non-scaling-stroke" />
+    <path d="M0,10 Q520,22 1000,90" fill="none" stroke="#EFEEE0" stroke-opacity=".22" stroke-width="10" vector-effect="non-scaling-stroke" />
+    <path d="M0,10 Q520,22 1000,90" fill="none" stroke="#EFEEE0" stroke-width="2.5" vector-effect="non-scaling-stroke" />
+  </svg>
+  <div class="planet">
+    <div class="wrap arc">
+      <SignUp planet />
     </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap explore">
-      <a class="card" href="/ship/">
-        <p class="eyebrow">The ship</p>
-        <h2>Cooper’s Reach</h2>
-        <p class="muted">A 74-meter heavy rescue cutter. Open the cutaway.</p>
-      </a>
-      <a class="card" href="/world/">
-        <p class="eyebrow">The world</p>
-        <h2>The Jovian system</h2>
-        <p class="muted">Minerva Station, Callisto and the Trojan clouds. Open the map.</p>
-      </a>
-    </div>
-  </section>
+  </div>
 </Base>
 
 <style>
-  .hero { padding-block: clamp(2.5rem, 7vw, 5rem); background: radial-gradient(ellipse at 80% 0%, #17202d, var(--bg) 60%); }
-  .hero-grid { display: grid; gap: 2.5rem; align-items: center; }
-  @media (min-width: 820px) { .hero-grid { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 4rem; } }
-  .hero-cover { max-width: 300px; margin-inline: auto; width: 100%; }
-  @media (min-width: 820px) { .hero-cover { max-width: none; } }
-  .tagline { font-family: var(--font-display); font-size: clamp(1.15rem, 2.4vw, 1.45rem); color: var(--accent); margin-bottom: 1.5rem; }
-  .hook { font-size: 1.15rem; }
-  .hero-copy .hook { margin-bottom: 0.25rem; }
-  .comp { margin-top: 0; color: var(--muted); }
-  .formats { margin: 1.5rem 0 0; font-size: 0.92rem; color: var(--muted); }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
-
-
-  .explore { display: grid; gap: 1rem; }
-  @media (min-width: 720px) { .explore { grid-template-columns: 1fr 1fr; } }
-  .card {
-    display: block;
-    padding: 1.5rem;
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    color: var(--text);
-    text-decoration: none;
+  .hero { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 64px; align-items: start; padding-top: 40px; padding-bottom: 32px; }
+  /* the whole cover, never cropped or recoloured */
+  .hero-cover :global(img) { width: 100%; height: auto; box-shadow: none; border-radius: 0; }
+  .hero-text p { max-width: 62ch; }
+  .hero-text h1 { margin: 0; }
+  .series { font-size: 1.125rem; color: var(--cream); margin: 14px 0 30px; }
+  .tagline, .comps { margin-bottom: 0.2em; }
+  .hook { font-size: 1.75rem; line-height: 1.3; color: var(--limb); font-weight: 400; margin: 0.9em 0; max-width: none !important; }
+  @media (min-width: 861px) { .hook { white-space: nowrap; font-size: clamp(1.2rem, 2.05vw, 1.75rem); } }
+  /* the buy line: a plain row between two rules */
+  .facts { list-style: none; margin: 28px 0 0; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 4px 28px; color: var(--limb); font-size: 16px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
+  .links { list-style: none; margin: 18px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 17px; }
+  .links a { display: inline-block; padding: 6px 0; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 20px; padding-bottom: 64px; }
+    .hero-cover { max-width: 400px; }
   }
-  .card:hover { border-color: var(--accent); color: var(--text); }
-  .card h2 { margin-bottom: 0.3rem; }
-  .card p:last-child { margin: 0; }
+
+  .limb { display: block; width: 100%; height: clamp(56px, 9vw, 120px); background: var(--void); }
+  .planet { background: var(--planet); color: var(--limb); margin-top: -1px; }
+  .planet :global(a) { color: var(--limb); text-decoration-color: var(--limb); }
+  .arc { padding-top: 16px; padding-bottom: 64px; }
+  @media (max-width: 860px) { .arc { padding-bottom: 56px; } }
 </style>
