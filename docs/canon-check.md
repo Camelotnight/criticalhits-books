@@ -45,7 +45,7 @@ If a number changes in the vault, change it here and in `src/data/` together.
 
 ### 3D model (`src/scripts/ship-model.js`, `src/components/ShipModel.astro`)
 
-The model is ported from Robert's working model in the vault (`Series Bible/Locations/The Cooper's Reach — Working Model.html`, 2026-11-10). Only its geometry and motion came across; every visible label and line of text is held to the facts above.
+The model is ported from the author's working model in the vault (`Series Bible/Locations/The Cooper's Reach — Working Model.html`, 2026-11-10). Only its geometry and motion came across; every visible label and line of text is held to the facts above.
 
 | Shown in the model | Source |
 |---|---|
@@ -74,7 +74,7 @@ Deliberately left off the site: the ring's crew couch assignments, the shotguns 
 |---|---|
 | Minerva Station is in the Jupiter L4 Trojans, Kade's home port | S1 ("Minerva Station in Jupiter's Trojans"); Dossier Continuity Log, crossing row ("Minerva (Jupiter L4)") |
 | "The last place in the system where a captain buried in debt can still make the math work" | S1 |
-| Hercules is under construction at Minerva | Brief (approved by Robert) |
+| Hercules is under construction at Minerva | Brief (approved by the author) |
 | Callisto: anchor of USN power in the Jovian system; the claim registry | Locations MOC, Callisto entry |
 | L5: trailing Trojan habitats | Locations MOC, L5 Trojan Enclave entry |
 | Minerva → Callisto: 5.2 AU at half a g | Dossier Continuity Log, crossing row (R88) |
@@ -85,7 +85,7 @@ Astronomy, not canon: L4 leads Jupiter by 60°, L5 trails by 60°; Jupiter orbit
 
 Tagline, store blurb (S1), comp line, sign-up block, thank-you text and long bio are used verbatim from the brief's approved copy. The home page uses S1's hook and first paragraph as its short blurb.
 
-Written for the site and not in the approved copy (Robert to review):
+Written for the site and not in the approved copy (the author to review):
 
 - ARC callout: "Advance copies open around October 26. Join the list and you'll get the invitation first."
 - Ship page intro: "Built to reach people in trouble and bring them home. Pick a system to look closer."

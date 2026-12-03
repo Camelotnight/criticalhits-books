@@ -10,7 +10,7 @@ infobox:
   - ["Shipped in", "Ganymede fish, mussels, mushroom meat"]
   - ["On the side", "Chili sauce, your own bottle"]
 related: ["daily-life", "water-and-closed-loops", "minerva-station", "callisto"]
-sources: ["Jovian Station Food Stuffs & Closed Loops (options 1 to 7 and 9 ruled canon by Robert 2026-11-21; Ganymede section, ruled)", "Act 1 CH 08 (skyr at a concourse kiosk)", "Minerva Station note (arabica, commissary)", "Robert, 2026-11-21 (Ganymede fish in; Gavin on Minerva)"]
+sources: ["Jovian Station Food Stuffs & Closed Loops (options 1 to 7 and 9 ruled canon by the author 2026-11-21; Ganymede section, ruled)", "Act 1 CH 08 (skyr at a concourse kiosk)", "Minerva Station note (arabica, commissary)", "The author, 2026-11-21 (Ganymede fish in; Gavin on Minerva)"]
 ---
 
 Nothing on a station menu comes from a field. It is grown under lights, fermented in vats, bred in tanks or shipped in freeze-dried, and almost all of it is seasoned hard, because up here food tastes of less.

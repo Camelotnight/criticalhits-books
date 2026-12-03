@@ -2,8 +2,9 @@
 // The cover as a button that opens it full size (1200 x 1855) in a native dialog over a dimmed page.
 // Esc, the Close button and a click outside the image close it; focus returns to the cover; the page
 // behind does not scroll; reduced motion skips the opening animation. Used on the landing page and The Book.
+// The cover artist is credited under the cover and in the full-size view.
 import Cover from './Cover.astro';
-import { COVER_ALT } from '../config';
+import { COVER_ALT, COVER_ARTIST } from '../config';
 
 interface Props {
   width?: number;
@@ -14,8 +15,10 @@ const { width = 400, eager = false } = Astro.props;
 <button type="button" class="cover-open" aria-haspopup="dialog" aria-controls="cover-dialog" data-cover-open>
   <Cover width={width} eager={eager} />
 </button>
+<p class="cover-credit">Cover art by {COVER_ARTIST}</p>
 <dialog class="cover-dialog" id="cover-dialog" aria-label="The cover, full size" data-cover-dialog>
   <img src="/images/cover-large.jpg" width="1200" height="1855" alt={COVER_ALT} loading="lazy" decoding="async" />
+  <p class="cover-credit">Cover art by {COVER_ARTIST}</p>
   <form method="dialog"><button class="btn cover-close" type="submit">Close</button></form>
 </dialog>
 <script>
@@ -57,6 +60,8 @@ const { width = 400, eager = false } = Astro.props;
     object-fit: contain; cursor: default;
   }
   .cover-dialog form { margin: 0; }
+  .cover-credit { margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--cream); }
+  .cover-dialog .cover-credit { margin: 0; }
   .cover-close { background: var(--void); }
   @keyframes cover-in { from { opacity: 0; transform: scale(0.98); } }
   @media (prefers-reduced-motion: reduce) { .cover-dialog[open] { animation: none; } }

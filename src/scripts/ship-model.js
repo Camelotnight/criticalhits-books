@@ -1,4 +1,4 @@
-// Cooper's Reach 3D model. Ported from Robert's working model in the vault
+// Cooper's Reach 3D model. Ported from the author's working model in the vault
 // (Series Bible/Locations/The Cooper's Reach — Working Model.html), trimmed to the ship facts the site
 // already publishes. Before adding a part or a number, check it against docs/canon-check.md.
 import * as THREE from 'three';

@@ -42,4 +42,6 @@ export const FORMATS = ['Kindle', 'Paperback', 'Read free with Kindle Unlimited'
 export const FORMATS_LINE = FORMATS.join(', ');
 /** The cover's alt text, shared by the page's cover and the full-size view. */
 export const COVER_ALT = 'Cover of The Jovian Crisis, Book One of The Capa Incident, by Robert Hasleton';
+/** The cover artist, credited under the cover and in the book's structured data. */
+export const COVER_ARTIST = 'Jake Clark';
 export const TAGLINE = 'Hard science fiction from the edge of Jupiter.';
