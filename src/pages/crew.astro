@@ -46,8 +46,7 @@ const deck: { station: string; note: string; crew: Member[] }[] = [
   <section class="section">
     <div class="wrap">
       <header class="prose head">
-        <p class="eyebrow">The Crew</p>
-        <h1>The crew of <em>Cooper’s Reach</em></h1>
+        <h1>The crew of Cooper’s Reach</h1>
         <p class="lede">
           Eight people and a ship’s mind on a rescue cutter at Minerva Station, flying to work off the captain’s debt.
           The first rule aboard: <em>my air is your air</em>.
@@ -88,24 +87,26 @@ const deck: { station: string; note: string; crew: Member[] }[] = [
         </ul>
       </section>
 
-      <p class="tour"><a href="/ship/">Tour the ship they fly →</a></p>
+      <p class="tour"><a href="/ship/">Tour the ship they fly</a></p>
     </div>
   </section>
   <BookStrip />
 </Base>
 
 <style>
-  .head { margin-bottom: 2rem; }
+  .head { margin-bottom: 2.5rem; }
+  .head h1 { font-size: clamp(1.6rem, 4.6vw, 3.25rem); }
+  @media (min-width: 900px) { .head h1 { white-space: nowrap; } }
+  .station { margin: 3rem 0; }
   .station { margin: 2.25rem 0; }
   .station-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; margin-bottom: 1rem; }
-  .station-head h2 { margin: 0; font-size: 0.85rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-  .station-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-  .crew { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-  .member { border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.1rem 1.1rem; background: rgba(255, 255, 255, 0.015); }
-  .member .role { margin: 0 0 0.2rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .station-head h2 { margin: 0; font-size: 1.25rem; }
+  .station-head p { margin: 0; color: var(--muted); font-size: 1rem; }
+  .crew { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .member { padding: 0; }
+  .member .role { margin: 0 0 0.2rem; font-size: 1rem; color: var(--muted); }
   .member h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
-  .member p { margin: 0; line-height: 1.55; }
-  .member .more { display: inline-block; margin-top: 0.7rem; font-size: 0.85rem; }
-  .mind { border-color: rgba(124, 200, 220, 0.35); }
+  .member p { margin: 0; line-height: 1.6; max-width: 62ch; }
+  .member .more { display: inline-block; margin-top: 0.7rem; font-size: 1rem; }
   .tour { margin-top: 2rem; }
 </style>

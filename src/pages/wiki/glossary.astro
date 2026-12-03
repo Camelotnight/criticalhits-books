@@ -75,7 +75,7 @@ const startHere = TERMS.filter((t) => t.start).sort((a, b) => a.start! - b.start
                 <dd>
                   <p>{t.def}</p>
                   <span class="kind">{KINDS[t.kind]}</span>
-                  {t.more && <a class="more" href={`/wiki/${t.more}/`}>Read more →</a>}
+                  {t.more && <a class="more" href={`/wiki/${t.more}/`}>Read more</a>}
                 </dd>
               </div>
             ))}
@@ -155,8 +155,8 @@ const startHere = TERMS.filter((t) => t.start).sort((a, b) => a.start! - b.start
   .start {
     margin: 0 0 1.5rem;
     padding: 1.2rem 1.4rem 0.6rem;
-    background: rgba(227, 168, 87, 0.06);
-    border: 1px solid rgba(227, 168, 87, 0.35);
+    background: rgba(241, 196, 133, 0.06);
+    border: 1px solid rgba(241, 196, 133, 0.35);
     border-radius: var(--radius);
   }
   .start h2 { font-size: 1.3rem; margin: 0 0 0.3rem; }
@@ -190,4 +190,13 @@ const startHere = TERMS.filter((t) => t.start).sort((a, b) => a.start! - b.start
   .entry dd p { margin: 0 0 0.5rem; }
   .kind { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--signal); }
   .empty { margin-top: 2rem; }
+
+  /* Phase 1 restyle: ruled entries instead of bordered cards; terms in Limb, labels in sentence case. */
+  .entry { background: none; border: 0; border-top: 1px solid var(--rule); padding: 14px 0 6px; }
+  .entry:target { border-color: var(--gold); }
+  .term { font-family: var(--font-body); color: var(--limb); }
+  .kind { font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--cream); }
+  .also, .count, .field, .more { font-size: 15px; }
+  .start { background: none; border: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 20px 0; }
+  .controls { background: none; border: 0; padding-inline: 0; }
 </style>

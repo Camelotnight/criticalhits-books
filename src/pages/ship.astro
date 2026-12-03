@@ -1,26 +1,50 @@
 ---
 import BookStrip from '../components/BookStrip.astro';
 import Base from '../layouts/Base.astro';
-import ShipModel from '../components/ShipModel.astro';
+import ShipSketch from '../components/ShipSketch.astro';
+import '@fontsource/big-shoulders-stencil-display/latin-500';
 ---
 <Base title="The Ship" description="Cooper’s Reach, a Lifeline-class heavy rescue cutter: an interactive cutaway of Kade Holloway’s ship.">
-  <section class="section">
-    <div class="wrap">
-      <header class="prose head">
-        <p class="eyebrow">The Ship</p>
-        <h1><em>Cooper’s Reach</em></h1>
-        <p class="lede">
-          A <em>Lifeline</em>-class heavy rescue cutter flying a civilian search-and-rescue charter. Built to reach
-          people in trouble and bring them home. Pick a system to look closer.
-        </p>
-        <p><a href="/crew/">Meet the crew who fly her →</a></p>
-      </header>
-      <ShipModel />
+  <div class="wrap page-head">
+    <h1>Cooper’s Reach</h1>
+    <div>
+      <p class="lede">
+        A <em>Lifeline</em>-class heavy rescue cutter flying a civilian search-and-rescue charter. Built to reach
+        people in trouble and bring them home. Pick a system to look closer.
+      </p>
+      <p><a href="/crew/">Meet the crew who fly her</a></p>
     </div>
-  </section>
-  <BookStrip />
+  </div>
+  <div class="wrap">
+    <ShipSketch />
+
+    <section class="spec" aria-labelledby="spec-h">
+      <div>
+        <h2 class="plate" id="spec-h">Yard spec 8231</h2>
+        <p>Lifeline-class heavy rescue cutter. A flattened, faceted double wedge. The bow comes to a sharp deflection wedge; the stern tapers inward to hide the radiators and drone bays in its shadow.</p>
+      </div>
+      <dl class="schedule figures">
+        <dt>Length</dt><dd>74 m <span>stem to stern</span></dd>
+        <dt>Beam</dt><dd>24 m <span>across the drone sponsons</span></dd>
+        <dt>Height</dt><dd>15 m</dd>
+        <dt>Mass</dt><dd>1,050 t dry, <span>about</span> 1,380 t wet</dd>
+        <dt>Charter</dt><dd>civilian search and rescue</dd>
+        <dt>Captain</dt><dd>Kade Holloway, <span>who inherited the ship from his father, Jack.</span></dd>
+      </dl>
+    </section>
+  </div>
+  <BookStrip bare />
 </Base>
 
 <style>
-  .head { margin-bottom: 2rem; }
+  .page-head { padding-top: 56px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 56px; align-items: end; }
+  .page-head h1 { margin: 0; white-space: nowrap; }
+  .page-head p:last-child { margin-bottom: 0; }
+  @media (max-width: 820px) { .page-head { grid-template-columns: 1fr; padding-top: 36px; } .page-head h1 { white-space: normal; } }
+
+  .spec { margin-top: 80px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 56px; align-items: start; }
+  .plate { font-family: var(--font-stencil); font-weight: 500; font-size: 2.4rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); line-height: 1; margin: 0 0 0.5em; }
+  /* figures right-aligned */
+  .figures dd { text-align: right; }
+  @media (max-width: 860px) { .spec { grid-template-columns: 1fr; margin-top: 56px; } }
 </style>

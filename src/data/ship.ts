@@ -19,7 +19,7 @@ export const shipItems: ExplorerItem[] = [
         <dt>Length</dt><dd>74 m stem to stern</dd>
         <dt>Beam</dt><dd>24 m across the drone sponsons</dd>
         <dt>Height</dt><dd>15 m</dd>
-        <dt>Mass</dt><dd>1,050 t dry · about 1,380 t wet</dd>
+        <dt>Mass</dt><dd>1,050 t dry, about 1,380 t wet</dd>
         <dt>Charter</dt><dd>Civilian search and rescue</dd>
       </dl>
       <p>Captain: Kade Holloway, who inherited the ship from his father, Jack.</p>`,

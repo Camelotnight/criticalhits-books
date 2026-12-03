@@ -1,46 +1,49 @@
 ---
 // The site's one sign-up box (Kit). Form ID and wording come from src/config.ts:
 // SIGNUP_MODE 'arc' asks for advance reader copies; 'newsletter' is the approved list copy.
+// planet: the landing page's version, on the planet field under the limb, heading in Capa Display.
 import KitForm from './KitForm.astro';
 import { KIT_FORM_ID, RELEASE, SIGNUP_MODE } from '../config';
 
 interface Props {
   id?: string;
+  planet?: boolean;
 }
-const { id = 'signup' } = Astro.props;
+const { id = 'signup', planet = false } = Astro.props;
 const arc = SIGNUP_MODE === 'arc';
 ---
-<section class="signup" id={id} aria-labelledby={`${id}-title`}>
-  {arc ? (
-    <>
-      <p class="eyebrow">Advance reader copies</p>
-      <h2 id={`${id}-title`}>ARC readers wanted</h2>
-      <p>
-        Advance copies of <em>The Jovian Crisis</em>, Book One of The Capa Incident, are going out now, ahead of
-        its {RELEASE} release. Join the list to request one.
-      </p>
-    </>
-  ) : (
-    <>
-      <h2 id={`${id}-title`}>Join the list</h2>
-      <p>
-        I'm Robert Hasleton. <em>The Jovian Crisis</em>, Book One of The Capa Incident, lands {RELEASE}.
-        Join the list for release news, early chapters of Book Two, and the occasional look behind the science.
-      </p>
-    </>
-  )}
-  <p class="muted">No spam. One email when there's something worth saying.</p>
-
-  <KitForm formId={KIT_FORM_ID} id={id} />
+<section class:list={['signup', { planet }]} id={id} aria-labelledby={`${id}-title`}>
+  <div class="su-text">
+    {arc ? (
+      <>
+        <h2 id={`${id}-title`} class:list={{ display: planet }}>ARC readers wanted</h2>
+        <p>
+          Advance copies of <cite>The Jovian Crisis</cite>, Book One of The Capa Incident, are going out now, ahead of
+          its {RELEASE} release. Join the list to request one.
+        </p>
+      </>
+    ) : (
+      <>
+        <h2 id={`${id}-title`} class:list={{ display: planet }}>Join the list</h2>
+        <p>
+          I'm Robert Hasleton. <cite>The Jovian Crisis</cite>, Book One of The Capa Incident, lands {RELEASE}.
+          Join the list for release news, early chapters of Book Two, and the occasional look behind the science.
+        </p>
+      </>
+    )}
+  </div>
+  <div class="su-form">
+    <p>No spam. One email when there's something worth saying.</p>
+    <KitForm formId={KIT_FORM_ID} id={id} />
+  </div>
 </section>
 
 <style>
-  .signup {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-left: 3px solid var(--accent);
-    border-radius: var(--radius);
-    padding: clamp(1.25rem, 4vw, 2rem);
-    max-width: 40rem;
-  }
+  .signup { display: grid; gap: 8px 72px; max-width: 62ch; scroll-margin-top: 1rem; }
+  .signup h2 { margin-bottom: 0.5em; }
+  .signup.planet { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  .signup.planet h2.display { font-size: clamp(1.8rem, 3.6vw, 2.4rem); line-height: 1.05; }
+  .signup.planet p { color: var(--limb); }
+  .su-text p:last-child { margin-bottom: 0; }
+  @media (max-width: 860px) { .signup.planet { grid-template-columns: 1fr; gap: 24px; } }
 </style>

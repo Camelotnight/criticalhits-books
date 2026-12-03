@@ -1,8 +1,6 @@
 ---
-import '@fontsource-variable/space-grotesk';
-import '@fontsource/ibm-plex-sans/latin-400.css';
-import '@fontsource/ibm-plex-sans/latin-400-italic.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource-variable/literata';
+import '@fontsource-variable/literata/wght-italic.css';
 import '../styles/global.css';
 import { SIGNUP_CTA, AMAZON_URL, AMAZON_SHORT } from '../config';
 import { getImage } from 'astro:assets';
@@ -14,9 +12,11 @@ interface Props {
   noindex?: boolean;
   /** Structured data (schema.org JSON-LD) for this page. */
   jsonLd?: object[];
+  /** Set the footer on the planet field (the landing page, under the limb). */
+  planetFooter?: boolean;
 }
 
-const { title, description, noindex = false, jsonLd = [] } = Astro.props;
+const { title, description, noindex = false, jsonLd = [], planetFooter = false } = Astro.props;
 // Link previews (texts, social posts) show the cover.
 const ogCover = await getImage({ src: coverSrc, width: 800, format: 'jpg' });
 const ogImage = new URL(ogCover.src, Astro.site);
@@ -46,7 +46,8 @@ const isCurrent = (href: string) => {
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0b0f15" />
+    <link rel="preload" href="/fonts/capa-display.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#171d29" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
@@ -63,7 +64,7 @@ const isCurrent = (href: string) => {
     <header class="site-header">
       <div class="wrap bar">
         <a class="brand" href="/">
-          <span class="brand-name">Robert Hasleton</span>
+          <span class="brand-name display">Robert Hasleton</span>
           <span class="brand-sub">The Capa Incident</span>
         </a>
         <nav class="nav-wide" aria-label="Main">
@@ -71,16 +72,17 @@ const isCurrent = (href: string) => {
             {nav.map((item) => (
               <>
                 <li>
-                  <a href={item.href} class={item.mark ? 'mark' : undefined} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
                 </li>
-                {item.mark && <li><a class="buy-now" href={AMAZON_URL} rel="noopener">{AMAZON_SHORT}</a></li>}
+                {item.mark && <li><a href={AMAZON_URL} rel="noopener">{AMAZON_SHORT}</a></li>}
               </>
             ))}
+            <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
           </ul>
         </nav>
         <div class="nav-phone">
-          <a class="mark" href="/read/the-rescue/" aria-current={isCurrent('/read/the-rescue/') ? 'page' : undefined}>Read Ch. 4</a>
-          <a class="buy-now" href={AMAZON_URL} rel="noopener">{AMAZON_SHORT}</a>
+          <a class="pn" href="/read/the-rescue/" aria-current={isCurrent('/read/the-rescue/') ? 'page' : undefined}>Read Ch. 4</a>
+          <a class="pn" href={AMAZON_URL} rel="noopener">{AMAZON_SHORT}</a>
           <details class="menu">
             <summary><span class="menu-label">Menu</span></summary>
             <nav aria-label="Main">
@@ -105,10 +107,13 @@ const isCurrent = (href: string) => {
       <slot />
     </main>
 
-    <footer class="site-footer">
+    <footer class:list={['site-footer', { 'on-planet': planetFooter }]}>
       <div class="wrap foot">
         <p>© 2026 Robert Hasleton. All rights reserved.</p>
-        <p class="muted"><a href="/about/">About</a> · <a href="/about/#signup">{SIGNUP_CTA}</a></p>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href={planetFooter ? '#signup' : '/about/#signup'}>{SIGNUP_CTA}</a></li>
+        </ul>
       </div>
     </footer>
   </body>
@@ -117,107 +122,77 @@ const isCurrent = (href: string) => {
 <style>
   .skip {
     position: absolute;
-    left: 1rem;
-    top: -4rem;
+    left: -999px;
+    top: 0;
     z-index: 10;
-    padding: 0.6rem 1rem;
-    background: var(--accent);
-    color: var(--accent-ink);
+    padding: 8px 12px;
+    background: var(--limb);
+    color: var(--void);
     font-weight: 600;
-    border-radius: var(--radius);
   }
-  .skip:focus { top: 1rem; }
+  .skip:focus { left: 8px; top: 8px; }
 
-  .site-header {
-    border-bottom: 1px solid var(--line);
-    background: rgba(11, 15, 21, 0.92);
-    z-index: 5;
-  }
-  @media (min-width: 720px) {
-    .site-header { position: sticky; top: 0; backdrop-filter: blur(6px); }
-  }
+  /* Masthead: the author's name set as the cover sets it */
   .bar {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     justify-content: space-between;
-    gap: 0.5rem 1.5rem;
-    padding-block: 0.75rem;
+    gap: 12px 40px;
+    padding-top: 28px;
+    padding-bottom: 20px;
   }
-  .brand {
-    display: flex;
-    flex-direction: column;
-    text-decoration: none;
-    color: var(--text);
-    line-height: 1.2;
-  }
-  .brand-name { font-family: var(--font-display); font-weight: 600; font-size: 1.05rem; letter-spacing: 0.02em; }
-  .brand-sub { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+  .brand { display: block; text-decoration: none; color: var(--limb); }
+  .brand-name { display: block; font-size: 24px; line-height: 1.2; }
+  .brand-sub { display: block; font-size: 15px; color: var(--cream); }
 
-  nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.1rem 0.25rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
+  nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; list-style: none; margin: 0; padding: 0; }
   nav a {
     display: inline-block;
-    padding: 0.55rem 0.6rem;
-    min-height: 44px;
-    line-height: 1.8;
-    color: var(--muted);
+    padding: 4px 0;
+    font-size: 16px;
+    color: var(--cream);
     text-decoration: none;
-    font-family: var(--font-display);
-    font-size: 0.92rem;
-    border-bottom: 2px solid transparent;
   }
-  nav a:hover { color: var(--text); }
-  /* Read Ch. 4: same size as every other link, marked by a small amber dot (amber underline still means "you are here"). */
-  .bar a.mark::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 0.45rem; border-radius: 50%; background: var(--accent); vertical-align: 0.12em; }
-  /* Pre-order: a small amber button beside Read Ch. 4. */
-  .bar a.buy-now { display: inline-flex; align-items: center; min-height: 36px; margin-block: 4px; padding: 0 0.75rem; line-height: 1; border: 1px solid var(--accent); border-bottom: 1px solid var(--accent); border-radius: var(--radius); background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); font-weight: 600; font-size: 0.88rem; text-decoration: none; white-space: nowrap; }
-  .bar a.buy-now:hover { background: #f0bb70; color: var(--accent-ink); }
-  .nav-phone { display: none; align-items: center; gap: 0.25rem; }
-  .nav-phone > a.mark { padding: 0.55rem 0.6rem; min-height: 44px; line-height: 1.8; color: var(--text); text-decoration: none; font-family: var(--font-display); font-size: 0.92rem; border-bottom: 2px solid transparent; }
-  .nav-phone > a.mark[aria-current='page'] { border-bottom-color: var(--accent); }
+  nav a:hover { color: var(--limb); }
+  nav a[aria-current='page'] { color: var(--limb); box-shadow: 0 2px 0 var(--gold); }
+
+  .nav-phone { display: none; align-items: center; gap: 4px 16px; }
+  .pn { font-size: 16px; color: var(--cream); text-decoration: none; padding: 10px 0; white-space: nowrap; }
+  .pn:hover { color: var(--limb); }
+  .pn[aria-current='page'] { color: var(--limb); box-shadow: 0 2px 0 var(--gold); }
   .menu { position: relative; }
-  .menu summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 0.8rem; font-family: var(--font-display); font-size: 0.92rem; color: var(--text); border: 1px solid var(--line-strong); border-radius: var(--radius); }
+  .menu summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 12px; font-size: 16px; color: var(--limb); box-shadow: inset 0 0 0 1px var(--cream); }
   .menu summary::-webkit-details-marker { display: none; }
-  .menu summary::after { content: ''; margin-left: 0.5rem; width: 0.45rem; height: 0.45rem; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); }
-  .menu[open] summary::after { transform: rotate(-135deg) translateY(-1px); }
-  .menu nav { position: absolute; right: 0; top: calc(100% + 0.4rem); min-width: 13rem; background: #0e131a; border: 1px solid var(--line-strong); border-radius: var(--radius); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); padding: 0.35rem 0; z-index: 20; }
+  .menu nav { position: absolute; right: 0; top: calc(100% + 6px); min-width: 13rem; background: var(--void); box-shadow: inset 0 0 0 1px var(--rule), 0 12px 30px rgba(0, 0, 0, 0.5); padding: 6px 0; z-index: 20; }
   .menu nav ul { flex-direction: column; gap: 0; }
-  .menu nav a { display: block; padding: 0.55rem 1rem; }
-  .menu nav a[aria-current='page'] { border-bottom-color: transparent; color: var(--text); box-shadow: inset 2px 0 0 var(--accent); }
+  .menu nav a { display: block; padding: 10px 16px; }
+  .menu nav a[aria-current='page'] { box-shadow: inset 3px 0 0 var(--gold); }
   @media (max-width: 939px) {
     .nav-wide { display: none; }
     .nav-phone { display: flex; }
-    .bar { flex-wrap: nowrap; gap: 0.5rem; }
-    .brand-sub { white-space: nowrap; }
-    .nav-phone { gap: 0.15rem; flex-shrink: 0; }
-    .nav-phone > a.mark { white-space: nowrap; padding-inline: 0.4rem; }
-    .bar a.buy-now { padding: 0 0.6rem; }
-    .menu summary { padding: 0 0.6rem; }
+    .bar { flex-wrap: nowrap; align-items: center; gap: 12px; padding-top: 20px; padding-bottom: 16px; }
   }
   @media (max-width: 480px) {
-    .brand-name { font-size: 0.95rem; }
-    .brand-sub { display: none; }
+    .brand-name { font-size: 15px; letter-spacing: 0.14em; white-space: nowrap; }
+    .brand-sub { font-size: 14px; white-space: nowrap; }
+    .nav-phone { gap: 4px 12px; }
     /* Menu becomes a three-line icon; the word stays for screen readers. */
     .menu summary { width: 44px; justify-content: center; padding: 0; }
-    .menu summary::after { display: none; }
     .menu summary::before { content: ''; width: 18px; height: 2px; background: currentColor; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; }
     .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   }
-  @media (max-width: 350px) {
-    .nav-phone > a.mark::before { display: none; }
+  @media (max-width: 360px) {
+    .brand-sub { display: none; }
   }
-  nav a[aria-current='page'] { color: var(--text); border-bottom-color: var(--accent); }
 
   main:focus { outline: none; }
 
-  .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; font-size: 0.9rem; }
-  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+  .site-footer { border-top: 1px solid var(--faint); }
+  .site-footer.on-planet { background: var(--planet); color: var(--limb); border-top: 0; }
+  .site-footer.on-planet .foot { border-top: 1px solid rgba(239, 238, 224, 0.35); }
+  .on-planet a { text-decoration-color: var(--limb); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 28px; padding-top: 28px; padding-bottom: 40px; font-size: 15px; }
   .foot p { margin: 0; }
+  .foot ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 22px; }
 </style>
