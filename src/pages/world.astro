@@ -1,28 +1,19 @@
 ---
 import BookStrip from '../components/BookStrip.astro';
 import Base from '../layouts/Base.astro';
-import WorldApproach from '../components/WorldApproach.astro';
+// Phase 2 (2026-12-03): the first view is the system map, and each place opens a deep view.
+// WorldApproach.astro, the phase 1 map, stays in the repo unused.
+import WorldMap from '../components/WorldMap.astro';
 ---
-<Base title="The World" description="Zoom from the solar system to Minerva Station, Callisto’s Skuld City and Patroclus in The Jovian Crisis, and listen in on their radio.">
+<Base title="The World" description="Minerva Station at L4, Callisto with Skuld City and Hell One, and Patroclus at L5, in The Jovian Crisis. Go into each place and listen in on its radio.">
   <section class="world">
     <div class="wrap">
-      <header class="page-head">
-        <h1>The Jovian system</h1>
-        <p class="lede">
-          Start at the scale of the solar system and come in on Minerva Station: through the leading Trojans, down the corridor to the Hercules yards, and into the tiers where weight is class. Or take the other paths from the system view: down to Callisto and the turntable city of Skuld, or out to Patroclus at L5. Each place has its own radio.
-        </p>
-      </header>
-      <WorldApproach />
+      <WorldMap />
     </div>
   </section>
   <BookStrip />
 </Base>
 
 <style>
-  .world { padding-bottom: 0; }
-  .page-head { padding-top: 56px; padding-bottom: 40px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px 56px; align-items: end; }
-  /* one line, at a smaller size */
-  .page-head h1 { margin: 0; font-size: clamp(1.75rem, 3.4vw, 2.75rem); white-space: nowrap; }
-  .page-head p { margin: 0; }
-  @media (max-width: 820px) { .page-head { grid-template-columns: 1fr; padding-top: 36px; } .page-head h1 { white-space: normal; } }
+  .world { padding-bottom: 90px; }
 </style>

@@ -40,4 +40,6 @@ export const AMAZON_SHORT = PREORDER ? 'Pre-order' : 'Buy';
  *  a price goes stale, and Amazon shows it at the moment of purchase. */
 export const FORMATS = ['Kindle', 'Paperback', 'Read free with Kindle Unlimited', RELEASE];
 export const FORMATS_LINE = FORMATS.join(', ');
+/** The cover's alt text, shared by the page's cover and the full-size view. */
+export const COVER_ALT = 'Cover of The Jovian Crisis, Book One of The Capa Incident, by Robert Hasleton';
 export const TAGLINE = 'Hard science fiction from the edge of Jupiter.';
