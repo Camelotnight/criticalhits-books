@@ -32,7 +32,7 @@ In practice the USN controls three things:
 
 ## Its weakness
 
-Earth’s 12.8 billion people run on helium-3 fusion, and the USN buys almost all of the system’s supply. It cannot afford an interruption of even a few weeks. But its people are built for a full gee and a thick atmosphere. Jupiter’s radiation and long low-gravity tours wear them down. So the USN owns the mine and cannot work it. The [Capa](/wiki/capa/) can. That gap shapes everything at Jupiter.
+Earth’s 12.8 billion people run on helium-3 fusion, and the USN buys almost all of the system’s supply. It cannot afford an interruption of even a few weeks. But its people are built for full Earth gravity and a thick atmosphere. Jupiter’s radiation and long low-gravity tours wear them down. So the USN owns the mine and cannot work it. The [Capa](/wiki/capa/) can. That gap shapes everything at Jupiter.
 
 ## How it looks out here
 

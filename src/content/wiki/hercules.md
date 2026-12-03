@@ -39,7 +39,7 @@ On a cylinder this size, nobody says “deck.” The ground is a concourse or a 
 
 ## Behind the science
 
-Why build a cylinder instead of digging into an asteroid? Because spin gravity needs radius. A rotating cylinder hundreds of kilometers across can give a full, comfortable gee with a spin too slow for anyone to feel. Its inside surface can hold landscapes, farms and air.
+Why build a cylinder instead of digging into an asteroid? Because spin gravity needs radius. A rotating cylinder hundreds of kilometers across can give full, comfortable Earth gravity with a spin too slow for anyone to feel. Its inside surface can hold landscapes, farms and air.
 
 The catch is the material. A spinning cylinder is trying to burst all the time, a load engineers call hoop stress. Only something like carbon nanotubes is strong enough for its weight to hold together at that size. Rock makes good armor but terrible structure. So Hercules is carbon on the inside and rock on the outside.
 

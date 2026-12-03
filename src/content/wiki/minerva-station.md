@@ -8,7 +8,7 @@ infobox:
   - ["Type", "McKendree cylinder, carbon weave"]
   - ["Location", "Sun–Jupiter L4, leading Trojans"]
   - ["Distance to Jupiter", "5.2 AU · 43 light-minutes"]
-  - ["Gravity", "0 at the axis to 1.2 gee at the skin"]
+  - ["Gravity", "0 at the axis to 1.2 gravity at the skin"]
   - ["Governed by", "The Directorate (USN), with joint USN–CPA services"]
   - ["Known for", "The Arachne spinnery; claim registry"]
 related: ["hercules", "arachne-weavers", "spin-gravity", "the-trojans", "water-and-closed-loops", "daily-life"]
@@ -24,12 +24,12 @@ On a cylinder this size, “gravity” is spin, and it grows the farther you are
 | Weight | What is there |
 |---|---|
 | Zero | The docking axis: the holding stack, the locks, the endcap collars |
-| 0.8 gee | Minerva General, the station hospital |
-| 0.9 gee | The administrative tier |
-| 1.0 gee | Senior offices, one tier down |
-| 1.2 gee | **The Sump**: the outer industrial ring at the skin |
+| 0.8 gravity | Minerva General, the station hospital |
+| 0.9 gravity | The administrative tier |
+| 1.0 gravity | Senior offices, one tier down |
+| 1.2 gravity | **The Sump**: the outer industrial ring at the skin |
 
-Weight here is also class. Offices sit where the gravity is gentle and the air is quiet. The Sump is where the heat and the noise are, and where people born there grow thick-boned to carry 1.2 gee all their lives. Even the word for the ground changes. In the Sump and the working levels it is a **floor** or a **concourse**. In the administrative tiers it is a **terrace** or a **garden**. Never a deck: a deck is something on a ship.
+Weight here is also class. Offices sit where the gravity is gentle and the air is quiet. The Sump is where the heat and the noise are, and where people born there grow thick-boned to carry 1.2 gravity all their lives. Even the word for the ground changes. In the Sump and the working levels it is a **floor** or a **concourse**. In the administrative tiers it is a **terrace** or a **garden**. Never a deck: a deck is something on a ship.
 
 ## What it does
 

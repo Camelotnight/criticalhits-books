@@ -21,7 +21,7 @@ In free fall, blood doesn’t run or drip. Surface tension takes over. A slow bl
 
 ## Acceleration
 
-Hard burns are measured in gees. At three gees a body weighs three times its normal weight. Eyelids drag shut, vision narrows, and every breath fights the straps. Tiny blood vessels in the eyes can burst. Crews ride burns in **crash couches** that tilt them flat against the push and hold them in gel. The worse the burn, the flatter you lie.
+Hard burns are measured against Earth’s gravity. At 3 gravity a body weighs three times its normal weight. Eyelids drag shut, vision narrows, and every breath fights the straps. Tiny blood vessels in the eyes can burst. Crews ride burns in **crash couches** that tilt them flat against the push and hold them in gel. The worse the burn, the flatter you lie.
 
 Ships carry **cerebral flow support**: injectors primed to push medicine that keeps blood moving to the brain during a hard burn, so the crew doesn’t black out.
 
