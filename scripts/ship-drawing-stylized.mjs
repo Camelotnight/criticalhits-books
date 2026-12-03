@@ -1,0 +1,137 @@
+// Option A for the Ship page: the original stylized Cooper's Reach outline (side view and top view), drawn with
+// the same discipline as the model projection in scripts/ship-drawing.mjs: three line weights, hatching on the
+// shadow side, dashed internal parts, thin dimension lines in the rule colour, gold for the selected system only.
+// Internal parts sit where the 3D model (src/scripts/ship-model.js) puts them, mapped onto the stylized hull.
+//   node scripts/ship-drawing-stylized.mjs [trace.svg]
+// Writes src/components/ship-drawing-stylized.svg, run through SVGO.
+import { writeFileSync } from 'node:fs';
+import { optimize } from 'svgo';
+
+// The stylized hull, in its own units: bow at x=0, stern at x=740. Side view 150 high, top view 240 across.
+const SIDE = [[0, 85], [150, 22], [470, 0], [650, 24], [740, 56], [740, 100], [650, 128], [470, 150], [150, 136]];
+const TOP = [[0, 120], [170, 52], [400, 42], [430, 0], [560, 0], [590, 46], [740, 82], [740, 158], [590, 194], [560, 240], [430, 240], [400, 198], [170, 188]];
+const KEEL = [[0, 85], [470, 74], [740, 78]]; // the side view's long seam
+// Model metres to stylized units: bow (model z 37) at x=0, nozzle exit (z -37.7) at x=740; 10 units a metre across.
+const X = (z) => ((37 - z) / 74.7) * 740;
+const SY = (y) => 75 - y * 10; // side view, model y up
+const TY = (x) => 120 - x * 10; // top view, port up
+
+// edges of a closed outline at x: [top, bottom]
+const span = (poly, x) => {
+  const ys = [];
+  for (let i = 0; i < poly.length; i++) {
+    const [ax, ay] = poly[i], [bx, by] = poly[(i + 1) % poly.length];
+    if (ax === bx) continue;
+    if (x >= Math.min(ax, bx) && x <= Math.max(ax, bx)) ys.push(ay + ((by - ay) * (x - ax)) / (bx - ax));
+  }
+  return [Math.min(...ys), Math.max(...ys)];
+};
+const r1 = (v) => Math.round(v * 10) / 10;
+const pts = (a) => a.map(([x, y]) => `${r1(x)},${r1(y)}`).join(' ');
+const poly = (a) => `M${pts(a)}Z`;
+const line = (a) => `M${pts(a)}`;
+const rect = (x0, x1, y0, y1) => `M${r1(x0)},${r1(y0)}H${r1(x1)}V${r1(y1)}H${r1(x0)}Z`;
+// a box clipped to the inside of the outline (the drum is taller than the stylized hull at its station)
+const inRect = (P, x0, x1, y0, y1) => {
+  const [t, b] = [Math.max(...[x0, x1].map((x) => span(P, x)[0])), Math.min(...[x0, x1].map((x) => span(P, x)[1]))];
+  return rect(x0, x1, Math.max(y0, t + 4), Math.min(y1, b - 4));
+};
+
+// ---------- the parts ----------
+// panel seams: two or three per view
+const keelGap = [X(10), X(-6)]; // broken where the sponson stands in front of it
+const seamSide = [line([KEEL[0], [keelGap[0], 85 - (11 * keelGap[0]) / 470]]), line([[keelGap[1], 85 - (11 * keelGap[1]) / 470], KEEL[1], KEEL[2]]),
+  line([[150, 22], [150, 136]]), line([[470, 0], [470, 150]])].join('');
+const seamTop = [line([[0, 120], [740, 120]]), line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
+// the sponsons: in the top view they are the bulge; a seam closes each against the hull
+const rescueSide = rect(X(10), X(-6), SY(1.8), SY(-1.8)) + line([[-32, 85], [0, 85]]);
+const rescueTop = line([[400, 42], [590, 46]]) + line([[400, 198], [590, 194]]) + line([[-32, 120], [0, 120]]);
+// RCS blocks on the hull shoulders. The model has them at z 13 and -10; on the stylized hull -10 falls on the
+// sponson bulge, so the aft pair sits on the aft shoulder (x 650) instead.
+const rcs = [X(13), 650].flatMap((x) => {
+  const [tt, tb] = span(TOP, x);
+  return [rect(x - 5, x + 5, SY(0) - 5, SY(0) + 5), rect(x - 5, x + 5, tt - 5, tt + 5), rect(x - 5, x + 5, tb - 5, tb + 5)];
+}).join('');
+// internal parts, dashed
+const ring = inRect(SIDE, X(2.5), X(-2.5), SY(8), SY(-8)) + inRect(TOP, X(2.5), X(-2.5), TY(8), TY(-8));
+const torch = rect(X(-22.5), X(-32.5), SY(2.4), SY(-2.4)) + rect(X(-22.5), X(-32.5), TY(2.4), TY(-2.4));
+const command = rect(X(28.5), X(20.5), SY(2.9), SY(-0.5)) + rect(X(28.5), X(20.5), TY(4.5), TY(-4.5));
+const caretaker = rect(X(-5.45), X(-6.95), SY(-0.8), SY(-1.8)) + rect(X(-5.45), X(-6.95), TY(0.65), TY(-0.65));
+const radiators = [[-12, -18, 7], [-26, -32, 5.2]].flatMap(([a, b, x]) => [1, -1].map((s) => rect(X(a), X(b), TY(s * x) - 2.5, TY(s * x) + 2.5))).join('');
+
+// hatching on the shadow side, a little uneven
+let seed = 11;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const hatch = (P, from, to, len, skip = () => false) => {
+  const out = [];
+  for (let x = from; x < to; x += 9 + rnd() * 4) {
+    if (skip(x)) continue;
+    const y = span(P, x)[1] - 2, l = len * (0.75 + rnd() * 0.45);
+    out.push(`M${r1(x)},${r1(y)}l${r1(l * 0.5)},${r1(-l * 0.866)}`);
+  }
+  return out.join('');
+};
+const hatchSide = hatch(SIDE, 160, 640, 16);
+const hatchTop = hatch(TOP, 180, 700, 14, (x) => x > 385 && x < 600);
+
+// ---------- the page ----------
+// Two bands on the 900 x 700 page; the drawing is scaled to leave room on the left for the vertical measures.
+const K = 0.9, OX = 170, SIDE_Y = 110, TOP_Y = 390;
+const g = (y, body) => `<g transform="translate(${OX},${y}) scale(${K})">${body}</g>`;
+const P = (cls, d, part) => `<path class="${cls}"${part ? ` data-part="${part}"` : ''} d="${d}"/>`;
+const grid = [...Array.from({ length: 19 }, (_, i) => `M${i * 50},0V700`), ...Array.from({ length: 15 }, (_, i) => `M0,${i * 50}H900`)].join('');
+const band = (sideOrTop) => {
+  const S = sideOrTop === 'side';
+  const pick = (a, b) => (S ? a : b);
+  return [
+    P('hd', pick(ring.split('Z')[0] + 'Z', ring.split('Z')[1] + 'Z'), 'ring'),
+    P('hd', pick(torch.split('Z')[0] + 'Z', torch.split('Z')[1] + 'Z'), 'torch'),
+    P('hd', pick(command.split('Z')[0] + 'Z', command.split('Z')[1] + 'Z'), 'command'),
+    P('hd', pick(caretaker.split('Z')[0] + 'Z', caretaker.split('Z')[1] + 'Z'), 'caretaker'),
+    S ? '' : P('hd', radiators, 'radiators'),
+    P('ht', pick(hatchSide, hatchTop)),
+    P('sm', pick(seamSide, seamTop)),
+    P('sm', pick(rescueSide, rescueTop), 'rescue'),
+    P('sm', rcs.split('Z').filter(Boolean).filter((_, i) => (S ? i % 3 === 0 : i % 3 !== 0)).map((d) => d + 'Z').join(''), 'rcs'),
+    P('ol', poly(pick(SIDE, TOP))),
+  ].join('');
+};
+// dimensions, in page units
+const sx = (x) => OX + x * K;
+const DX = 125, T = 7, GAP = 78, DY = SIDE_Y + 190 * K + 20;
+const xb = sx(0), xs = sx(740), xm = (xb + xs) / 2;
+const sTop = SIDE_Y, sBot = SIDE_Y + 150 * K, tTop = TOP_Y, tBot = TOP_Y + 240 * K;
+const dims = [
+  `M${r1(xb)},${r1(DY)}H${r1(xm - GAP)}M${r1(xm + GAP)},${r1(DY)}H${r1(xs)}M${r1(xb)},${r1(DY - T)}V${r1(DY + T)}M${r1(xs)},${r1(DY - T)}V${r1(DY + T)}`,
+  `M${DX},${r1(sTop)}V${r1(sBot)}M${DX - T},${r1(sTop)}H${DX + T}M${DX - T},${r1(sBot)}H${DX + T}`,
+  `M${DX},${r1(tTop)}V${r1(tBot)}M${DX - T},${r1(tTop)}H${DX + T}M${DX - T},${r1(tBot)}H${DX + T}`,
+].join('');
+const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" aria-label="Cooper's Reach in outline: side view above, 74 m long and 15 m high, and top view below, 24 m across. Bow at left, stern at right.">
+${P('grid', grid)}
+${g(SIDE_Y, band('side'))}
+${g(TOP_Y, band('top'))}
+${P('dm', dims)}
+<text class="mark" x="${r1(xm)}" y="${r1(DY + 10)}" text-anchor="middle">74 m</text>
+<text class="mark" x="${DX - 16}" y="${r1((sTop + sBot) / 2 + 10)}" text-anchor="end">15 m</text>
+<text class="mark" x="${DX - 16}" y="${r1((tTop + tBot) / 2 + 10)}" text-anchor="end">24 m</text>
+<text class="lbl" x="${r1(sx(-32))}" y="${r1(sTop - 26)}">bow</text>
+<text class="lbl" x="${r1(xs)}" y="${r1(sTop - 26)}" text-anchor="end">stern</text>
+</svg>`;
+const svgo = (s) => optimize(s, { multipass: true, floatPrecision: 1, plugins: [{ name: 'preset-default', params: { overrides: { mergePaths: false } } }] }).data;
+const out = svgo(drawing).replace('<svg ', '<svg role="img" '); // SVGO drops the role; the page needs it
+writeFileSync(new URL('../src/components/ship-drawing-stylized.svg', import.meta.url), out + '\n');
+console.log(`ship-drawing-stylized.svg: ${out.length} bytes`);
+
+// the tracing page: US Letter at 300 dpi, black on white, outline and seams only
+const trace = process.argv[2];
+if (trace) {
+  const W = 2550, M = 225, k = (W - 2 * M) / 780, ox = M + 32 * k;
+  const view = (y, ol, sm) => `<g transform="translate(${r1(ox)},${y}) scale(${r1(k * 1000) / 1000})" fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round">
+<path d="${ol}" stroke-width="${r1(6 / k)}"/><path d="${sm}" stroke-width="${r1(3 / k)}"/></g>`;
+  const smSide = seamSide + rescueSide + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 === 0).map((d) => d + 'Z').join('');
+  const smTop = seamTop + rescueTop + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 !== 0).map((d) => d + 'Z').join('');
+  const page = `<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 ${W} 3300"><rect width="${W}" height="3300" fill="#fff"/>
+${view(1000, poly(SIDE), smSide)}${view(1850, poly(TOP), smTop)}</svg>`;
+  writeFileSync(trace, svgo(page) + '\n');
+  console.log(`tracing page: ${trace}`);
+}
