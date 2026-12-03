@@ -297,6 +297,22 @@
         <div class="below"><p class="keys">Keys: <kbd>+</kbd> and <kbd>−</kbd> change scale. Every place is also in the list.</p><button type="button" class="motion" id="motion" aria-pressed="false">Motion: on</button></div>
       </figure>
 
+      <!-- the radio sits beside the map (under it on a phone), where it can be heard while the map is in use -->
+      <div class="radio-col">
+        <section class="traffic" id="traffic" aria-labelledby="trafficlabel">
+          <div class="tr-head">
+            <p class="tr-title" id="trafficlabel"><span class="live" aria-hidden="true"></span>Minerva Traffic</p>
+            <span class="tr-clock" id="trclock">Second shift</span>
+          </div>
+          <ol class="tr-log" id="trlog" role="log" aria-live="off" aria-label="Minerva Traffic channel"></ol>
+          <p class="sr-only" id="trsay" aria-live="polite"></p>
+          <p class="tr-idle" id="tridle">Zoom in from the system view to hear the local radio: Minerva, Hell One, Skuld City or Patroclus.</p>
+          <div class="tr-ctl">
+            <button type="button" id="trpause" aria-pressed="false">Pause</button>
+            <button type="button" id="trnext">Next call</button>
+          </div>
+        </section>
+      </div>
       <div class="console">
         <section class="weigh" id="weigh" aria-labelledby="wgtitle" hidden>
           <p class="wg-title" id="wgtitle">Your weight on Minerva</p>
@@ -315,19 +331,6 @@
           <div class="tk-head"><p class="tk-name" id="tkname"></p><span class="tk-unit" id="tkunit"></span></div>
           <div class="tk-tape"><div class="tk-run" id="tkrun"></div></div>
           <p class="tk-note" id="tknote"></p>
-        </section>
-        <section class="traffic" id="traffic" aria-labelledby="trafficlabel">
-          <div class="tr-head">
-            <p class="tr-title" id="trafficlabel"><span class="live" aria-hidden="true"></span>Minerva Traffic</p>
-            <span class="tr-clock" id="trclock">Second shift</span>
-          </div>
-          <ol class="tr-log" id="trlog" role="log" aria-live="off" aria-label="Minerva Traffic channel"></ol>
-          <p class="sr-only" id="trsay" aria-live="polite"></p>
-          <p class="tr-idle" id="tridle">Zoom in from the system view to hear the local radio: Minerva, Hell One, Skuld City or Patroclus.</p>
-          <div class="tr-ctl">
-            <button type="button" id="trpause" aria-pressed="false">Pause</button>
-            <button type="button" id="trnext">Next call</button>
-          </div>
         </section>
         <div class="card" id="card" aria-live="polite"></div>
       </div>
@@ -566,7 +569,7 @@ svg text{font-family:var(--font-display)}
 
 /* Phase 1 restyle (2026-12-03): the scale steps are a ladder on the map's left edge, a column on desktop
    and a row on a phone. Labels are Literata in sentence case; no rounded cards. */
-&{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:start}
+&{display:grid;grid-template-columns:172px minmax(0,1fr) minmax(0,300px);align-items:start}
 .routes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
 .routes .rl{display:none}
 .routes button{font-family:var(--font-body);font-size:17px;color:var(--cream);background:none;border:1px solid var(--line);border-radius:0;padding:9px 16px;min-height:44px}
@@ -575,7 +578,7 @@ svg text{font-family:var(--font-display)}
 #railstops{display:flex;flex-direction:column}
 .rail button{all:unset;box-sizing:border-box;cursor:pointer;display:block;position:relative;padding:10px 12px 10px 38px;min-height:44px;font-family:var(--font-body);border:0}
 #railstops button::before,#railstops button+button::before{content:"";position:absolute;left:0;top:22px;width:18px;border-top:2px solid var(--cream);transform:none;font-size:0}
-.rail button .s{display:block;font-family:var(--font-body);font-size:20px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.2;color:var(--cream)}
+.rail button .s{display:block;white-space:nowrap;font-family:var(--font-body);font-size:17px;font-weight:600;letter-spacing:0;text-transform:none;line-height:1.2;color:var(--cream)}
 .rail button .t{display:block;font-size:15px;line-height:1.3;color:var(--cream)}
 .rail button[aria-current="step"]{background:none}
 .rail button[aria-current="step"] .s,.rail button[aria-current="step"] .t{color:var(--limb)}
@@ -588,8 +591,9 @@ svg text{font-family:var(--font-display)}
 .approach{display:contents}
 .approach>figure{grid-column:2;grid-row:2;min-width:0}
 .canvas{border-radius:0;border-left:0}
+.radio-col{grid-column:3;grid-row:2;min-width:0;padding-left:24px;display:flex;flex-direction:column;gap:16px}
 .console{grid-column:1/-1;grid-row:3;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px 64px;margin-top:48px;align-items:start}
-.console>.card{grid-column:1;grid-row:1/span 3}
+.console>.card{grid-column:1;grid-row:1/span 2}
 .console>section{grid-column:2}
 .rule-label{font-family:var(--font-body);font-size:16px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--limb)}
 .rule-label::after{display:none}
@@ -629,11 +633,12 @@ kbd{font-family:var(--font-body);border-radius:0;color:var(--limb)}
   #railstops button{flex:1;padding:26px 6px 10px 8px;text-align:left}
   #railstops button::before,#railstops button+button::before{left:8px;top:10px}
   #railstops button[aria-current="step"]::before{top:9px}
-  .rail button .s{font-size:15px}
+  .rail button .s{font-size:15px;white-space:normal}
   .rail button .t{font-size:13px}
   .approach>figure{grid-column:1;grid-row:3}
   .canvas{border-left:1px solid var(--line)}
-  .console{grid-row:4;grid-template-columns:1fr;margin-top:40px}
+  .radio-col{grid-column:1;grid-row:4;padding-left:0;margin-top:24px}
+  .console{grid-row:5;grid-template-columns:1fr;margin-top:32px}
   .console>.card,.console>section{grid-column:1;grid-row:auto}
 }
 
@@ -652,7 +657,7 @@ kbd{font-family:var(--font-body);border-radius:0;color:var(--limb)}
   const tierHot = (g) => { const d = D(g), x = 470; return [x, APEX[1] + Math.sqrt(d * d - (x - 400) ** 2)]; };
 
   const STOPS = [
-    { name: 'The system', field: 'Field · Sun, Jupiter, L4 · not to scale', crumbs: ['Sun'], focus: pc(131, 343), items: [
+    { name: 'The System', field: 'Field · Sun, Jupiter, L4 · not to scale', crumbs: ['Sun'], focus: pc(131, 343), items: [
       { id: 'minerva', label: 'Minerva Station (L4)', at: pc(136.9, 330), kicker: 'Jupiter L4 · leading Trojans', title: 'Minerva Station',
         html: '<p>Sixty degrees ahead of Jupiter on its orbit, in the leading Trojan swarm. L4, Jupiter and the Sun form an equilateral triangle, so Minerva sits as far from Jupiter as Jupiter sits from the Sun.</p>',
         facts: [['To Jupiter', '5.2 AU · 778 million km'], ['Light to Jupiter', '43 minutes'], ['Light to Geneva', '41 minutes']],
@@ -689,7 +694,7 @@ kbd{font-family:var(--font-body);border-radius:0;color:var(--limb)}
         html: '<p>Where Titan’s nitrogen tankers deliver the air of L4. Minerva breathes nitrogen and oxygen shipped in through here.</p><p class="sci">624 Hektor is a real asteroid, the largest known Jupiter Trojan: a Trojan hero that ended up in the Greek camp.</p>',
         wiki: ['titan-technate', 'Titan Technate Collective'] },
     ]},
-    { name: 'The corridor', field: 'Field · Minerva to Hercules · ~50,000 km', crumbs: ['Sun', 'L4', 'Corridor'], focus: pc(160, 460), items: [
+    { name: 'The Corridor', field: 'Field · Minerva to Hercules · ~50,000 km', crumbs: ['Sun', 'L4', 'Corridor'], focus: pc(160, 460), items: [
       { id: 'stack', label: 'The holding stack', at: pc(250, 460), kicker: 'Minerva endcap · zero gee', title: 'The holding stack',
         html: '<p>Ships queue off Minerva’s endcap for the locks, under strobing collar lights. On a bad day the stack backs up past the secondary collar, and a corporate hauler, dark on the public registry, can still cut straight to the front.</p>',
         facts: [['Cleared by', 'Minerva Traffic'], ['Weight', 'zero, on the docking axis']],
@@ -711,7 +716,7 @@ kbd{font-family:var(--font-body);border-radius:0;color:var(--limb)}
         facts: [['From', 'the cloud platforms of Venus'], ['Route', 'a slow Hohmann transfer']],
         wiki: ['arachne-weavers', 'Arachne weavers'] },
     ]},
-    { name: 'Minerva', field: 'Field · Minerva, axis to skin · not to scale', crumbs: ['Sun', 'L4', 'Corridor', 'Minerva'], items: [
+    { name: 'Minerva', field: 'Field · Minerva, Axis to Skin · not to scale', crumbs: ['Sun', 'L4', 'Corridor', 'Minerva'], items: [
       { id: 'axis', g: 0, label: 'The axis · 0 gee', at: pc(400, 64), kicker: '0 gee', title: 'The docking axis',
         html: '<p>Weightless. The holding stack, the Minerva locks and the endcap collars. Corridors run off the axis on radial arms, and radial elevators carry you down toward the skin.</p>',
         facts: [['Weight', 'zero']], wiki: ['spin-gravity', 'Spin gravity'] },
@@ -749,7 +754,7 @@ kbd{font-family:var(--font-body);border-radius:0;color:var(--limb)}
     { name: 'Skuld City', field: 'Field · Skuld City, rim to rim · cross-section', lagline: 'Light, Callisto to L4 · 43 min', items: [
       { id: 'apron', r: 0, label: 'Zenith Apron', at: pc(400, 100), kicker: 'Skuld City · the front door', title: 'The Zenith Apron',
         html: '<p>Every visitor arrives here. Drop shuttles from Hell One settle onto static pads at the top of the city’s spin axis, where nothing turns and Callisto’s own eighth of a gee is all the weight you get. Arrivals drift more than they walk, in a loose, half-floating shuffle through the transfer hub. Freight cages drop down a fixed central spindle, and radial cars carry people out along the spokes, their weight building with every kilometer.</p>',
-        facts: [['On the pads', 'an eighth of a gee, the moon’s own'], ['At the hub', 'the spin adds nothing']],
+        facts: [['On the pads', 'an eighth of a gee, the moon’s own'], ['At the Hub', 'the spin adds nothing']],
         wiki: ['callisto', 'Callisto'] },
       { id: 'ring', r: 1, label: 'The turntable ring', at: pc(133, 222), kicker: 'Skuld City · eight-tenths of a gee', title: 'The turntable ring',
         html: '<p>A city where down is nine degrees off true. The floor is built square to the spin, so the moon’s own pull tips everything a little sideways. Turn on a tap and the water falls crooked, bending antispinward. Newcomers lean the wrong way for days, and the ring’s deep hum never stops under their feet.</p>',
@@ -781,7 +786,7 @@ kbd{font-family:var(--font-body);border-radius:0;color:var(--limb)}
         html: '<p>Two worlds orbiting each other, and a town in the calm between them. Patroclus and Menoetius are ice and frozen mud, lighter than water.</p><p class="sci">The pair is real: 617 Patroclus and Menoetius, a binary Trojan that NASA’s Lucy mission is set to visit.</p>',
         facts: [['Made of', 'ice and frozen mud'], ['Best departure point for', 'Saturn and the outer system']],
         wiki: ['the-trojans', 'The Trojans'] },
-      { id: 'hub', label: 'The hub', at: pc(436, 266), kicker: 'The calm between the lobes', title: 'The hub', // (green)
+      { id: 'hub', label: 'The Hub', at: pc(436, 266), kicker: 'The calm between the lobes', title: 'The Hub', // (green)
         html: '<p>The hub of the Capa at Jupiter sits between the two lobes: docks, an administrative block and a chartered terminal. The USN keeps a nominal presence. The Capa run it.</p>',
         wiki: ['capa', 'The Capa'] },
       { id: 'clusters', label: 'The clusters', at: pc(600, 470), kicker: 'Built into the rock', title: 'The clusters', // (green)
@@ -841,7 +846,7 @@ kbd{font-family:var(--font-body);border-radius:0;color:var(--limb)}
   // ---- Routes (green v4): the System view opens three zoom paths. Every stop has one parent.
   const PARENT = [null, 0, 1, 2, 0, 4, 0];
   const ROUTES = { minerva: [0, 1, 2, 3], callisto: [0, 4, 5], patroclus: [0, 6] };
-  const RAIL = [['The system', '5.2 AU'], ['The Trojans', 'L4'], ['The corridor', '~50,000 km'], ['Minerva', 'axis to skin'],
+  const RAIL = [['The System', '5.2 AU'], ['The Trojans', 'L4'], ['The Corridor', '~50,000 km'], ['Minerva', 'Axis to Skin'],
     ['Callisto', '1.88M km'], ['Skuld City', '90 km'], ['Patroclus', 'L5']];
   const FOCUS_IN = { 1: STOPS[0].focus, 2: STOPS[1].focus, 3: STOPS[2].focus, 4: pc(294.8, 218.3), 5: pc(395, 262), 6: pc(677.1, 340) };
   let route = 'minerva';

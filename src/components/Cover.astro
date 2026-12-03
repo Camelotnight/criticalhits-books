@@ -3,6 +3,7 @@
 // automatically. Until then a typographic stand-in renders in its place.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { COVER_ALT } from '../config';
 
 interface Props {
   width?: number;
@@ -12,7 +13,7 @@ const { width = 420, eager = false } = Astro.props;
 
 const found = import.meta.glob<{ default: ImageMetadata }>('../assets/cover.{jpg,jpeg,png,webp}', { eager: true });
 const cover = Object.values(found)[0]?.default;
-const alt = 'Cover of The Jovian Crisis, Book One of The Capa Incident, by Robert Hasleton';
+const alt = COVER_ALT;
 ---
 {cover ? (
   <Image
