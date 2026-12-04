@@ -20,6 +20,11 @@ const wiki = defineCollection({
     section: z.enum(['powers', 'places', 'science', 'gear', 'life']),
     order: z.number().default(50),
     summary: z.string(),
+    /** What a Google searcher sees: the page's title and description in search results, and in link previews.
+     *  Real-world first, so someone searching the science finds the answer. Optional; without them the page
+     *  uses "<title> · The Jovian Crisis" and the in-world summary. */
+    searchTitle: z.string().optional(),
+    searchDescription: z.string().optional(),
     aka: z.array(z.string()).optional(),
     infobox: z.array(z.tuple([z.string(), z.string()])).optional(),
     // "New to the book?" box: two or three [label, one plain sentence] rows for a first-time reader.
