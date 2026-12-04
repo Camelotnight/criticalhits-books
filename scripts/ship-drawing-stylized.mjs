@@ -114,15 +114,16 @@ const gaps = COLLAR ? [[DP.c - DP.root, DP.c + DP.root]] : DRONES ? [[DP.c - DP.
 // dots of uneven length and spacing. Seeded, so it is the same every build.
 let pen = 7;
 const pr = () => ((pen = (pen * 48271) % 2147483647) / 2147483647);
-const handLine = ([x0, y0], [x1, y1]) => {
+const handLine = ([x0, y0], [x1, y1], o = {}) => {
+  const gap = o.gap ?? 1, dotP = o.dotP ?? 0.28, long = o.long ?? 22;
   const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, out = [];
   for (let t = pr() * 4; t < L - 1; ) {
-    const dot = pr() < 0.28, len = Math.min(dot ? 0.6 : 5 + pr() ** 1.5 * 22, L - t);
+    const dot = pr() < dotP, len = Math.min(dot ? 0.6 : 5 + pr() ** 1.5 * long, L - t);
     pr(); pr(); const off = 0, tip = 0; // every stroke on the line (the author's ruling); the two draws keep the pattern
     const a = [x0 + ux * t - uy * (off - tip / 2), y0 + uy * t + ux * (off - tip / 2)];
     const b = [x0 + ux * (t + len) - uy * (off + tip / 2), y0 + uy * (t + len) + ux * (off + tip / 2)];
     out.push(line([a, b]));
-    t += len + 3.5 + pr() * 6;
+    t += (len + 3.5 + pr() * 6) * (len < 1 ? 1 : gap);
   }
   return out.join('');
 };
@@ -213,8 +214,30 @@ const hatch = (P, from, to, len, skip = () => false) => {
   }
   return out.join('');
 };
-const hatchSide = hatch(SIDE, 160, 640, 16);
-const hatchTop = hatch(TOP, 180, 700, 14, (x) => (WINGS ? (x > WX - W_ROOT - 12 && x < WX + W_ROOT + 8) || (DRONES && x > DP.c - DP.root - 12 && x < DP.c + DP.root + 8) : !NOPODS && x > SP.b0 - 15 && x < SP.b1 + 10));
+// HATCH: the texture on the shadow side. ticks: even diagonal hatching. trail: one row of the author's pen rhythm
+// (dashes and dots) just inside the shadow edge. band: two staggered rows of it. mixed: diagonal ticks of uneven
+// length and spacing, some only dots.
+const HATCH = process.env.HATCH ?? 'ticks';
+const edgeRun = (P, from, to, inset, o) => {
+  const xs = [from, ...P.map((q) => q[0]).filter((x) => x > from && x < to), to].sort((a, b) => a - b).filter((x, i, a) => a.indexOf(x) === i);
+  const pt = (x) => [x, span(P, x)[1] - inset];
+  return xs.slice(1).map((x, i) => handLine(pt(xs[i]), pt(x), o)).join('');
+};
+const mixed = (P, from, to, len) => {
+  const out = [];
+  for (let x = from; x < to; x += 6 + pr() * 12) {
+    const y = span(P, x)[1] - 2, k = pr();
+    if (k < 0.25) out.push(`M${r1(x + 2)},${r1(y - 3)}l0.3,-0.5`);
+    else { const l = len * (0.35 + pr() * 0.8); out.push(`M${r1(x)},${r1(y)}l${r1(l * 0.5)},${r1(-l * 0.866)}`); }
+  }
+  return out.join('');
+};
+const texture = (P, from, to, len) =>
+  HATCH === 'trail' ? edgeRun(P, from, to, 5, { gap: 1.3 })
+  : HATCH === 'band' ? edgeRun(P, from, to, 4, { gap: 1.2 }) + edgeRun(P, from + 40, to - 60, 9, { gap: 2.2, dotP: 0.45, long: 12 })
+  : HATCH === 'mixed' ? mixed(P, from, to, len) : null;
+const hatchSide = texture(SIDE, 160, 640, 16) ?? hatch(SIDE, 160, 640, 16);
+const hatchTop = texture(TOP, 180, 700, 14) ?? hatch(TOP, 180, 700, 14, (x) => (WINGS ? (x > WX - W_ROOT - 12 && x < WX + W_ROOT + 8) || (DRONES && x > DP.c - DP.root - 12 && x < DP.c + DP.root + 8) : !NOPODS && x > SP.b0 - 15 && x < SP.b1 + 10));
 
 // ---------- the page ----------
 // Two bands on the 900 x 700 page; the drawing is scaled to leave room on the left for the vertical measures.
