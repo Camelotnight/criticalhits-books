@@ -30,7 +30,8 @@ const TOP0 = (() => {
 const WINGS = process.env.WINGS || '';
 const RING_WIDE = process.env.RING === 'wide' || !!WINGS;
 const NOPODS = process.env.PODS === '0' || !!WINGS;
-const WX = 470, W_ROOT = 50, W_TIP = 25; // wing centre, half-lengths at root and tip
+// RINGX=mid puts the ring (and its collar) at the ship's midpoint instead of the tallest frame
+const WX = process.env.RINGX === 'mid' ? 370 : 470, W_ROOT = 50, W_TIP = 25; // wing centre, half-lengths at root and tip
 const COLLAR = WINGS === 'collar';
 const W_REACH = WINGS === 'fairing' ? 20 : COLLAR ? 30 : 0; // top-view y of the wing tip (0 = the 24 m beam)
 // With the fairings the hull is drawn 17 m high so the 16 m ring fits inside it; the side view is stretched to suit.
@@ -39,7 +40,7 @@ const H_M = WINGS === 'fairing' ? 17 : 15, HS = H_M / 15;
 // 18 m across both ways, so the hull stays 15 m and the collar shows as the same small bump in both views.
 const C_OUT = 15; // how far the collar stands off the hull's top and bottom in the side view (units)
 // ...and small drone sponsons, homes for the two crawler drones, sit forward of the ring (Rescue kit)
-const DP = { c: 340, root: 40, tip: 22, reach: COLLAR ? 36 : 30 };
+const DP = { c: process.env.RINGX === 'mid' ? 485 : 340, root: 40, tip: 22, reach: COLLAR ? 36 : 30 };
 const DRONES = WINGS === 'fairing' || COLLAR;
 const TOP = TOP0;
 const POD = (s) => line([[SP.b0, s(hullEdge(SP.b0))], [SP.f0, s(0)], [SP.f1, s(0)], [SP.b1, s(hullEdge(SP.b1))]]);
@@ -88,7 +89,7 @@ const keelGap = WINGS ? [WX - W_ROOT, WX + W_ROOT] : NOPODS ? [SP.f0, SP.f0] : [
 // the keel: the bow-to-frame and frame-to-stern straights, broken where a sponson or wing stands in front
 const keelY = (x) => (x <= 470 ? 85 - (11 * x) / 470 : 74 + (4 * (x - 470)) / 270);
 const keelPts = (x0, x1) => [[x0, keelY(x0)], ...(x0 < 470 && x1 > 470 ? [[470, 74]] : []), [x1, keelY(x1)]];
-const fairing = WINGS === 'fairing' || COLLAR;
+const fairing = WINGS === 'fairing' || (COLLAR && WX === 470); // no frame line through the ring
 const gaps = COLLAR ? [[DP.c - DP.root, DP.c + DP.root]] : DRONES ? [[DP.c - DP.root, DP.c + DP.root], [WX - W_ROOT, WX + W_ROOT]] : [keelGap];
 const keelRuns = [];
 { let from = 0; for (const [a, b] of gaps) { keelRuns.push(line(keelPts(from, a))); from = b; } keelRuns.push(line(keelPts(from, 740))); }
@@ -126,7 +127,7 @@ const rcs = [X(13), 650].flatMap((x) => {
 }).join('');
 // internal parts, dashed
 const ring = COLLAR
-  ? rect(445, 495, 75 - 80, 75 + 80) + rect(445, 495, 40, 200)
+  ? rect(WX - 25, WX + 25, 75 - 80, 75 + 80) + rect(WX - 25, WX + 25, 40, 200)
   : RING_WIDE
   ? inRect(SIDE, 445, 495, 75 - 80 / HS, 75 + 80 / HS) + inRect(TOP, 445, 495, 40, 200) // 16 m drum, 5 m wide, at the tallest frame
   : inRect(SIDE, X(2.5), X(-2.5), SY(8), SY(-8)) + inRect(TOP, X(2.5), X(-2.5), TY(8), TY(-8));
