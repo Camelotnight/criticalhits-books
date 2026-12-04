@@ -31,12 +31,16 @@ const WINGS = process.env.WINGS || '';
 const RING_WIDE = process.env.RING === 'wide' || !!WINGS;
 const NOPODS = process.env.PODS === '0' || !!WINGS;
 const WX = 470, W_ROOT = 50, W_TIP = 25; // wing centre, half-lengths at root and tip
-const W_REACH = WINGS === 'fairing' ? 20 : 0; // top-view y of the wing tip (0 = the 24 m beam)
+const COLLAR = WINGS === 'collar';
+const W_REACH = WINGS === 'fairing' ? 20 : COLLAR ? 30 : 0; // top-view y of the wing tip (0 = the 24 m beam)
 // With the fairings the hull is drawn 17 m high so the 16 m ring fits inside it; the side view is stretched to suit.
 const H_M = WINGS === 'fairing' ? 17 : 15, HS = H_M / 15;
+// WINGS=collar: the ring (16 m, canon) turns on the long axis and passes out through a shallow collar round the hull,
+// 18 m across both ways, so the hull stays 15 m and the collar shows as the same small bump in both views.
+const C_OUT = 15; // how far the collar stands off the hull's top and bottom in the side view (units)
 // ...and small drone sponsons, homes for the two crawler drones, sit forward of the ring (Rescue kit)
-const DP = { c: 340, root: 40, tip: 22, reach: 30 };
-const DRONES = WINGS === 'fairing';
+const DP = { c: 340, root: 40, tip: 22, reach: COLLAR ? 36 : 30 };
+const DRONES = WINGS === 'fairing' || COLLAR;
 const TOP = TOP0;
 const POD = (s) => line([[SP.b0, s(hullEdge(SP.b0))], [SP.f0, s(0)], [SP.f1, s(0)], [SP.b1, s(hullEdge(SP.b1))]]);
 const KEEL = [[0, 85], [470, 74], [740, 78]]; // the side view's long seam
@@ -84,8 +88,8 @@ const keelGap = WINGS ? [WX - W_ROOT, WX + W_ROOT] : NOPODS ? [SP.f0, SP.f0] : [
 // the keel: the bow-to-frame and frame-to-stern straights, broken where a sponson or wing stands in front
 const keelY = (x) => (x <= 470 ? 85 - (11 * x) / 470 : 74 + (4 * (x - 470)) / 270);
 const keelPts = (x0, x1) => [[x0, keelY(x0)], ...(x0 < 470 && x1 > 470 ? [[470, 74]] : []), [x1, keelY(x1)]];
-const fairing = WINGS === 'fairing';
-const gaps = DRONES ? [[DP.c - DP.root, DP.c + DP.root], [WX - W_ROOT, WX + W_ROOT]] : [keelGap];
+const fairing = WINGS === 'fairing' || COLLAR;
+const gaps = COLLAR ? [[DP.c - DP.root, DP.c + DP.root]] : DRONES ? [[DP.c - DP.root, DP.c + DP.root], [WX - W_ROOT, WX + W_ROOT]] : [keelGap];
 const keelRuns = [];
 { let from = 0; for (const [a, b] of gaps) { keelRuns.push(line(keelPts(from, a))); from = b; } keelRuns.push(line(keelPts(from, 740))); }
 const seamSide = [...keelRuns,
@@ -98,7 +102,12 @@ const wingTop = (sgn) => {
   const yr = (x) => (sgn > 0 ? hullEdge(x) : 240 - hullEdge(x)), yt = sgn > 0 ? W_REACH : 240 - W_REACH;
   return line([[WX - W_ROOT, yr(WX - W_ROOT)], [WX - W_TIP, yt], [WX + W_TIP, yt], [WX + W_ROOT, yr(WX + W_ROOT)]]);
 };
-const wingSide = WINGS === 'fin'
+const collarSide = () => {
+  const top = (x) => span(SIDE, x)[0], bot = (x) => span(SIDE, x)[1];
+  return line([[WX - W_ROOT, top(WX - W_ROOT)], [WX - W_TIP, -C_OUT], [WX + W_TIP, -C_OUT], [WX + W_ROOT, top(WX + W_ROOT)]]) +
+    line([[WX - W_ROOT, bot(WX - W_ROOT)], [WX - W_TIP, 150 + C_OUT], [WX + W_TIP, 150 + C_OUT], [WX + W_ROOT, bot(WX + W_ROOT)]]);
+};
+const wingSide = COLLAR ? collarSide() : WINGS === 'fin'
   ? rect(WX - W_ROOT, WX + W_ROOT, 69, 81) + line([[WX - W_TIP, 69], [WX - W_TIP, 81]]) + line([[WX + W_TIP, 69], [WX + W_TIP, 81]])
   : line([[WX - W_TIP, 16], [WX + W_TIP, 16], [WX + W_ROOT, 75], [WX + W_TIP, 134], [WX - W_TIP, 134], [WX - W_ROOT, 75]]) + 'Z';
 const podTop = (sgn) => {
@@ -116,7 +125,9 @@ const rcs = [X(13), 650].flatMap((x) => {
   return [rect(x - 5, x + 5, SY(0) - 5, SY(0) + 5), rect(x - 5, x + 5, tt - 5, tt + 5), rect(x - 5, x + 5, tb - 5, tb + 5)];
 }).join('');
 // internal parts, dashed
-const ring = RING_WIDE
+const ring = COLLAR
+  ? rect(445, 495, 75 - 80, 75 + 80) + rect(445, 495, 40, 200)
+  : RING_WIDE
   ? inRect(SIDE, 445, 495, 75 - 80 / HS, 75 + 80 / HS) + inRect(TOP, 445, 495, 40, 200) // 16 m drum, 5 m wide, at the tallest frame
   : inRect(SIDE, X(2.5), X(-2.5), SY(8), SY(-8)) + inRect(TOP, X(2.5), X(-2.5), TY(8), TY(-8));
 const ringSide = ring.split('Z')[0] + 'Z';
@@ -171,9 +182,9 @@ const band = (sideOrTop) => {
 };
 // dimensions, in page units
 const sx = (x) => OX + x * K;
-const DX = 125, T = 7, GAP = 78, DY = SIDE_Y + (150 * HS + 40) * K + 20;
+const DX = 125, T = 7, GAP = 78, DY = SIDE_Y + (150 * HS + 40 + (COLLAR ? C_OUT : 0)) * K + 20;
 const xb = sx(0), xs = sx(740), xm = (xb + xs) / 2;
-const sTop = SIDE_Y, sBot = SIDE_Y + 150 * HS * K, beamTopY = WINGS ? W_REACH : NOPODS ? Math.min(...TOP.map((q) => q[1])) : 0, tTop = TOP_Y + beamTopY * K, tBot = TOP_Y + (240 - beamTopY) * K;
+const sTop = SIDE_Y - (COLLAR ? C_OUT * K : 0), sBot = SIDE_Y + (150 * HS + (COLLAR ? C_OUT : 0)) * K, beamTopY = WINGS ? W_REACH : NOPODS ? Math.min(...TOP.map((q) => q[1])) : 0, tTop = TOP_Y + beamTopY * K, tBot = TOP_Y + (240 - beamTopY) * K;
 const BEAM = WINGS ? (240 - 2 * W_REACH) / 10 : NOPODS ? Math.round((240 - 2 * Math.min(...TOP.map((q) => q[1]))) / 10) : 24;
 const dims = [
   `M${r1(xb)},${r1(DY)}H${r1(xm - GAP)}M${r1(xm + GAP)},${r1(DY)}H${r1(xs)}M${r1(xb)},${r1(DY - T)}V${r1(DY + T)}M${r1(xs)},${r1(DY - T)}V${r1(DY + T)}`,
@@ -186,7 +197,7 @@ ${g(SIDE_Y, HS === 1 ? band('side') : `<g transform="scale(1,${r1(HS * 1000) / 1
 ${g(TOP_Y, band('top'))}
 ${P('dm', dims)}
 <text class="mark" x="${r1(xm)}" y="${r1(DY + 10)}" text-anchor="middle">74 m</text>
-<text class="mark" x="${DX - 16}" y="${r1((sTop + sBot) / 2 + 10)}" text-anchor="end">${H_M} m</text>
+<text class="mark" x="${DX - 16}" y="${r1((sTop + sBot) / 2 + 10)}" text-anchor="end">${COLLAR ? (150 + 2 * C_OUT) / 10 : H_M} m</text>
 <text class="mark" x="${DX - 16}" y="${r1((tTop + tBot) / 2 + 10)}" text-anchor="end">${BEAM} m</text>
 <text class="lbl" x="${r1(sx(-32))}" y="${r1(sTop - 26)}">bow</text>
 <text class="lbl" x="${r1(xs)}" y="${r1(sTop - 26)}" text-anchor="end">stern</text>
