@@ -17,8 +17,8 @@ export const shipItems: ExplorerItem[] = [
       <p>A flattened, faceted double wedge. The bow comes to a sharp deflection wedge; the stern tapers inward to hide the radiators and drone bays in its shadow.</p>
       <dl>
         <dt>Length</dt><dd>74 m stem to stern</dd>
-        <dt>Beam</dt><dd>24 m across the drone sponsons</dd>
-        <dt>Height</dt><dd>15 m</dd>
+        <dt>Beam</dt><dd>18 m across the ring collar</dd>
+        <dt>Height</dt><dd>15 m, 18 m at the ring collar</dd>
         <dt>Mass</dt><dd>1,050 t dry, about 1,380 t wet</dd>
         <dt>Charter</dt><dd>Civilian search and rescue</dd>
       </dl>

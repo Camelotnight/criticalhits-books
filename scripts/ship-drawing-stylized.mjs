@@ -1,4 +1,5 @@
-// The Ship page drawing: the original stylized Cooper's Reach outline (side view and top view), drawn with
+// The Ship page drawing (ruled 2026-12-04): the spin ring at the hull's tallest frame, turning on the long axis
+// inside a shallow 18 m collar, with small drone sponsons forward of it. Built on the original stylized Cooper's Reach outline (side view and top view), drawn with
 // a draughtsman's discipline: three line weights, hatching on the
 // shadow side, dashed internal parts, thin dimension lines in the rule colour, gold for the selected system only.
 // Internal parts sit where the 3D model (src/scripts/ship-model.js) puts them, mapped onto the stylized hull.
@@ -27,7 +28,7 @@ const TOP0 = (() => {
 // WINGS=fin or WINGS=fairing (implies RING=wide and no pods): the sponsons become wings at the ring.
 //   fin: as long as the ring band at the tip, reaching out to the full beam; a thin slab seen from the side.
 //   fairing: as tall as the ring, a housing round its ends, reaching out only a little.
-const WINGS = process.env.WINGS || '';
+const WINGS = process.env.WINGS ?? 'collar'; // the page uses the collar (ruled 2026-12-04); WINGS= gives the first outline
 const RING_WIDE = process.env.RING === 'wide' || !!WINGS;
 const NOPODS = process.env.PODS === '0' || !!WINGS;
 // RINGX=mid puts the ring (and its collar) at the ship's midpoint instead of the tallest frame
@@ -214,8 +215,8 @@ if (trace) {
   const W = 2550, M = 225, k = (W - 2 * M) / 780, ox = M + 32 * k;
   const view = (y, ol, sm) => `<g transform="translate(${r1(ox)},${y}) scale(${r1(k * 1000) / 1000})" fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round">
 <path d="${ol}" stroke-width="${r1(6 / k)}"/><path d="${sm}" stroke-width="${r1(3 / k)}"/></g>`;
-  const smSide = seamSide + rescueSide + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 === 0).map((d) => d + 'Z').join('');
-  const smTop = seamTop + rescueTop + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 !== 0).map((d) => d + 'Z').join('');
+  const smSide = seamSide + (rescueWSide ?? rescueSide) + (DRONES ? fairingSide : '') + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 === 0).map((d) => d + 'Z').join('');
+  const smTop = seamTop + (rescueWTop ?? rescueTop) + (DRONES ? fairingTop : '') + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 !== 0).map((d) => d + 'Z').join('');
   const page = `<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 ${W} 3300"><rect width="${W}" height="3300" fill="#fff"/>
 ${view(1000, poly(SIDE), smSide)}${view(1850, poly(TOP), smTop)}</svg>`;
   writeFileSync(trace, svgo(page) + '\n');

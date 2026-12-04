@@ -18,13 +18,13 @@ import drawing from './ship-drawing-stylized.svg?raw';
     <ul aria-labelledby="sys-h">
       {shipItems.map((item, i) => (
         <li>
-          <button type="button" data-target={`ship-${item.id}`} aria-controls="ship-panel" aria-pressed={i === 0 ? 'true' : 'false'}>{item.label}</button>
+          <button type="button" data-target={`ship-${item.id}`} aria-controls="ship-panel" aria-pressed={item.id === 'ring' ? 'true' : 'false'}>{item.label}</button>
         </li>
       ))}
     </ul>
     <div class="panels" id="ship-panel" aria-live="polite">
       {shipItems.map((item, i) => (
-        <article class:list={['panel', { active: i === 0 }]} id={`ship-${item.id}`}>
+        <article class:list={['panel', { active: item.id === 'ring' }]} id={`ship-${item.id}`}>
           <h3>{item.title}</h3>
           <Fragment set:html={item.html} />
         </article>

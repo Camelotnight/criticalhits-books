@@ -15,7 +15,7 @@ If a number changes in the vault, change it here and in `src/data/` together.
 | *Lifeline*-class heavy rescue cutter, yard spec 8231 | Dossier L29 |
 | Civilian search-and-rescue charter | Dossier L27 |
 | Captain Kade Holloway, inherited from his father, Jack | Dossier L30 ("Inherited from Jack Holloway"); "father" from the brief |
-| 74 m stem to stern, 24 m across the drone sponsons, 15 m high | Dossier L38 |
+| 74 m stem to stern, 15 m high; 18 m across the ring collar | Dossier L38 for length and height. The beam (dossier: 24 m across the drone sponsons) was changed by the author on 2026-12-04 so the 16 m spin ring has room: it now passes through an 18 m collar round the hull. |
 | Flattened, faceted double wedge | Dossier L38 |
 | Sharp forward deflection wedge at the bow | Dossier L40 |
 | Aft taper hides the radiators and drone bays | Dossier L41 |
@@ -49,7 +49,7 @@ The model is ported from the author's working model in the vault (`Series Bible/
 
 | Shown in the model | Source |
 |---|---|
-| Hull proportions: 74 m long, 15 m high, sponsons amidships | Dossier L38 (shape of the bow wedge and aft taper inferred in the working model) |
+| Hull proportions: 74 m long, 15 m high; spin ring and its 18 m collar at the tallest frame; small drone sponsons forward of it | Dossier L38 for length and height. Ring position, collar and drone sponsons ruled by the author on 2026-12-04 for the Ship page drawing, as an artist's impression. The drum stays 16 m at about 8.3 RPM (0.6 gravity). |
 | Drum: 16 m, one turn every 7.2 s | Dossier L76; **LOCKED** row |
 | Drum collapses and locks during a burn | Dossier L76 |
 | Medbay, galley, quarters on the ring | Dossier L77 (their order around the ring is the working model's inference; the caption says so) |
