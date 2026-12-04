@@ -110,11 +110,26 @@ const keelPts = (x0, x1) => [[x0, keelY(x0)], [x1, keelY(x1)]];
 const AFT_END = BLOCK ? BX : 740;
 const fairing = WINGS === 'fairing' || (COLLAR && WX === 470); // no frame line through the ring
 const gaps = COLLAR ? [[DP.c - DP.root, DP.c + DP.root]] : DRONES ? [[DP.c - DP.root, DP.c + DP.root], [WX - W_ROOT, WX + W_ROOT]] : [keelGap];
+// The centre line is drawn the way the author's pen drew it on the tracing: as straight as a hand can, but broken
+// into dashes and dots of uneven length, some a hair off the line or tipped a little. Seeded, so it is the same
+// every build.
+let pen = 7;
+const pr = () => ((pen = (pen * 48271) % 2147483647) / 2147483647);
+const handLine = ([x0, y0], [x1, y1]) => {
+  const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, out = [];
+  for (let t = pr() * 4; t < L - 1; ) {
+    const dot = pr() < 0.28, len = Math.min(dot ? 0.6 : 5 + pr() ** 1.5 * 22, L - t);
+    const off = (pr() - 0.5) * 2.2, tip = (pr() - 0.5) * 1.6; // off the line; tipped (one end higher than the other)
+    const a = [x0 + ux * t - uy * (off - tip / 2), y0 + uy * t + ux * (off - tip / 2)];
+    const b = [x0 + ux * (t + len) - uy * (off + tip / 2), y0 + uy * (t + len) + ux * (off + tip / 2)];
+    out.push(line([a, b]));
+    t += len + 3.5 + pr() * 6;
+  }
+  return out.join('');
+};
 const keelRuns = [];
-{ let from = 0; for (const [a, b] of gaps) { keelRuns.push(line(keelPts(from, a))); from = b; } keelRuns.push(line(keelPts(from, AFT_END))); }
-const centreSide = keelRuns.join(''), centreTop = line([[0, 120], [AFT_END, 120]]);
-// a broken gold highlight along the centre line, a marker stroke just below it (the author's tracing)
-const highlight = (y0, y1) => line([[6, y0 + 5], [AFT_END - 6, y1 + 5]]);
+{ let from = 0; for (const [a, b] of gaps) { keelRuns.push(handLine(...keelPts(from, a))); from = b; } keelRuns.push(handLine(...keelPts(from, AFT_END))); }
+const centreSide = keelRuns.join(''), centreTop = handLine([0, 120], [AFT_END, 120]);
 const seamSide = [line([[150, 22], [150, 136]]), ...(fairing ? [] : [line([[470, 0], [470, 150]])])].join('');
 const seamTop = [line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
 // the sponsons: in the top view they are the bulge; a seam closes each against the hull
@@ -218,7 +233,6 @@ const band = (sideOrTop) => {
     P('hd', pick(command.split('Z')[0] + 'Z', command.split('Z')[1] + 'Z'), 'command'),
     P('hd', pick(caretaker.split('Z')[0] + 'Z', caretaker.split('Z')[1] + 'Z'), 'caretaker'),
     S ? '' : P('hd', radiators, 'radiators'),
-    P('hl', pick(highlight(keelY(0), keelY(AFT_END)), highlight(120, 120))),
     P('ht', pick(hatchSide, hatchTop)),
     P('cl', pick(centreSide, centreTop)),
     P('sm', pick(seamSide, seamTop)),
