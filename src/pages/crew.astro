@@ -100,12 +100,13 @@ const deck: { station: string; note: string; crew: Member[] }[] = [
   .station-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4rem 1rem; border-bottom: 1px solid var(--line); padding-bottom: 0.5rem; margin-bottom: 1rem; }
   .station-head h2 { margin: 0; font-size: 1.25rem; }
   .station-head p { margin: 0; color: var(--muted); font-size: 1rem; }
-  /* each person is set apart by a thin rule, with more space above the rule than below it */
+  /* people are set apart by space alone: a rule over each read as broken dashes under the deck's rule */
   .crew { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.25rem 2.5rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-  .member { padding: 0.9rem 0 0; border-top: 1px solid rgba(195, 184, 163, 0.28); }
+  .member { padding: 0.25rem 0 0; }
   /* the role and the name read as one heading line, at the name's size */
   .member h3 { margin: 0 0 0.5rem; font-size: 1.15rem; }
-  .member h3 .role { font-weight: 400; color: var(--cream); }
+  /* the role in the gold of the link underlines, so it stands apart from the description */
+  .member h3 .role { font-weight: 400; color: var(--gold); }
   .member p { margin: 0; line-height: 1.6; max-width: 62ch; }
   .member .more { display: inline-block; margin-top: 0.7rem; font-size: 1rem; }
   .tour { margin-top: 2rem; }
