@@ -44,4 +44,5 @@ export const FORMATS_LINE = FORMATS.join(', ');
 export const COVER_ALT = 'Cover of The Jovian Crisis, Book One of The Capa Incident, by Robert Hasleton';
 /** The cover artist, credited under the cover and in the book's structured data. */
 export const COVER_ARTIST = 'Jake Clark';
+export const COVER_ARTIST_URL = 'https://reedsy.com/jake-clark'; // the artist's portfolio, linked from the cover credit
 export const TAGLINE = 'Hard science fiction from the edge of Jupiter.';
