@@ -33,6 +33,7 @@ const PAGES = {
   '/wiki/': { type: 'encyclopedia-index', content: 'fiction', src: ['src/pages/wiki/index.astro', 'src/content/wiki'] },
   '/wiki/glossary/': { type: 'glossary', content: 'fiction', src: ['src/pages/wiki/glossary.astro', 'src/data/glossary.ts'] },
   '/about/': { type: 'about', content: 'fact', src: ['src/pages/about.astro'] },
+  '/how-i-work/': { type: 'process', content: 'fact', src: ['src/pages/how-i-work.astro'] },
   '/thank-you/': { type: 'utility', content: 'fact', src: ['src/pages/thank-you.astro'], unlisted: true },
   '/404.html': { type: 'utility', content: 'fact', src: ['src/pages/404.astro'], unlisted: true },
 };
@@ -86,6 +87,8 @@ function turndown() {
       return `\n\n${rows.join('\n')}\n\n`;
     },
   });
+  // Book titles in running text (<cite>) stay italic.
+  td.addRule('cite', { filter: 'cite', replacement: (c) => (c.trim() ? `*${c}*` : '') });
   // Links with no text (icon and map links) add nothing to read.
   td.addRule('empty-link', {
     filter: (n) => n.nodeName === 'A' && !n.textContent.trim(),
@@ -189,7 +192,7 @@ function llmsTxt(twins, home) {
     '',
     '## The book',
     '',
-    ...by(['home', 'book', 'excerpt', 'about']).map(link),
+    ...by(['home', 'book', 'excerpt', 'about', 'process']).map(link),
     '',
     '## The world',
     '',
