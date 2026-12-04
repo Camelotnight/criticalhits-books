@@ -18,13 +18,13 @@ import drawing from './ship-drawing-stylized.svg?raw';
     <ul aria-labelledby="sys-h">
       {shipItems.map((item, i) => (
         <li>
-          <button type="button" data-target={`ship-${item.id}`} aria-controls="ship-panel" aria-pressed={i === 0 ? 'true' : 'false'}>{item.label}</button>
+          <button type="button" data-target={`ship-${item.id}`} aria-controls="ship-panel" aria-pressed={item.id === 'ring' ? 'true' : 'false'}>{item.label}</button>
         </li>
       ))}
     </ul>
     <div class="panels" id="ship-panel" aria-live="polite">
       {shipItems.map((item, i) => (
-        <article class:list={['panel', { active: i === 0 }]} id={`ship-${item.id}`}>
+        <article class:list={['panel', { active: item.id === 'ring' }]} id={`ship-${item.id}`}>
           <h3>{item.title}</h3>
           <Fragment set:html={item.html} />
         </article>
@@ -71,6 +71,8 @@ import drawing from './ship-drawing-stylized.svg?raw';
   .model :global(.ht) { stroke: var(--cream); stroke-width: 1; opacity: 0.55; }
   .model :global(.hd) { stroke: var(--cream); stroke-width: 0.75; stroke-dasharray: 4 3; opacity: 0.45; }
   .model :global(.dm) { stroke: var(--rule); stroke-width: 1; }
+  /* the centre line, in the author's uneven pen strokes (drawn that way in the SVG) */
+  .model :global(.cl) { stroke: var(--cream); stroke-width: 1.25; }
   .model :global(.on) { stroke: var(--gold); opacity: 1; }
   .model :global(.hd.on) { stroke-width: 1; }
   /* the spin ring is drawn only while it is selected; at rest it crossed the whole hull */
