@@ -9,7 +9,20 @@ import { optimize } from 'svgo';
 
 // The stylized hull, in its own units: bow at x=0, stern at x=740. Side view 150 high, top view 240 across.
 const SIDE = [[0, 85], [150, 22], [470, 0], [650, 24], [740, 56], [740, 100], [650, 128], [470, 150], [150, 136]];
-const TOP = [[0, 120], [170, 52], [400, 42], [430, 0], [560, 0], [590, 46], [740, 82], [740, 158], [590, 194], [560, 240], [430, 240], [400, 198], [170, 188]];
+// The drone sponsons are the top view's bulge and a box in the side view, and both views take them from SP so
+// they always line up. SPONSONS=aft keeps the first outline's bulge; the default puts them amidships, where the
+// dossier and the 3D model have them (model centre z 2).
+const AFT = process.env.SPONSONS === 'aft';
+const SP = AFT ? { b0: 400, f0: 430, f1: 560, b1: 590 } : (() => { const c = ((37 - 2) / 74.7) * 740; return { b0: c - 95, f0: c - 65, f1: c + 65, b1: c + 95 }; })();
+// the hull's side in the top view, outside the sponsons: the first outline's line, which keeps the body full
+// amidships so the sponsons stand out only a little
+const hullEdge = (x) => (x <= 400 ? 52 - (10 * (x - 170)) / 230 : 42 + (4 * (x - 400)) / 190);
+// The hull alone (the sponsons are drawn separately, lighter, as pods on its side)
+const TOP = (() => {
+  const up = [[170, 52], ...[SP.b0, 400, SP.b1, 590].filter((x, i, a) => a.indexOf(x) === i && x > 170).sort((p, q) => p - q).map((x) => [x, hullEdge(x)]), [740, 82]];
+  return [[0, 120], ...up, ...up.slice().reverse().map(([x, y]) => [x, 240 - y])];
+})();
+const POD = (s) => line([[SP.b0, s(hullEdge(SP.b0))], [SP.f0, s(0)], [SP.f1, s(0)], [SP.b1, s(hullEdge(SP.b1))]]);
 const KEEL = [[0, 85], [470, 74], [740, 78]]; // the side view's long seam
 // Model metres to stylized units: bow (model z 37) at x=0, nozzle exit (z -37.7) at x=740; 10 units a metre across.
 const X = (z) => ((37 - z) / 74.7) * 740;
@@ -51,13 +64,13 @@ const inRect = (P, x0, x1, y0, y1) => {
 
 // ---------- the parts ----------
 // panel seams: two or three per view
-const keelGap = [X(10), X(-6)]; // broken where the sponson stands in front of it
+const keelGap = [SP.f0, SP.f1]; // broken where the sponson stands in front of it
 const seamSide = [line([KEEL[0], [keelGap[0], 85 - (11 * keelGap[0]) / 470]]), line([[keelGap[1], 85 - (11 * keelGap[1]) / 470], KEEL[1], KEEL[2]]),
   line([[150, 22], [150, 136]]), line([[470, 0], [470, 150]])].join('');
 const seamTop = [line([[0, 120], [740, 120]]), line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
 // the sponsons: in the top view they are the bulge; a seam closes each against the hull
-const rescueSide = rect(X(10), X(-6), SY(1.8), SY(-1.8)) + line([[-32, 85], [0, 85]]);
-const rescueTop = line([[400, 42], [590, 46]]) + line([[400, 198], [590, 194]]) + line([[-32, 120], [0, 120]]);
+const rescueSide = rect(SP.f0, SP.f1, SY(1.8), SY(-1.8)) + line([[-32, 85], [0, 85]]);
+const rescueTop = POD((y) => y) + POD((y) => 240 - y) + line([[-32, 120], [0, 120]]);
 // RCS blocks on the hull shoulders. The model has them at z 13 and -10; on the stylized hull -10 falls on the
 // sponson bulge, so the aft pair sits on the aft shoulder (x 650) instead.
 const rcs = [X(13), 650].flatMap((x) => {
@@ -86,7 +99,7 @@ const hatch = (P, from, to, len, skip = () => false) => {
   return out.join('');
 };
 const hatchSide = hatch(SIDE, 160, 640, 16);
-const hatchTop = hatch(TOP, 180, 700, 14, (x) => x > 385 && x < 600);
+const hatchTop = hatch(TOP, 180, 700, 14, (x) => x > SP.b0 - 15 && x < SP.b1 + 10);
 
 // ---------- the page ----------
 // Two bands on the 900 x 700 page; the drawing is scaled to leave room on the left for the vertical measures.
@@ -133,7 +146,7 @@ ${P('dm', dims)}
 </svg>`;
 const svgo = (s) => optimize(s, { multipass: true, floatPrecision: 1, plugins: [{ name: 'preset-default', params: { overrides: { mergePaths: false } } }] }).data;
 const out = svgo(drawing).replace('<svg ', '<svg role="img" '); // SVGO drops the role; the page needs it
-writeFileSync(new URL('../src/components/ship-drawing-stylized.svg', import.meta.url), out + '\n');
+writeFileSync(process.env.OUT || new URL('../src/components/ship-drawing-stylized.svg', import.meta.url), out + '\n');
 console.log(`ship-drawing-stylized.svg: ${out.length} bytes`);
 
 // the tracing page: US Letter at 300 dpi, black on white, outline and seams only
