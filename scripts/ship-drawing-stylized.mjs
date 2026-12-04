@@ -10,7 +10,11 @@ import { optimize } from 'svgo';
 
 // The stylized hull, in its own units: bow at x=0, stern at x=740. Side view 150 high, top view 240 across.
 const SIDE_FULL = [[0, 85], [150, 22], [470, 0], [650, 24], [740, 56], [740, 100], [650, 128], [470, 150], [150, 136]];
-const SIDE = process.env.NOZZLE === 'block' ? (() => { const o = []; const P = SIDE_FULL, xc = 705;
+// NOZZLE: the torch's magnetic nozzle at the stern. block (the page, from the author's tracing, 2026-12-04):
+// the hull stops 3.5 m short of the stern and a squared-off drive block, field coils inside, fills the rest.
+// recessed, coils and bell were the options before it; NOZZLE= draws none.
+const NOZZLE = process.env.NOZZLE ?? 'block';
+const SIDE = NOZZLE === 'block' ? (() => { const o = []; const P = SIDE_FULL, xc = 705;
   for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if (a[0] <= xc) o.push(a);
     if ((a[0] - xc) * (b[0] - xc) < 0) o.push([xc, a[1] + ((b[1] - a[1]) * (xc - a[0])) / (b[0] - a[0])]); } return o; })() : SIDE_FULL;
 // The drone sponsons are the top view's bulge and a box in the side view, and both views take them from SP so
@@ -46,9 +50,7 @@ const C_OUT = 15; // how far the collar stands off the hull's top and bottom in 
 // ...and small drone sponsons, homes for the two crawler drones, sit forward of the ring (Rescue kit)
 const DP = { c: process.env.RINGX === 'mid' ? 485 : 340, root: 40, tip: 22, reach: COLLAR ? 36 : 30 };
 const DRONES = WINGS === 'fairing' || COLLAR;
-// NOZZLE=block (from the author's tracing, 2026-12-04): the hull stops 3.5 m short of the stern and a squared-off
-// drive block, field coils inside, fills the last 3.5 m, so the ship stays 74 m and keeps its wedge.
-const BLOCK = process.env.NOZZLE === 'block', BX = 705;
+const BLOCK = NOZZLE === 'block', BX = 705; // the drive block fills x 705 to 740, so the ship stays 74 m
 const clipAft = (P, xc) => {
   const out = [];
   for (let i = 0; i < P.length; i++) {
@@ -60,7 +62,6 @@ const clipAft = (P, xc) => {
 };
 const TOP = BLOCK ? clipAft(TOP0, BX) : TOP0;
 const POD = (s) => line([[SP.b0, s(hullEdge(SP.b0))], [SP.f0, s(0)], [SP.f1, s(0)], [SP.b1, s(hullEdge(SP.b1))]]);
-const KEEL = [[0, 85], [470, 74], [740, 78]]; // the side view's long seam
 // Model metres to stylized units: bow (model z 37) at x=0, nozzle exit (z -37.7) at x=740; 10 units a metre across.
 const X = (z) => ((37 - z) / 74.7) * 740;
 const SY = (y) => 75 - y * 10; // side view, model y up
@@ -103,15 +104,19 @@ const inRect = (P, x0, x1, y0, y1) => {
 // panel seams: two or three per view
 const keelGap = WINGS ? [WX - W_ROOT, WX + W_ROOT] : NOPODS ? [SP.f0, SP.f0] : [SP.f0, SP.f1]; // broken where the sponson stands in front of it
 // the keel: the bow-to-frame and frame-to-stern straights, broken where a sponson or wing stands in front
-const keelY = (x) => (x <= 470 ? 85 - (11 * x) / 470 : 74 + (4 * (x - 470)) / 270);
-const keelPts = (x0, x1) => [[x0, keelY(x0)], ...(x0 < 470 && x1 > 470 ? [[470, 74]] : []), [x1, keelY(x1)]];
+// the centre line runs straight from the bow's point to the middle of the stern (the author's tracing)
+const keelY = (x) => 85 - (7 * x) / 740;
+const keelPts = (x0, x1) => [[x0, keelY(x0)], [x1, keelY(x1)]];
+const AFT_END = BLOCK ? BX : 740;
 const fairing = WINGS === 'fairing' || (COLLAR && WX === 470); // no frame line through the ring
 const gaps = COLLAR ? [[DP.c - DP.root, DP.c + DP.root]] : DRONES ? [[DP.c - DP.root, DP.c + DP.root], [WX - W_ROOT, WX + W_ROOT]] : [keelGap];
 const keelRuns = [];
-{ let from = 0; for (const [a, b] of gaps) { keelRuns.push(line(keelPts(from, a))); from = b; } keelRuns.push(line(keelPts(from, 740))); }
-const seamSide = [...keelRuns,
-  line([[150, 22], [150, 136]]), ...(fairing ? [] : [line([[470, 0], [470, 150]])])].join('');
-const seamTop = [line([[0, 120], [740, 120]]), line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
+{ let from = 0; for (const [a, b] of gaps) { keelRuns.push(line(keelPts(from, a))); from = b; } keelRuns.push(line(keelPts(from, AFT_END))); }
+const centreSide = keelRuns.join(''), centreTop = line([[0, 120], [AFT_END, 120]]);
+// a broken gold highlight along the centre line, a marker stroke just below it (the author's tracing)
+const highlight = (y0, y1) => line([[6, y0 + 5], [AFT_END - 6, y1 + 5]]);
+const seamSide = [line([[150, 22], [150, 136]]), ...(fairing ? [] : [line([[470, 0], [470, 150]])])].join('');
+const seamTop = [line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
 // the sponsons: in the top view they are the bulge; a seam closes each against the hull
 const rescueSide = (NOPODS ? '' : rect(SP.f0, SP.f1, SY(1.8), SY(-1.8))) + line([[-32, 85], [0, 85]]);
 const rescueTop = (NOPODS ? '' : POD((y) => y) + POD((y) => 240 - y)) + line([[-32, 120], [0, 120]]);
@@ -131,16 +136,21 @@ const podTop = (sgn) => {
   const yr = (x) => (sgn > 0 ? hullEdge(x) : 240 - hullEdge(x)), yt = sgn > 0 ? DP.reach : 240 - DP.reach;
   return line([[DP.c - DP.root, yr(DP.c - DP.root)], [DP.c - DP.tip, yt], [DP.c + DP.tip, yt], [DP.c + DP.root, yr(DP.c + DP.root)]]);
 };
-const podSide = rect(DP.c - DP.root, DP.c + DP.root, 70, 80) + line([[DP.c - DP.tip, 70], [DP.c - DP.tip, 80]]) + line([[DP.c + DP.tip, 70], [DP.c + DP.tip, 80]]);
+const PY = keelY(DP.c); // seen face-on from the side, the sponson sits on the centre line
+const podSide = rect(DP.c - DP.root, DP.c + DP.root, PY - 5, PY + 5) + line([[DP.c - DP.tip, PY - 5], [DP.c - DP.tip, PY + 5]]) + line([[DP.c + DP.tip, PY - 5], [DP.c + DP.tip, PY + 5]]);
 const fairingSide = DRONES ? wingSide : '', fairingTop = DRONES ? wingTop(1) + wingTop(-1) : '';
 const rescueWSide = DRONES ? podSide + line([[-32, 85], [0, 85]]) : WINGS ? wingSide + line([[-32, 85], [0, 85]]) : null;
 const rescueWTop = DRONES ? podTop(1) + podTop(-1) + line([[-32, 120], [0, 120]]) : WINGS ? wingTop(1) + wingTop(-1) + line([[-32, 120], [0, 120]]) : null;
 // RCS blocks on the hull shoulders. The model has them at z 13 and -10; on the stylized hull -10 falls on the
 // sponson bulge, so the aft pair sits on the aft shoulder (x 650) instead.
-const rcs = [X(13), 650].flatMap((x) => {
-  const [tt, tb] = span(TOP, x);
-  return [rect(x - 5, x + 5, SY(0) - 5, SY(0) + 5), rect(x - 5, x + 5, tt - 5, tt + 5), rect(x - 5, x + 5, tb - 5, tb + 5)];
-}).join('');
+// They stand on the outside of the skin (the author's tracing): small blocks on the top view's edge, and seen
+// face-on, squares on the centre line in the side view.
+const RCS_X = [X(13), 650];
+const rcsSide = RCS_X.map((x) => rect(x - 5, x + 5, keelY(x) - 5, keelY(x) + 5)).join('');
+const rcsTop = RCS_X.flatMap((x) => [0, 1].map((e) => {
+  const s = e ? 1 : -1, y = (u) => span(TOP, u)[e];
+  return line([[x - 7, y(x - 7)], [x - 5, y(x - 5) + s * 7], [x + 5, y(x + 5) + s * 7], [x + 7, y(x + 7)]]);
+})).join('');
 // internal parts, dashed
 const ring = COLLAR
   ? rect(WX - 25, WX + 25, 75 - 80, 75 + 80) + rect(WX - 25, WX + 25, 40, 200)
@@ -150,10 +160,8 @@ const ring = COLLAR
 const ringSide = ring.split('Z')[0] + 'Z';
 const ringTop = ring.split('Z')[1] + 'Z';
 const torch = rect(X(-22.5), X(-32.5), SY(2.4), SY(-2.4)) + rect(X(-22.5), X(-32.5), TY(2.4), TY(-2.4));
-// NOZZLE=recessed|coils|bell: options for the torch's magnetic nozzle at the stern (for review; the page has none yet).
 //   recessed: the bell sits inside the stern, a hidden dashed cone. coils: field-coil hoops just aft of the stern,
 //   no solid bell. bell: a flared bell standing off the stern.
-const NOZZLE = process.env.NOZZLE || '';
 const nozzle = (cy) => {
   const xR = X(-32.5); // the reactor's aft end
   if (NOZZLE === 'recessed') return { hd: line([[xR, cy - 10], [738, cy - 19]]) + line([[xR, cy + 10], [738, cy + 19]]), sm: '' };
@@ -197,9 +205,7 @@ const hatchTop = hatch(TOP, 180, 700, 14, (x) => (WINGS ? (x > WX - W_ROOT - 12 
 // ---------- the page ----------
 // Two bands on the 900 x 700 page; the drawing is scaled to leave room on the left for the vertical measures.
 const K = 0.9, OX = 170, SIDE_Y = 110, TOP_Y = 390;
-const INK = !!process.env.INK;
-const g = (y, body) => `<g transform="translate(${OX},${y}) scale(${K})"${INK ? ' filter="url(#ink)"' : ''}>${body}</g>`;
-const inkDef = INK ? '<defs><filter id="ink" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>' : '';
+const g = (y, body) => `<g transform="translate(${OX},${y}) scale(${K})">${body}</g>`;
 const P = (cls, d, part) => `<path class="${cls}"${part ? ` data-part="${part}"` : ''} d="${d}"/>`;
 const grid = [...Array.from({ length: 19 }, (_, i) => `M${i * 50},0V700`), ...Array.from({ length: 15 }, (_, i) => `M0,${i * 50}H900`)].join('');
 const band = (sideOrTop) => {
@@ -212,11 +218,13 @@ const band = (sideOrTop) => {
     P('hd', pick(command.split('Z')[0] + 'Z', command.split('Z')[1] + 'Z'), 'command'),
     P('hd', pick(caretaker.split('Z')[0] + 'Z', caretaker.split('Z')[1] + 'Z'), 'caretaker'),
     S ? '' : P('hd', radiators, 'radiators'),
+    P('hl', pick(highlight(keelY(0), keelY(AFT_END)), highlight(120, 120))),
     P('ht', pick(hatchSide, hatchTop)),
+    P('cl', pick(centreSide, centreTop)),
     P('sm', pick(seamSide, seamTop)),
     P('sm', pick(rescueWSide ?? rescueSide, rescueWTop ?? rescueTop), 'rescue'),
     DRONES ? P('sm', pick(fairingSide, fairingTop), 'ring') : '',
-    P('sm', rcs.split('Z').filter(Boolean).filter((_, i) => (S ? i % 3 === 0 : i % 3 !== 0)).map((d) => d + 'Z').join(''), 'rcs'),
+    P('sm', pick(rcsSide, rcsTop), 'rcs'),
     P('ol', poly(pick(SIDE, TOP))),
   ].join('');
 };
@@ -232,7 +240,7 @@ const dims = [
   `M${DX},${r1(tTop)}V${r1(tBot)}M${DX - T},${r1(tTop)}H${DX + T}M${DX - T},${r1(tBot)}H${DX + T}`,
 ].join('');
 const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" aria-label="Cooper's Reach in outline: side view above, 74 m long and ${H_M} m high, and top view below, ${BEAM} m across. Bow at left, stern at right.">
-${inkDef}${P('grid', grid)}
+${P('grid', grid)}
 ${g(SIDE_Y, HS === 1 ? band('side') : `<g transform="scale(1,${r1(HS * 1000) / 1000})">${band('side')}</g>`)}
 ${g(TOP_Y, band('top'))}
 ${P('dm', dims)}
@@ -253,8 +261,8 @@ if (trace) {
   const W = 2550, M = 225, k = (W - 2 * M) / 780, ox = M + 32 * k;
   const view = (y, ol, sm) => `<g transform="translate(${r1(ox)},${y}) scale(${r1(k * 1000) / 1000})" fill="none" stroke="#000" stroke-linejoin="round" stroke-linecap="round">
 <path d="${ol}" stroke-width="${r1(6 / k)}"/><path d="${sm}" stroke-width="${r1(3 / k)}"/></g>`;
-  const smSide = seamSide + (rescueWSide ?? rescueSide) + (DRONES ? fairingSide : '') + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 === 0).map((d) => d + 'Z').join('');
-  const smTop = seamTop + (rescueWTop ?? rescueTop) + (DRONES ? fairingTop : '') + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 !== 0).map((d) => d + 'Z').join('');
+  const smSide = centreSide + seamSide + (rescueWSide ?? rescueSide) + (DRONES ? fairingSide : '') + rcsSide;
+  const smTop = centreTop + seamTop + (rescueWTop ?? rescueTop) + (DRONES ? fairingTop : '') + rcsTop;
   const page = `<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 ${W} 3300"><rect width="${W}" height="3300" fill="#fff"/>
 ${view(1000, poly(SIDE) + (BLOCK ? nzSide.ol : ''), smSide + (BLOCK ? nzSide.sm : ''))}${view(1850, poly(TOP) + (BLOCK ? nzTop.ol : ''), smTop + (BLOCK ? nzTop.sm : ''))}</svg>`;
   writeFileSync(trace, svgo(page) + '\n');

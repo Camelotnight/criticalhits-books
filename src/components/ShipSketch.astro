@@ -71,6 +71,9 @@ import drawing from './ship-drawing-stylized.svg?raw';
   .model :global(.ht) { stroke: var(--cream); stroke-width: 1; opacity: 0.55; }
   .model :global(.hd) { stroke: var(--cream); stroke-width: 0.75; stroke-dasharray: 4 3; opacity: 0.45; }
   .model :global(.dm) { stroke: var(--rule); stroke-width: 1; }
+  /* the centre line as a chain line, with a broken marker highlight under it (from the author's tracing) */
+  .model :global(.cl) { stroke: var(--cream); stroke-width: 1; stroke-dasharray: 14 4 2 4; }
+  .model :global(.hl) { stroke: var(--gold); stroke-width: 2.5; stroke-dasharray: 18 9 8 7 24 10 11 8; opacity: 0.32; }
   .model :global(.on) { stroke: var(--gold); opacity: 1; }
   .model :global(.hd.on) { stroke-width: 1; }
   /* the spin ring is drawn only while it is selected; at rest it crossed the whole hull */
