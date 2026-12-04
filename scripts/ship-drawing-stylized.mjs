@@ -32,6 +32,18 @@ const poly = (a) => `M${pts(a)}Z`;
 const line = (a) => `M${pts(a)}`;
 const rect = (x0, x1, y0, y1) => `M${r1(x0)},${r1(y0)}H${r1(x1)}V${r1(y1)}H${r1(x0)}Z`;
 // a box clipped to the inside of the outline (the drum is taller than the stylized hull at its station)
+// a box whose edges follow the hull where the hull is narrower than the box, kept `inset` units inside the skin
+const fitted = (P, x0, x1, y0, y1, inset = 6) => {
+  const top = [], bot = [];
+  for (let x = x0; x <= x1 + 1e-9; x += 1) {
+    const [t, b] = span(P, x);
+    top.push([x, Math.max(y0, t + inset)]);
+    bot.push([x, Math.min(y1, b - inset)]);
+  }
+  const corners = (a) => a.filter((q, i) => i === 0 || i === a.length - 1 ||
+    Math.abs((q[1] - a[i - 1][1]) - (a[i + 1][1] - q[1])) > 0.01); // keep only where the slope changes
+  return poly([...corners(top), ...corners(bot).reverse()]);
+};
 const inRect = (P, x0, x1, y0, y1) => {
   const [t, b] = [Math.max(...[x0, x1].map((x) => span(P, x)[0])), Math.min(...[x0, x1].map((x) => span(P, x)[1]))];
   return rect(x0, x1, Math.max(y0, t + 4), Math.min(y1, b - 4));
@@ -55,7 +67,9 @@ const rcs = [X(13), 650].flatMap((x) => {
 // internal parts, dashed
 const ring = inRect(SIDE, X(2.5), X(-2.5), SY(8), SY(-8)) + inRect(TOP, X(2.5), X(-2.5), TY(8), TY(-8));
 const torch = rect(X(-22.5), X(-32.5), SY(2.4), SY(-2.4)) + rect(X(-22.5), X(-32.5), TY(2.4), TY(-2.4));
-const command = rect(X(28.5), X(20.5), SY(2.9), SY(-0.5)) + rect(X(28.5), X(20.5), TY(4.5), TY(-4.5));
+// The command deck sits in the tapering bow, so its box follows the taper, and it is set back about 1.6 m from
+// where the model has it (z 20.5 to 28.5) so it clears the nose on the stylized outline.
+const command = fitted(SIDE, 100, 180, SY(2.9), SY(-0.5)) + fitted(TOP, 100, 180, TY(4.5), TY(-4.5));
 const caretaker = rect(X(-5.45), X(-6.95), SY(-0.8), SY(-1.8)) + rect(X(-5.45), X(-6.95), TY(0.65), TY(-0.65));
 const radiators = [[-12, -18, 7], [-26, -32, 5.2]].flatMap(([a, b, x]) => [1, -1].map((s) => rect(X(a), X(b), TY(s * x) - 2.5, TY(s * x) + 2.5))).join('');
 
