@@ -9,7 +9,10 @@ import { writeFileSync } from 'node:fs';
 import { optimize } from 'svgo';
 
 // The stylized hull, in its own units: bow at x=0, stern at x=740. Side view 150 high, top view 240 across.
-const SIDE = [[0, 85], [150, 22], [470, 0], [650, 24], [740, 56], [740, 100], [650, 128], [470, 150], [150, 136]];
+const SIDE_FULL = [[0, 85], [150, 22], [470, 0], [650, 24], [740, 56], [740, 100], [650, 128], [470, 150], [150, 136]];
+const SIDE = process.env.NOZZLE === 'block' ? (() => { const o = []; const P = SIDE_FULL, xc = 705;
+  for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if (a[0] <= xc) o.push(a);
+    if ((a[0] - xc) * (b[0] - xc) < 0) o.push([xc, a[1] + ((b[1] - a[1]) * (xc - a[0])) / (b[0] - a[0])]); } return o; })() : SIDE_FULL;
 // The drone sponsons are the top view's bulge and a box in the side view, and both views take them from SP so
 // they always line up. SPONSONS=aft keeps the first outline's bulge; the default puts them amidships, where the
 // dossier and the 3D model have them (model centre z 2).
@@ -43,7 +46,19 @@ const C_OUT = 15; // how far the collar stands off the hull's top and bottom in 
 // ...and small drone sponsons, homes for the two crawler drones, sit forward of the ring (Rescue kit)
 const DP = { c: process.env.RINGX === 'mid' ? 485 : 340, root: 40, tip: 22, reach: COLLAR ? 36 : 30 };
 const DRONES = WINGS === 'fairing' || COLLAR;
-const TOP = TOP0;
+// NOZZLE=block (from the author's tracing, 2026-12-04): the hull stops 3.5 m short of the stern and a squared-off
+// drive block, field coils inside, fills the last 3.5 m, so the ship stays 74 m and keeps its wedge.
+const BLOCK = process.env.NOZZLE === 'block', BX = 705;
+const clipAft = (P, xc) => {
+  const out = [];
+  for (let i = 0; i < P.length; i++) {
+    const a = P[i], b = P[(i + 1) % P.length];
+    if (a[0] <= xc) out.push(a);
+    if ((a[0] - xc) * (b[0] - xc) < 0) out.push([xc, a[1] + ((b[1] - a[1]) * (xc - a[0])) / (b[0] - a[0])]);
+  }
+  return out;
+};
+const TOP = BLOCK ? clipAft(TOP0, BX) : TOP0;
 const POD = (s) => line([[SP.b0, s(hullEdge(SP.b0))], [SP.f0, s(0)], [SP.f1, s(0)], [SP.b1, s(hullEdge(SP.b1))]]);
 const KEEL = [[0, 85], [470, 74], [740, 78]]; // the side view's long seam
 // Model metres to stylized units: bow (model z 37) at x=0, nozzle exit (z -37.7) at x=740; 10 units a metre across.
@@ -144,6 +159,14 @@ const nozzle = (cy) => {
   if (NOZZLE === 'recessed') return { hd: line([[xR, cy - 10], [738, cy - 19]]) + line([[xR, cy + 10], [738, cy + 19]]), sm: '' };
   if (NOZZLE === 'coils') return { hd: '', sm: [[748, 15], [759, 18], [770, 21]].map(([x, r]) => line([[x, cy - r], [x, cy + r]])).join('') };
   if (NOZZLE === 'bell') return { hd: '', sm: line([[740, cy - 14], [790, cy - 40], [790, cy + 40], [740, cy + 14]]) };
+  if (NOZZLE === 'block') {
+    const h = cy === 78 ? 24 : 40, c = cy === 78 ? 12 : 30; // half-height of the block; of the coils
+    return {
+      hd: '',
+      ol: rect(BX, 740, cy - h, cy + h),
+      sm: rect(BX + 7, 733, cy - h + 8, cy + h - 8) + [716, 722.5, 729].map((x) => line([[x, cy - c], [x, cy + c]])).join('') + line([[714, cy], [731, cy]]),
+    };
+  }
   return { hd: '', sm: '' };
 };
 const nzSide = nozzle(78), nzTop = nozzle(120);
@@ -174,7 +197,9 @@ const hatchTop = hatch(TOP, 180, 700, 14, (x) => (WINGS ? (x > WX - W_ROOT - 12 
 // ---------- the page ----------
 // Two bands on the 900 x 700 page; the drawing is scaled to leave room on the left for the vertical measures.
 const K = 0.9, OX = 170, SIDE_Y = 110, TOP_Y = 390;
-const g = (y, body) => `<g transform="translate(${OX},${y}) scale(${K})">${body}</g>`;
+const INK = !!process.env.INK;
+const g = (y, body) => `<g transform="translate(${OX},${y}) scale(${K})"${INK ? ' filter="url(#ink)"' : ''}>${body}</g>`;
+const inkDef = INK ? '<defs><filter id="ink" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="6" xChannelSelector="R" yChannelSelector="G"/></filter></defs>' : '';
 const P = (cls, d, part) => `<path class="${cls}"${part ? ` data-part="${part}"` : ''} d="${d}"/>`;
 const grid = [...Array.from({ length: 19 }, (_, i) => `M${i * 50},0V700`), ...Array.from({ length: 15 }, (_, i) => `M0,${i * 50}H900`)].join('');
 const band = (sideOrTop) => {
@@ -183,7 +208,7 @@ const band = (sideOrTop) => {
   return [
     P('hd', pick(ringSide, ringTop), 'ring'),
     P('hd', pick(torch.split('Z')[0] + 'Z', torch.split('Z')[1] + 'Z'), 'torch'),
-    NOZZLE ? P('hd', pick(nzSide.hd, nzTop.hd), 'torch') + P(NOZZLE === 'bell' ? 'ol' : 'sm', pick(nzSide.sm, nzTop.sm), 'torch') : '',
+    NOZZLE ? P('hd', pick(nzSide.hd, nzTop.hd), 'torch') + P(NOZZLE === 'bell' ? 'ol' : 'sm', pick(nzSide.sm, nzTop.sm), 'torch') + (NOZZLE === 'block' ? P('ol', pick(nzSide.ol, nzTop.ol), 'torch') : '') : '',
     P('hd', pick(command.split('Z')[0] + 'Z', command.split('Z')[1] + 'Z'), 'command'),
     P('hd', pick(caretaker.split('Z')[0] + 'Z', caretaker.split('Z')[1] + 'Z'), 'caretaker'),
     S ? '' : P('hd', radiators, 'radiators'),
@@ -207,7 +232,7 @@ const dims = [
   `M${DX},${r1(tTop)}V${r1(tBot)}M${DX - T},${r1(tTop)}H${DX + T}M${DX - T},${r1(tBot)}H${DX + T}`,
 ].join('');
 const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" aria-label="Cooper's Reach in outline: side view above, 74 m long and ${H_M} m high, and top view below, ${BEAM} m across. Bow at left, stern at right.">
-${P('grid', grid)}
+${inkDef}${P('grid', grid)}
 ${g(SIDE_Y, HS === 1 ? band('side') : `<g transform="scale(1,${r1(HS * 1000) / 1000})">${band('side')}</g>`)}
 ${g(TOP_Y, band('top'))}
 ${P('dm', dims)}
@@ -231,7 +256,7 @@ if (trace) {
   const smSide = seamSide + (rescueWSide ?? rescueSide) + (DRONES ? fairingSide : '') + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 === 0).map((d) => d + 'Z').join('');
   const smTop = seamTop + (rescueWTop ?? rescueTop) + (DRONES ? fairingTop : '') + rcs.split('Z').filter(Boolean).filter((_, i) => i % 3 !== 0).map((d) => d + 'Z').join('');
   const page = `<svg xmlns="http://www.w3.org/2000/svg" width="8.5in" height="11in" viewBox="0 0 ${W} 3300"><rect width="${W}" height="3300" fill="#fff"/>
-${view(1000, poly(SIDE), smSide)}${view(1850, poly(TOP), smTop)}</svg>`;
+${view(1000, poly(SIDE) + (BLOCK ? nzSide.ol : ''), smSide + (BLOCK ? nzSide.sm : ''))}${view(1850, poly(TOP) + (BLOCK ? nzTop.ol : ''), smTop + (BLOCK ? nzTop.sm : ''))}</svg>`;
   writeFileSync(trace, svgo(page) + '\n');
   console.log(`tracing page: ${trace}`);
 }
