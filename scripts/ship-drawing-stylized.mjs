@@ -18,10 +18,27 @@ const SP = AFT ? { b0: 400, f0: 430, f1: 560, b1: 590 } : (() => { const c = ((3
 // amidships so the sponsons stand out only a little
 const hullEdge = (x) => (x <= 400 ? 52 - (10 * (x - 170)) / 230 : 42 + (4 * (x - 400)) / 190);
 // The hull alone (the sponsons are drawn separately, lighter, as pods on its side)
-const TOP = (() => {
+const TOP0 = (() => {
   const up = [[170, 52], ...[SP.b0, 400, SP.b1, 590].filter((x, i, a) => a.indexOf(x) === i && x > 170).sort((p, q) => p - q).map((x) => [x, hullEdge(x)]), [740, 82]];
   return [[0, 120], ...up, ...up.slice().reverse().map(([x, y]) => [x, 240 - y])];
 })();
+// BELLY=1: no sponsons. The spin ring lies flat at the widest point (model z 2), so from above it is a circle,
+// and the hull swells round it into a 24 m belly: straight from the bow shoulder and to the aft shoulder,
+// each line tangent to a 12 m circle about the ring's centre.
+const BELLY = process.env.BELLY === '1';
+const RC = ((37 - 2) / 74.7) * 740;
+const bellyTop = () => {
+  // two cubic curves: out from the bow shoulder (170, 52) to full beam at the ring, and back in to the aft shoulder
+  const cubic = (p0, p1, p2, p3, n = 16) => Array.from({ length: n + 1 }, (_, i) => {
+    const t = i / n, u = 1 - t;
+    return [0, 1].map((k) => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]);
+  });
+  const fwd = cubic([170, 52], [215, 14], [RC - 80, 0], [RC, 0]);
+  const aft = cubic([RC, 0], [RC + 110, 0], [520, 22], [590, 46]).slice(1);
+  const up = [...fwd, ...aft, [740, 82]];
+  return [[0, 120], ...up, ...up.slice().reverse().map(([x, y]) => [x, 240 - y])];
+};
+const TOP = BELLY ? bellyTop() : TOP0;
 const POD = (s) => line([[SP.b0, s(hullEdge(SP.b0))], [SP.f0, s(0)], [SP.f1, s(0)], [SP.b1, s(hullEdge(SP.b1))]]);
 const KEEL = [[0, 85], [470, 74], [740, 78]]; // the side view's long seam
 // Model metres to stylized units: bow (model z 37) at x=0, nozzle exit (z -37.7) at x=740; 10 units a metre across.
@@ -64,13 +81,13 @@ const inRect = (P, x0, x1, y0, y1) => {
 
 // ---------- the parts ----------
 // panel seams: two or three per view
-const keelGap = [SP.f0, SP.f1]; // broken where the sponson stands in front of it
+const keelGap = BELLY ? [RC, RC] : [SP.f0, SP.f1]; // broken where the sponson stands in front of it
 const seamSide = [line([KEEL[0], [keelGap[0], 85 - (11 * keelGap[0]) / 470]]), line([[keelGap[1], 85 - (11 * keelGap[1]) / 470], KEEL[1], KEEL[2]]),
   line([[150, 22], [150, 136]]), line([[470, 0], [470, 150]])].join('');
 const seamTop = [line([[0, 120], [740, 120]]), line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
 // the sponsons: in the top view they are the bulge; a seam closes each against the hull
-const rescueSide = rect(SP.f0, SP.f1, SY(1.8), SY(-1.8)) + line([[-32, 85], [0, 85]]);
-const rescueTop = POD((y) => y) + POD((y) => 240 - y) + line([[-32, 120], [0, 120]]);
+const rescueSide = (BELLY ? '' : rect(SP.f0, SP.f1, SY(1.8), SY(-1.8))) + line([[-32, 85], [0, 85]]);
+const rescueTop = (BELLY ? '' : POD((y) => y) + POD((y) => 240 - y)) + line([[-32, 120], [0, 120]]);
 // RCS blocks on the hull shoulders. The model has them at z 13 and -10; on the stylized hull -10 falls on the
 // sponson bulge, so the aft pair sits on the aft shoulder (x 650) instead.
 const rcs = [X(13), 650].flatMap((x) => {
@@ -79,6 +96,10 @@ const rcs = [X(13), 650].flatMap((x) => {
 }).join('');
 // internal parts, dashed
 const ring = inRect(SIDE, X(2.5), X(-2.5), SY(8), SY(-8)) + inRect(TOP, X(2.5), X(-2.5), TY(8), TY(-8));
+// the flat ring: a 16 m drum (canon) with its 2.4 m deck, seen edge-on from the side (5 m wide) and whole from above
+const circle = (r) => `M${r1(RC - r)},120a${r},${r} 0 1 0 ${2 * r},0a${r},${r} 0 1 0 ${-2 * r},0`;
+const ringSide = BELLY ? rect(RC - 80, RC + 80, 75 - 25, 75 + 25) : ring.split('Z')[0] + 'Z';
+const ringTop = BELLY ? circle(80) + circle(56) : ring.split('Z')[1] + 'Z';
 const torch = rect(X(-22.5), X(-32.5), SY(2.4), SY(-2.4)) + rect(X(-22.5), X(-32.5), TY(2.4), TY(-2.4));
 // The command deck sits in the tapering bow, so its box follows the taper, and it is set back about 1.6 m from
 // where the model has it (z 20.5 to 28.5) so it clears the nose on the stylized outline.
@@ -99,7 +120,7 @@ const hatch = (P, from, to, len, skip = () => false) => {
   return out.join('');
 };
 const hatchSide = hatch(SIDE, 160, 640, 16);
-const hatchTop = hatch(TOP, 180, 700, 14, (x) => x > SP.b0 - 15 && x < SP.b1 + 10);
+const hatchTop = hatch(TOP, 180, 700, 14, (x) => !BELLY && x > SP.b0 - 15 && x < SP.b1 + 10);
 
 // ---------- the page ----------
 // Two bands on the 900 x 700 page; the drawing is scaled to leave room on the left for the vertical measures.
@@ -111,7 +132,7 @@ const band = (sideOrTop) => {
   const S = sideOrTop === 'side';
   const pick = (a, b) => (S ? a : b);
   return [
-    P('hd', pick(ring.split('Z')[0] + 'Z', ring.split('Z')[1] + 'Z'), 'ring'),
+    P('hd', pick(ringSide, ringTop), 'ring'),
     P('hd', pick(torch.split('Z')[0] + 'Z', torch.split('Z')[1] + 'Z'), 'torch'),
     P('hd', pick(command.split('Z')[0] + 'Z', command.split('Z')[1] + 'Z'), 'command'),
     P('hd', pick(caretaker.split('Z')[0] + 'Z', caretaker.split('Z')[1] + 'Z'), 'caretaker'),
