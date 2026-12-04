@@ -3,6 +3,8 @@ title: "Augmentation"
 section: science
 order: 11
 summary: "Implants for balance, heat and radiation, and the pilots wired straight into their ships."
+searchTitle: "Human Augmentation for Life in Space"
+searchDescription: "Balance implants and brain-computer interfaces are already in human trials. The real science of adapting people to space, and how a sci-fi novel uses it."
 aka: ["augments", "implants", "neural trunk", "vestibular implants"]
 infobox:
   - ["Common", "Vestibular, dermal, radiation hardening"]
