@@ -44,7 +44,7 @@ function system(v: V, g: string) {
     const fy = Math.min(ly - v.L, ny - v.label, y - 12) - 6, fy2 = Math.max(ny + 8, y + 12, ly + 4) + 6;
     return `<a href="#${place}" class="mk" data-place="${place}" aria-label="${aria}">` +
       `<rect class="fr" x="${f1(fx)}" y="${f1(fy)}" width="${f1(fx2 - fx)}" height="${f1(fy2 - fy)}"/>` +
-      `<circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="#F1C485"/>` +
+      `<circle class="pulse" cx="${f1(x)}" cy="${f1(y)}" r="5.5"/><circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="#F1C485"/>` +
       t(lx, ly, v.L, '#F1C485', la, L) + t(nx, ny, v.label, '#EFEEE0', na, label, ' class="lab"') +
       line(ux1, ny + 4, ux2, ny + 4, 'stroke="#F1C485" stroke-width="1" class="ul"') + '</a>';
   };
@@ -78,7 +78,7 @@ function moonsDesk() {
     `<circle cx="64" cy="598" r="18" fill="#7D614E" stroke="#EFEEE0" stroke-width="1"/><line x1="84" y1="598" x2="550" y2="598" stroke="#C3B8A3" stroke-opacity=".35"/>` +
     MOONS.map(([n, km], i) => `<circle cx="${xs[i]}" cy="598" r="3" fill="#C3B8A3"/>` + t(i === 0 ? xs[i] + 12 : i === 1 ? xs[i] - 12 : xs[i], 584, 11.5, '#C3B8A3', ['end', 'start', 'middle'][i], km) + t(xs[i], 624, 14, '#EFEEE0', 'middle', n)).join('') + '</g>' +
     `<a href="#callisto" class="mk" data-place="callisto" aria-label="Callisto, with Skuld City and Hell One"><rect class="fr" x="494" y="568" width="80" height="80"/>` +
-    `<circle cx="540" cy="598" r="7.5" fill="none" stroke="#EFEEE0" stroke-width="1.3"/><circle cx="540" cy="598" r="3.4" fill="#EFEEE0"/>` +
+    `<circle class="pulse" cx="540" cy="598" r="7.5"/><circle cx="540" cy="598" r="7.5" fill="none" stroke="#EFEEE0" stroke-width="1.3"/><circle cx="540" cy="598" r="3.4" fill="#EFEEE0"/>` +
     t(562, 581, 11.5, '#C3B8A3', 'end', '1,882,700 km') + t(562, 624, 14, '#EFEEE0', 'end', 'Callisto', ' class="lab"') +
     `<line x1="502.6" y1="628" x2="562" y2="628" stroke="#F1C485" stroke-width="1" class="ul"/>` + t(562, 641, 11.5, '#C3B8A3', 'end', 'Skuld City, Hell One') + '</a>';
 }
@@ -88,7 +88,7 @@ function moonsPhone() {
   return `<g aria-hidden="true"><circle cx="12" cy="46" r="11" fill="#7D614E" stroke="#EFEEE0" stroke-width="1"/><line x1="24" y1="46" x2="336" y2="46" stroke="#C3B8A3" stroke-opacity=".35"/>` +
     MOONS.map(([n, km], i) => { const up = i === 1; return `<circle cx="${xs[i]}" cy="46" r="3" fill="#C3B8A3"/>` + t(xs[i], up ? 22 : 68, 13, '#EFEEE0', 'middle', n) + t(xs[i], up ? 36 : 84, 11, '#C3B8A3', 'middle', km); }).join('') + '</g>' +
     `<a href="#callisto" class="mk" data-place="callisto" aria-label="Callisto, with Skuld City and Hell One"><rect class="fr" x="284" y="8" width="64" height="82"/>` +
-    `<circle cx="326" cy="46" r="7" fill="none" stroke="#EFEEE0" stroke-width="1.3"/><circle cx="326" cy="46" r="3.2" fill="#EFEEE0"/>` +
+    `<circle class="pulse" cx="326" cy="46" r="7"/><circle cx="326" cy="46" r="7" fill="none" stroke="#EFEEE0" stroke-width="1.3"/><circle cx="326" cy="46" r="3.2" fill="#EFEEE0"/>` +
     t(346, 22, 11, '#C3B8A3', 'end', '1,882,700 km') + t(346, 68, 13, '#EFEEE0', 'end', 'Callisto', ' class="lab"') +
     `<line x1="290.9" y1="72" x2="346" y2="72" stroke="#F1C485" stroke-width="1" class="ul"/>` + t(346, 84, 11, '#C3B8A3', 'end', 'Skuld City, Hell One') + '</a>';
 }
@@ -118,8 +118,9 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 
   <!-- First view -->
   <p class="wm-lede wm-f">{SENTENCE}</p>
+  <p class="wm-hint wm-f">Pick a place to fly in.</p>
   <ul class="wm-places wm-f" aria-label="Places">
-    {PLACES.map(([id, name, sub]) => <li data-place={id}><a href={`#${id}`} data-place={id}>{name}</a><span>{sub}</span></li>)}
+    {PLACES.map(([id, name, sub]) => <li data-place={id}><a href={`#${id}`} data-place={id}><span class="nm">{name}</span> <span class="sub">{sub}</span> <span class="go" aria-hidden="true">Fly in <span class="ar">→</span></span></a></li>)}
   </ul>
   <figure class="wm-map wm-f">
     <svg class="sysmap sys-d" id="sysmap" viewBox="20 30 560 630" role="group" aria-label="Map of the solar system: the Sun at the centre, Jupiter on its orbit, Minerva Station at L4 sixty degrees ahead of Jupiter and Patroclus at L5 sixty degrees behind, with Jupiter’s four large moons below. Not to scale." set:html={system(DESK, 'wm-glow-d') + moonsDesk()} />
@@ -363,14 +364,17 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 @keyframes wm-fall{to{stroke-dashoffset:-18}}
 @keyframes wm-climb{to{transform:translate(-10px,14px)}}
 @keyframes wm-in{from{opacity:0}}
+@keyframes wm-ring{0%{transform:scale(1);opacity:.7}60%{transform:scale(2.8);opacity:0}100%{transform:scale(2.8);opacity:0}}
 @keyframes wm-pulse{0%{box-shadow:0 0 0 0 rgba(241,196,133,.7)}70%{box-shadow:0 0 0 9px rgba(241,196,133,0)}100%{box-shadow:0 0 0 0 rgba(241,196,133,0)}}
 
 .wm{
   /* ---- Layout. First view: the title, sentence, places and radio on the left, the map on the right. ---- */
   &{display:grid;grid-template-columns:360px minmax(0,1fr);column-gap:64px;align-items:start;padding:56px 0 0;
-    grid-template-areas:"title map" "lede map" "places map" "radio map";grid-template-rows:auto auto auto 1fr}
+    grid-template-areas:"title map" "lede map" "hint map" "places map" "radio map";grid-template-rows:auto auto auto auto 1fr}
   .wm-title{grid-area:title;margin:0;font-size:56px;letter-spacing:.09em;white-space:nowrap;line-height:1}
-  .wm-lede{grid-area:lede;font-size:25px;line-height:1.35;color:var(--limb);margin:34px 0}
+  .wm-lede{grid-area:lede;font-size:25px;line-height:1.35;color:var(--limb);margin:34px 0 14px}
+  /* the one line that says the places are doors (a tester could not tell) */
+  .wm-hint{grid-area:hint;margin:0 0 30px;font-size:17px;color:var(--cream)}
   .wm-places{grid-area:places}
   .wm-map{grid-area:map}
   .wm-radio{grid-area:radio;min-width:0}
@@ -387,8 +391,14 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   /* ---- The place list ---- */
   .wm-places{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
   .wm-places li{position:relative;border-bottom:1px solid var(--rule);padding:14px 0 15px}
-  .wm-places a{font-size:19px}
-  .wm-places span{display:block;font-size:15px;line-height:1.4;margin-top:4px}
+  /* each row is one link: the name, where it is, and "Fly in" at the right. Hover and focus change colour and
+     underline only, so nothing moves (ruling 30). */
+  .wm-places a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:baseline;text-decoration:none;color:var(--cream)}
+  .wm-places .nm{font-size:19px;color:var(--limb);text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.18em}
+  .wm-places .sub{grid-column:1;font-size:15px;line-height:1.4;margin-top:4px}
+  .wm-places .go{grid-column:2;grid-row:1;font-size:15px;color:var(--gold);white-space:nowrap}
+  .wm-places a:hover .nm,.wm-places a:focus-visible .nm,.wm-places li.hov .nm{color:var(--gold);text-decoration-thickness:2px}
+  .wm-places a:hover .go,.wm-places a:focus-visible .go,.wm-places li.hov .go{color:var(--limb)}
   /* hover and focus change colour only; the gold bar sits in the gutter and takes no space */
   .wm-places li::before{content:'';position:absolute;left:-14px;top:14px;bottom:15px;width:3px;background:var(--gold);opacity:0;transition:opacity .15s}
   .wm-places li.hov::before{opacity:1}
@@ -405,6 +415,10 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .mk:focus{outline:none}
   .mk:focus-visible .fr{stroke:var(--gold);stroke-width:3}
   .mk .ul{opacity:.9}
+  /* a slow ring off the three places that open (L4, L5, Callisto); Earth, Ceres and the other moons stay still */
+  .mk .pulse{fill:none;stroke:#F1C485;stroke-width:1.2;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:wm-ring 3.2s ease-out infinite}
+  .mk[data-place="patroclus"] .pulse{animation-delay:1.1s}
+  .mk[data-place="callisto"] .pulse{animation-delay:2.1s}
   .mk.hov .lab,.mk:hover .lab{fill:var(--gold)}
   .mk.hov .ul,.mk:hover .ul{stroke-width:2}
   .sysmap.zoom{transition:transform .5s cubic-bezier(.4,.1,.6,1),opacity .5s ease;opacity:0}
@@ -571,6 +585,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   &[data-view="deep"] .tr-log{height:min(28rem,60vh)}
 
   /* ---- Motion off, and reduced motion ---- */
+  &.still .mk .pulse{display:none}
   &.still .strobe,&.still .lane,&.still .drones,&.still .hot[aria-pressed="true"]::before,&.still .scoops,&.still .sparks,&.still .fleet,&.still .live{animation:none!important}
   &.still .layer,&.still .pod{transition:opacity .15s!important}
   &.still .reachmk{transition:opacity .2s}
@@ -580,7 +595,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 
   /* ---- Tablet ---- */
   @media (max-width:1000px){
-    &{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "lede" "map" "places" "radio";grid-template-rows:none;padding-top:40px}
+    &{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "lede" "hint" "map" "places" "radio";grid-template-rows:none;padding-top:40px}
     .wm-map{align-items:stretch}
     .sys-d{max-width:640px;margin:0 auto}
     .wm-map figcaption{padding-left:0}
@@ -595,7 +610,8 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   @media (max-width:700px){
     &{padding-top:26px}
     .wm-title{font-size:40px}
-    .wm-lede{font-size:19px;line-height:1.38;margin:16px 0 10px}
+    .wm-lede{font-size:19px;line-height:1.38;margin:16px 0 8px}
+    .wm-hint{font-size:16px;margin:0 0 8px}
     .sys-d{display:none}
     .sys-p{display:block;width:100%;height:auto}
     .sysmap.sys-p{max-width:350px}
@@ -635,6 +651,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   }
 
   @media (prefers-reduced-motion:reduce){
+    .mk .pulse{display:none}
     .layer,.layer.on,.pod{transition:opacity .15s!important}
     .sysmap.zoom{transition:none}
   }
