@@ -1,34 +1,15 @@
 ---
 // The Ship page's figure: an impression drawing of Cooper's Reach (side view and top view on a faint grid,
-// with dimension marks in Capa Display), beside an index of its nine systems and each system's detail text.
+// with dimension marks in Capa Display; gold marks the selected system's part), beside an index of its nine systems and each system's detail text.
 // A sketch, not a deck plan (ruled 2026-12-03). The drag-to-turn 3D model (ShipModel.astro and
 // src/scripts/ship-model.js) is kept in the repo, unused, so it can come back.
 import { shipItems } from '../data/ship';
-const gridLines = [
-  ...Array.from({ length: 19 }, (_, i) => `M${i * 50},0 L${i * 50},700`),
-  ...Array.from({ length: 15 }, (_, i) => `M0,${i * 50} L900,${i * 50}`),
-].join(' ');
+// The drawing is made by scripts/ship-drawing-stylized.mjs (the stylized outline; internal parts placed from the 3D model).
+import drawing from './ship-drawing-stylized.svg?raw';
 ---
 <div class="bench" data-ship-index>
   <figure class="model">
-    <svg viewBox="0 0 900 700" role="img" aria-label="Cooper's Reach working model in outline on a grid: side view above, 74 m long and 15 m high, and top view below, 24 m across. Bow at left, stern at right.">
-      <path class="grid" d={gridLines} />
-      <g transform="translate(110,90)">
-        <path class="ln2" d="M0,85 L470,74 L740,78 M150,22 L150,136 M470,0 L470,150 M650,24 L650,128" />
-        <path class="ln" d="M0,85 L150,22 L470,0 L650,24 L740,56 L740,100 L650,128 L470,150 L150,136 Z" />
-        <path class="dim" d="M-40,0 L-40,150 M-52,0 L-28,0 M-52,150 L-28,150" />
-        <text class="mark" x="-48" y="-22" text-anchor="middle">15 m</text>
-        <path class="dim" d="M0,190 L740,190 M0,178 L0,202 M740,178 L740,202" />
-        <text class="mark" x="370" y="230" text-anchor="middle">74 m</text>
-        <text class="lbl" x="0" y="-22">bow</text><text class="lbl" x="740" y="-22" text-anchor="end">stern</text>
-      </g>
-      <g transform="translate(110,390)">
-        <path class="ln2" d="M0,120 L740,120 M170,52 L170,188 M400,42 L400,198 M590,46 L590,194" />
-        <path class="ln" d="M0,120 L170,52 L400,42 L430,0 L560,0 L590,46 L740,82 L740,158 L590,194 L560,240 L430,240 L400,198 L170,188 Z" />
-        <path class="dim" d="M-40,0 L-40,240 M-52,0 L-28,0 M-52,240 L-28,240" />
-        <text class="mark" x="-48" y="278" text-anchor="middle">24 m</text>
-      </g>
-    </svg>
+    <Fragment set:html={drawing} />
     <figcaption>Cooper’s Reach, working model. Compartment layout inside the hull is the author’s working inference, not a deck plan.</figcaption>
   </figure>
 
@@ -60,7 +41,10 @@ const gridLines = [
     const select = (target: string) => {
       for (const p of panels) p.classList.toggle('active', p.id === target);
       for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.target === target));
+      const id = target.replace(/^ship-/, '');
+      for (const el of root.querySelectorAll<SVGElement>('[data-part]')) el.classList.toggle('on', el.dataset.part!.split(' ').includes(id));
     };
+    select(buttons.find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.target ?? buttons[0].dataset.target!);
     for (const b of buttons) b.addEventListener('click', () => select(b.dataset.target!));
     root.addEventListener('keydown', (e) => {
       const i = buttons.indexOf(document.activeElement as HTMLButtonElement);
@@ -78,14 +62,20 @@ const gridLines = [
 <style>
   .bench { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: 32px 56px; align-items: start; }
   .model { margin: 0; }
-  .model svg { width: 100%; height: auto; background: rgba(0, 0, 0, 0.22); }
-  .grid { stroke: var(--faint); stroke-width: 1; }
-  .ln { fill: none; stroke: var(--limb); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
-  .ln2 { fill: none; stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .dim { fill: none; stroke: var(--gold); stroke-width: 1; }
+  .model :global(svg) { width: 100%; height: auto; background: rgba(0, 0, 0, 0.22); }
+  /* Three line weights: hull outline, panel seams (and hatching), hidden or internal lines. Gold marks the selected system only. */
+  .model :global(path) { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .model :global(.grid) { stroke: var(--faint); stroke-width: 1; opacity: 0.45; }
+  .model :global(.ol) { stroke: var(--limb); stroke-width: 2; }
+  .model :global(.sm) { stroke: var(--cream); stroke-width: 1; }
+  .model :global(.ht) { stroke: var(--cream); stroke-width: 1; opacity: 0.55; }
+  .model :global(.hd) { stroke: var(--cream); stroke-width: 0.75; stroke-dasharray: 4 3; opacity: 0.45; }
+  .model :global(.dm) { stroke: var(--rule); stroke-width: 1; }
+  .model :global(.on) { stroke: var(--gold); opacity: 1; }
+  .model :global(.hd.on) { stroke-width: 1; }
   /* the measurements, in Capa Display at its one weight (never synthesised bold) */
-  .mark { font-family: var(--font-capa); font-weight: 400; font-synthesis: none; font-size: 30px; fill: var(--gold); letter-spacing: 0.06em; }
-  .lbl { font-family: var(--font-body); font-size: 17px; fill: var(--cream); }
+  .model :global(.mark) { font-family: var(--font-capa); font-weight: 400; font-synthesis: none; font-size: 30px; fill: var(--limb); letter-spacing: 0.06em; }
+  .model :global(.lbl) { font-family: var(--font-body); font-style: italic; font-size: 16px; fill: var(--cream); }
   figcaption { font-size: 15px; margin-top: 12px; max-width: 62ch; }
 
   .systems h2 { font-size: 1.25rem; margin-bottom: 0.6em; }
@@ -114,7 +104,7 @@ const gridLines = [
     .bench { grid-template-columns: 1fr; }
     .systems ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 0; gap: 8px; }
     .systems button { border: 1px solid var(--rule); border-left-width: 3px; padding: 10px 8px; font-size: 16px; line-height: 1.25; height: 100%; }
-    .mark { font-size: 44px; }
-    .lbl { font-size: 28px; }
+    .model :global(.mark) { font-size: 44px; }
+    .model :global(.lbl) { font-size: 26px; }
   }
 </style>
