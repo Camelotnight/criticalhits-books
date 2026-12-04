@@ -32,6 +32,11 @@ const RING_WIDE = process.env.RING === 'wide' || !!WINGS;
 const NOPODS = process.env.PODS === '0' || !!WINGS;
 const WX = 470, W_ROOT = 50, W_TIP = 25; // wing centre, half-lengths at root and tip
 const W_REACH = WINGS === 'fairing' ? 20 : 0; // top-view y of the wing tip (0 = the 24 m beam)
+// With the fairings the hull is drawn 17 m high so the 16 m ring fits inside it; the side view is stretched to suit.
+const H_M = WINGS === 'fairing' ? 17 : 15, HS = H_M / 15;
+// ...and small drone sponsons, homes for the two crawler drones, sit forward of the ring (Rescue kit)
+const DP = { c: 340, root: 40, tip: 22, reach: 30 };
+const DRONES = WINGS === 'fairing';
 const TOP = TOP0;
 const POD = (s) => line([[SP.b0, s(hullEdge(SP.b0))], [SP.f0, s(0)], [SP.f1, s(0)], [SP.b1, s(hullEdge(SP.b1))]]);
 const KEEL = [[0, 85], [470, 74], [740, 78]]; // the side view's long seam
@@ -80,7 +85,10 @@ const keelGap = WINGS ? [WX - W_ROOT, WX + W_ROOT] : NOPODS ? [SP.f0, SP.f0] : [
 const keelY = (x) => (x <= 470 ? 85 - (11 * x) / 470 : 74 + (4 * (x - 470)) / 270);
 const keelPts = (x0, x1) => [[x0, keelY(x0)], ...(x0 < 470 && x1 > 470 ? [[470, 74]] : []), [x1, keelY(x1)]];
 const fairing = WINGS === 'fairing';
-const seamSide = [line(keelPts(0, keelGap[0])), line(keelPts(keelGap[1], 740)),
+const gaps = DRONES ? [[DP.c - DP.root, DP.c + DP.root], [WX - W_ROOT, WX + W_ROOT]] : [keelGap];
+const keelRuns = [];
+{ let from = 0; for (const [a, b] of gaps) { keelRuns.push(line(keelPts(from, a))); from = b; } keelRuns.push(line(keelPts(from, 740))); }
+const seamSide = [...keelRuns,
   line([[150, 22], [150, 136]]), ...(fairing ? [] : [line([[470, 0], [470, 150]])])].join('');
 const seamTop = [line([[0, 120], [740, 120]]), line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
 // the sponsons: in the top view they are the bulge; a seam closes each against the hull
@@ -93,8 +101,14 @@ const wingTop = (sgn) => {
 const wingSide = WINGS === 'fin'
   ? rect(WX - W_ROOT, WX + W_ROOT, 69, 81) + line([[WX - W_TIP, 69], [WX - W_TIP, 81]]) + line([[WX + W_TIP, 69], [WX + W_TIP, 81]])
   : line([[WX - W_TIP, 16], [WX + W_TIP, 16], [WX + W_ROOT, 75], [WX + W_TIP, 134], [WX - W_TIP, 134], [WX - W_ROOT, 75]]) + 'Z';
-const rescueWSide = WINGS ? wingSide + line([[-32, 85], [0, 85]]) : null;
-const rescueWTop = WINGS ? wingTop(1) + wingTop(-1) + line([[-32, 120], [0, 120]]) : null;
+const podTop = (sgn) => {
+  const yr = (x) => (sgn > 0 ? hullEdge(x) : 240 - hullEdge(x)), yt = sgn > 0 ? DP.reach : 240 - DP.reach;
+  return line([[DP.c - DP.root, yr(DP.c - DP.root)], [DP.c - DP.tip, yt], [DP.c + DP.tip, yt], [DP.c + DP.root, yr(DP.c + DP.root)]]);
+};
+const podSide = rect(DP.c - DP.root, DP.c + DP.root, 70, 80) + line([[DP.c - DP.tip, 70], [DP.c - DP.tip, 80]]) + line([[DP.c + DP.tip, 70], [DP.c + DP.tip, 80]]);
+const fairingSide = DRONES ? wingSide : '', fairingTop = DRONES ? wingTop(1) + wingTop(-1) : '';
+const rescueWSide = DRONES ? podSide + line([[-32, 85], [0, 85]]) : WINGS ? wingSide + line([[-32, 85], [0, 85]]) : null;
+const rescueWTop = DRONES ? podTop(1) + podTop(-1) + line([[-32, 120], [0, 120]]) : WINGS ? wingTop(1) + wingTop(-1) + line([[-32, 120], [0, 120]]) : null;
 // RCS blocks on the hull shoulders. The model has them at z 13 and -10; on the stylized hull -10 falls on the
 // sponson bulge, so the aft pair sits on the aft shoulder (x 650) instead.
 const rcs = [X(13), 650].flatMap((x) => {
@@ -103,7 +117,7 @@ const rcs = [X(13), 650].flatMap((x) => {
 }).join('');
 // internal parts, dashed
 const ring = RING_WIDE
-  ? inRect(SIDE, 445, 495, 75 - 80, 75 + 80) + inRect(TOP, 445, 495, 40, 200) // 16 m drum, 5 m wide, at the tallest frame
+  ? inRect(SIDE, 445, 495, 75 - 80 / HS, 75 + 80 / HS) + inRect(TOP, 445, 495, 40, 200) // 16 m drum, 5 m wide, at the tallest frame
   : inRect(SIDE, X(2.5), X(-2.5), SY(8), SY(-8)) + inRect(TOP, X(2.5), X(-2.5), TY(8), TY(-8));
 const ringSide = ring.split('Z')[0] + 'Z';
 const ringTop = ring.split('Z')[1] + 'Z';
@@ -130,7 +144,7 @@ const hatch = (P, from, to, len, skip = () => false) => {
   return out.join('');
 };
 const hatchSide = hatch(SIDE, 160, 640, 16);
-const hatchTop = hatch(TOP, 180, 700, 14, (x) => (WINGS ? x > WX - W_ROOT - 12 && x < WX + W_ROOT + 8 : !NOPODS && x > SP.b0 - 15 && x < SP.b1 + 10));
+const hatchTop = hatch(TOP, 180, 700, 14, (x) => (WINGS ? (x > WX - W_ROOT - 12 && x < WX + W_ROOT + 8) || (DRONES && x > DP.c - DP.root - 12 && x < DP.c + DP.root + 8) : !NOPODS && x > SP.b0 - 15 && x < SP.b1 + 10));
 
 // ---------- the page ----------
 // Two bands on the 900 x 700 page; the drawing is scaled to leave room on the left for the vertical measures.
@@ -150,28 +164,29 @@ const band = (sideOrTop) => {
     P('ht', pick(hatchSide, hatchTop)),
     P('sm', pick(seamSide, seamTop)),
     P('sm', pick(rescueWSide ?? rescueSide, rescueWTop ?? rescueTop), 'rescue'),
+    DRONES ? P('sm', pick(fairingSide, fairingTop), 'ring') : '',
     P('sm', rcs.split('Z').filter(Boolean).filter((_, i) => (S ? i % 3 === 0 : i % 3 !== 0)).map((d) => d + 'Z').join(''), 'rcs'),
     P('ol', poly(pick(SIDE, TOP))),
   ].join('');
 };
 // dimensions, in page units
 const sx = (x) => OX + x * K;
-const DX = 125, T = 7, GAP = 78, DY = SIDE_Y + 190 * K + 20;
+const DX = 125, T = 7, GAP = 78, DY = SIDE_Y + (150 * HS + 40) * K + 20;
 const xb = sx(0), xs = sx(740), xm = (xb + xs) / 2;
-const sTop = SIDE_Y, sBot = SIDE_Y + 150 * K, beamTopY = WINGS ? W_REACH : NOPODS ? Math.min(...TOP.map((q) => q[1])) : 0, tTop = TOP_Y + beamTopY * K, tBot = TOP_Y + (240 - beamTopY) * K;
+const sTop = SIDE_Y, sBot = SIDE_Y + 150 * HS * K, beamTopY = WINGS ? W_REACH : NOPODS ? Math.min(...TOP.map((q) => q[1])) : 0, tTop = TOP_Y + beamTopY * K, tBot = TOP_Y + (240 - beamTopY) * K;
 const BEAM = WINGS ? (240 - 2 * W_REACH) / 10 : NOPODS ? Math.round((240 - 2 * Math.min(...TOP.map((q) => q[1]))) / 10) : 24;
 const dims = [
   `M${r1(xb)},${r1(DY)}H${r1(xm - GAP)}M${r1(xm + GAP)},${r1(DY)}H${r1(xs)}M${r1(xb)},${r1(DY - T)}V${r1(DY + T)}M${r1(xs)},${r1(DY - T)}V${r1(DY + T)}`,
   `M${DX},${r1(sTop)}V${r1(sBot)}M${DX - T},${r1(sTop)}H${DX + T}M${DX - T},${r1(sBot)}H${DX + T}`,
   `M${DX},${r1(tTop)}V${r1(tBot)}M${DX - T},${r1(tTop)}H${DX + T}M${DX - T},${r1(tBot)}H${DX + T}`,
 ].join('');
-const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" aria-label="Cooper's Reach in outline: side view above, 74 m long and 15 m high, and top view below, ${BEAM} m across. Bow at left, stern at right.">
+const drawing = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" aria-label="Cooper's Reach in outline: side view above, 74 m long and ${H_M} m high, and top view below, ${BEAM} m across. Bow at left, stern at right.">
 ${P('grid', grid)}
-${g(SIDE_Y, band('side'))}
+${g(SIDE_Y, HS === 1 ? band('side') : `<g transform="scale(1,${r1(HS * 1000) / 1000})">${band('side')}</g>`)}
 ${g(TOP_Y, band('top'))}
 ${P('dm', dims)}
 <text class="mark" x="${r1(xm)}" y="${r1(DY + 10)}" text-anchor="middle">74 m</text>
-<text class="mark" x="${DX - 16}" y="${r1((sTop + sBot) / 2 + 10)}" text-anchor="end">15 m</text>
+<text class="mark" x="${DX - 16}" y="${r1((sTop + sBot) / 2 + 10)}" text-anchor="end">${H_M} m</text>
 <text class="mark" x="${DX - 16}" y="${r1((tTop + tBot) / 2 + 10)}" text-anchor="end">${BEAM} m</text>
 <text class="lbl" x="${r1(sx(-32))}" y="${r1(sTop - 26)}">bow</text>
 <text class="lbl" x="${r1(xs)}" y="${r1(sTop - 26)}" text-anchor="end">stern</text>
