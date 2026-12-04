@@ -23,6 +23,8 @@ const ogImage = new URL(ogCover.src, Astro.site);
 const fullTitle = title === 'Home' ? 'Robert Hasleton · The Jovian Crisis' : `${title} · Robert Hasleton`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Every page has a Markdown twin for AI agents, written at build time (src/integrations/markdown-twins.mjs).
+const mdHref = path === '/404' ? '/404.md' : Astro.url.pathname.endsWith('/') ? `${Astro.url.pathname}index.md` : `${Astro.url.pathname}.md`;
 
 const nav = [
   { href: '/book/', label: 'The Book' },
@@ -45,6 +47,7 @@ const isCurrent = (href: string) => {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" type="text/markdown" href={mdHref} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/capa-display.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#171d29" />
