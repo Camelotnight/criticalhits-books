@@ -3,6 +3,8 @@ title: "Tharsis Republic"
 section: powers
 order: 3
 summary: "Mars, independent: a republic remaking its planet with mirrors and glass-lined drill shafts, and watching the Belt from its two little moons."
+searchTitle: "Tharsis Republic, an Independent Mars · The Jovian Crisis"
+searchDescription: "In The Jovian Crisis, Mars is the Tharsis Republic, remaking its world with mirrors. Plus the real science of Phobos and Deimos, the rubble-pile moons of Mars."
 aka: ["TR", "Mars"]
 infobox:
   - ["Seat", "Mars"]

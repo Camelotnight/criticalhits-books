@@ -3,9 +3,9 @@ title: "Helium-3"
 section: science
 order: 1
 summary: "The fuel that runs civilization: rare on the Moon, plentiful in Jupiter’s air, and the reason anyone is out here at all."
-searchTitle: "What Is Helium-3? The Fusion Fuel of the Moon and Jupiter"
-searchDescription: "Helium-3, a rare isotope of helium, could fuel clean fusion. The Moon has a little, Jupiter far more. The real science, and the sci-fi future built on it."
-aka: ["He-3", "³He"]
+searchTitle: "What Is Helium-3 (He-3)? The Rare Isotope Behind Clean Fusion"
+searchDescription: "Helium-3 (He-3, 3He) is a rare, stable isotope of helium with two protons and one neutron. Why it could fuel clean fusion, where it is found, and a sci-fi future built on it."
+aka: ["He-3", "³He", "helium three"]
 infobox:
   - ["What it is", "A light isotope of helium"]
   - ["Used for", "Deuterium–helium-3 fusion"]
