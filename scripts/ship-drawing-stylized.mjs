@@ -217,7 +217,7 @@ const hatch = (P, from, to, len, skip = () => false) => {
 // HATCH: the texture on the shadow side. ticks: even diagonal hatching. trail: one row of the author's pen rhythm
 // (dashes and dots) just inside the shadow edge. band: two staggered rows of it. mixed: diagonal ticks of uneven
 // length and spacing, some only dots.
-const HATCH = process.env.HATCH ?? 'ticks';
+const HATCH = process.env.HATCH ?? 'trail'; // the page uses trail (the author's pick, 2026-12-04)
 const edgeRun = (P, from, to, inset, o) => {
   const xs = [from, ...P.map((q) => q[0]).filter((x) => x > from && x < to), to].sort((a, b) => a - b).filter((x, i, a) => a.indexOf(x) === i);
   const pt = (x) => [x, span(P, x)[1] - inset];
