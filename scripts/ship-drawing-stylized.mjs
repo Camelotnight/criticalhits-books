@@ -110,16 +110,15 @@ const keelPts = (x0, x1) => [[x0, keelY(x0)], [x1, keelY(x1)]];
 const AFT_END = BLOCK ? BX : 740;
 const fairing = WINGS === 'fairing' || (COLLAR && WX === 470); // no frame line through the ring
 const gaps = COLLAR ? [[DP.c - DP.root, DP.c + DP.root]] : DRONES ? [[DP.c - DP.root, DP.c + DP.root], [WX - W_ROOT, WX + W_ROOT]] : [keelGap];
-// The centre line is drawn the way the author's pen drew it on the tracing: as straight as a hand can, but broken
-// into dashes and dots of uneven length, some a hair off the line or tipped a little. Seeded, so it is the same
-// every build.
+// The centre line takes the rhythm of the author's pen on the tracing: dead straight, but broken into dashes and
+// dots of uneven length and spacing. Seeded, so it is the same every build.
 let pen = 7;
 const pr = () => ((pen = (pen * 48271) % 2147483647) / 2147483647);
 const handLine = ([x0, y0], [x1, y1]) => {
   const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, out = [];
   for (let t = pr() * 4; t < L - 1; ) {
     const dot = pr() < 0.28, len = Math.min(dot ? 0.6 : 5 + pr() ** 1.5 * 22, L - t);
-    const off = (pr() - 0.5) * 2.2, tip = (pr() - 0.5) * 1.6; // off the line; tipped (one end higher than the other)
+    pr(); pr(); const off = 0, tip = 0; // every stroke on the line (the author's ruling); the two draws keep the pattern
     const a = [x0 + ux * t - uy * (off - tip / 2), y0 + uy * t + ux * (off - tip / 2)];
     const b = [x0 + ux * (t + len) - uy * (off + tip / 2), y0 + uy * (t + len) + ux * (off + tip / 2)];
     out.push(line([a, b]));
