@@ -135,6 +135,18 @@ const ring = COLLAR
 const ringSide = ring.split('Z')[0] + 'Z';
 const ringTop = ring.split('Z')[1] + 'Z';
 const torch = rect(X(-22.5), X(-32.5), SY(2.4), SY(-2.4)) + rect(X(-22.5), X(-32.5), TY(2.4), TY(-2.4));
+// NOZZLE=recessed|coils|bell: options for the torch's magnetic nozzle at the stern (for review; the page has none yet).
+//   recessed: the bell sits inside the stern, a hidden dashed cone. coils: field-coil hoops just aft of the stern,
+//   no solid bell. bell: a flared bell standing off the stern.
+const NOZZLE = process.env.NOZZLE || '';
+const nozzle = (cy) => {
+  const xR = X(-32.5); // the reactor's aft end
+  if (NOZZLE === 'recessed') return { hd: line([[xR, cy - 10], [738, cy - 19]]) + line([[xR, cy + 10], [738, cy + 19]]), sm: '' };
+  if (NOZZLE === 'coils') return { hd: '', sm: [[748, 15], [759, 18], [770, 21]].map(([x, r]) => line([[x, cy - r], [x, cy + r]])).join('') };
+  if (NOZZLE === 'bell') return { hd: '', sm: line([[740, cy - 14], [790, cy - 40], [790, cy + 40], [740, cy + 14]]) };
+  return { hd: '', sm: '' };
+};
+const nzSide = nozzle(78), nzTop = nozzle(120);
 // The command deck sits in the tapering bow, so its box follows the taper, and it is set back about 1.6 m from
 // where the model has it (z 20.5 to 28.5) so it clears the nose on the stylized outline.
 const command = fitted(SIDE, 100, 180, SY(2.9), SY(-0.5)) + fitted(TOP, 100, 180, TY(4.5), TY(-4.5));
@@ -171,6 +183,7 @@ const band = (sideOrTop) => {
   return [
     P('hd', pick(ringSide, ringTop), 'ring'),
     P('hd', pick(torch.split('Z')[0] + 'Z', torch.split('Z')[1] + 'Z'), 'torch'),
+    NOZZLE ? P('hd', pick(nzSide.hd, nzTop.hd), 'torch') + P(NOZZLE === 'bell' ? 'ol' : 'sm', pick(nzSide.sm, nzTop.sm), 'torch') : '',
     P('hd', pick(command.split('Z')[0] + 'Z', command.split('Z')[1] + 'Z'), 'command'),
     P('hd', pick(caretaker.split('Z')[0] + 'Z', caretaker.split('Z')[1] + 'Z'), 'caretaker'),
     S ? '' : P('hd', radiators, 'radiators'),
