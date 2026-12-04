@@ -14,11 +14,15 @@ const SIDE = [[0, 85], [150, 22], [470, 0], [650, 24], [740, 56], [740, 100], [6
 // dossier and the 3D model have them (model centre z 2).
 const AFT = process.env.SPONSONS === 'aft';
 const SP = AFT ? { b0: 400, f0: 430, f1: 560, b1: 590 } : (() => { const c = ((37 - 2) / 74.7) * 740; return { b0: c - 95, f0: c - 65, f1: c + 65, b1: c + 95 }; })();
-const hullEdge = (x) => (AFT ? (x <= 400 ? 52 - (10 * (x - 170)) / 230 : 42 + (4 * (x - 400)) / 190) : 52 - (6 * (x - 170)) / 420);
+// the hull's side in the top view, outside the sponsons: the first outline's line, which keeps the body full
+// amidships so the sponsons stand out only a little
+const hullEdge = (x) => (x <= 400 ? 52 - (10 * (x - 170)) / 230 : 42 + (4 * (x - 400)) / 190);
+// The hull alone (the sponsons are drawn separately, lighter, as pods on its side)
 const TOP = (() => {
-  const up = [[170, 52], [SP.b0, hullEdge(SP.b0)], [SP.f0, 0], [SP.f1, 0], [SP.b1, hullEdge(SP.b1)], ...(SP.b1 < 590 ? [[590, 46]] : []), [740, 82]];
-  return [[0, 120], ...up, ...up.reverse().map(([x, y]) => [x, 240 - y])];
+  const up = [[170, 52], ...[SP.b0, 400, SP.b1, 590].filter((x, i, a) => a.indexOf(x) === i && x > 170).sort((p, q) => p - q).map((x) => [x, hullEdge(x)]), [740, 82]];
+  return [[0, 120], ...up, ...up.slice().reverse().map(([x, y]) => [x, 240 - y])];
 })();
+const POD = (s) => line([[SP.b0, s(hullEdge(SP.b0))], [SP.f0, s(0)], [SP.f1, s(0)], [SP.b1, s(hullEdge(SP.b1))]]);
 const KEEL = [[0, 85], [470, 74], [740, 78]]; // the side view's long seam
 // Model metres to stylized units: bow (model z 37) at x=0, nozzle exit (z -37.7) at x=740; 10 units a metre across.
 const X = (z) => ((37 - z) / 74.7) * 740;
@@ -66,7 +70,7 @@ const seamSide = [line([KEEL[0], [keelGap[0], 85 - (11 * keelGap[0]) / 470]]), l
 const seamTop = [line([[0, 120], [740, 120]]), line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
 // the sponsons: in the top view they are the bulge; a seam closes each against the hull
 const rescueSide = rect(SP.f0, SP.f1, SY(1.8), SY(-1.8)) + line([[-32, 85], [0, 85]]);
-const rescueTop = line([[SP.b0, hullEdge(SP.b0)], [SP.b1, hullEdge(SP.b1)]]) + line([[SP.b0, 240 - hullEdge(SP.b0)], [SP.b1, 240 - hullEdge(SP.b1)]]) + line([[-32, 120], [0, 120]]);
+const rescueTop = POD((y) => y) + POD((y) => 240 - y) + line([[-32, 120], [0, 120]]);
 // RCS blocks on the hull shoulders. The model has them at z 13 and -10; on the stylized hull -10 falls on the
 // sponson bulge, so the aft pair sits on the aft shoulder (x 650) instead.
 const rcs = [X(13), 650].flatMap((x) => {

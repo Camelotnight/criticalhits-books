@@ -73,6 +73,8 @@ import drawing from './ship-drawing-stylized.svg?raw';
   .model :global(.dm) { stroke: var(--rule); stroke-width: 1; }
   .model :global(.on) { stroke: var(--gold); opacity: 1; }
   .model :global(.hd.on) { stroke-width: 1; }
+  /* the spin ring is drawn only while it is selected; at rest it crossed the whole hull */
+  .model :global(.hd[data-part='ring']:not(.on)) { visibility: hidden; }
   /* the measurements, in Capa Display at its one weight (never synthesised bold) */
   .model :global(.mark) { font-family: var(--font-capa); font-weight: 400; font-synthesis: none; font-size: 30px; fill: var(--limb); letter-spacing: 0.06em; }
   .model :global(.lbl) { font-family: var(--font-body); font-style: italic; font-size: 16px; fill: var(--cream); }
