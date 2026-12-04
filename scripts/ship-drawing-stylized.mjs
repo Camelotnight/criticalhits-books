@@ -24,8 +24,14 @@ const TOP0 = (() => {
 })();
 // RING=wide puts the spin ring at the hull's tallest frame (x 470), still turning on the ship's long axis.
 // PODS=0 leaves the sponsons off; the beam dimension then measures the hull itself.
-const RING_WIDE = process.env.RING === 'wide';
-const NOPODS = process.env.PODS === '0';
+// WINGS=fin or WINGS=fairing (implies RING=wide and no pods): the sponsons become wings at the ring.
+//   fin: as long as the ring band at the tip, reaching out to the full beam; a thin slab seen from the side.
+//   fairing: as tall as the ring, a housing round its ends, reaching out only a little.
+const WINGS = process.env.WINGS || '';
+const RING_WIDE = process.env.RING === 'wide' || !!WINGS;
+const NOPODS = process.env.PODS === '0' || !!WINGS;
+const WX = 470, W_ROOT = 50, W_TIP = 25; // wing centre, half-lengths at root and tip
+const W_REACH = WINGS === 'fairing' ? 20 : 0; // top-view y of the wing tip (0 = the 24 m beam)
 const TOP = TOP0;
 const POD = (s) => line([[SP.b0, s(hullEdge(SP.b0))], [SP.f0, s(0)], [SP.f1, s(0)], [SP.b1, s(hullEdge(SP.b1))]]);
 const KEEL = [[0, 85], [470, 74], [740, 78]]; // the side view's long seam
@@ -69,13 +75,22 @@ const inRect = (P, x0, x1, y0, y1) => {
 
 // ---------- the parts ----------
 // panel seams: two or three per view
-const keelGap = NOPODS ? [SP.f0, SP.f0] : [SP.f0, SP.f1]; // broken where the sponson stands in front of it
+const keelGap = WINGS ? [WX - W_ROOT, WX + W_ROOT] : NOPODS ? [SP.f0, SP.f0] : [SP.f0, SP.f1]; // broken where the sponson stands in front of it
 const seamSide = [line([KEEL[0], [keelGap[0], 85 - (11 * keelGap[0]) / 470]]), line([[keelGap[1], 85 - (11 * keelGap[1]) / 470], KEEL[1], KEEL[2]]),
   line([[150, 22], [150, 136]]), line([[470, 0], [470, 150]])].join('');
 const seamTop = [line([[0, 120], [740, 120]]), line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
 // the sponsons: in the top view they are the bulge; a seam closes each against the hull
 const rescueSide = (NOPODS ? '' : rect(SP.f0, SP.f1, SY(1.8), SY(-1.8))) + line([[-32, 85], [0, 85]]);
 const rescueTop = (NOPODS ? '' : POD((y) => y) + POD((y) => 240 - y)) + line([[-32, 120], [0, 120]]);
+const wingTop = (sgn) => {
+  const yr = (x) => (sgn > 0 ? hullEdge(x) : 240 - hullEdge(x)), yt = sgn > 0 ? W_REACH : 240 - W_REACH;
+  return line([[WX - W_ROOT, yr(WX - W_ROOT)], [WX - W_TIP, yt], [WX + W_TIP, yt], [WX + W_ROOT, yr(WX + W_ROOT)]]);
+};
+const wingSide = WINGS === 'fin'
+  ? rect(WX - W_ROOT, WX + W_ROOT, 69, 81) + line([[WX - W_TIP, 69], [WX - W_TIP, 81]]) + line([[WX + W_TIP, 69], [WX + W_TIP, 81]])
+  : line([[WX - W_TIP, 16], [WX + W_TIP, 16], [WX + W_ROOT, 75], [WX + W_TIP, 134], [WX - W_TIP, 134], [WX - W_ROOT, 75]]) + 'Z';
+const rescueWSide = WINGS ? wingSide + line([[-32, 85], [0, 85]]) : null;
+const rescueWTop = WINGS ? wingTop(1) + wingTop(-1) + line([[-32, 120], [0, 120]]) : null;
 // RCS blocks on the hull shoulders. The model has them at z 13 and -10; on the stylized hull -10 falls on the
 // sponson bulge, so the aft pair sits on the aft shoulder (x 650) instead.
 const rcs = [X(13), 650].flatMap((x) => {
@@ -109,7 +124,7 @@ const hatch = (P, from, to, len, skip = () => false) => {
   return out.join('');
 };
 const hatchSide = hatch(SIDE, 160, 640, 16);
-const hatchTop = hatch(TOP, 180, 700, 14, (x) => !NOPODS && x > SP.b0 - 15 && x < SP.b1 + 10);
+const hatchTop = hatch(TOP, 180, 700, 14, (x) => (WINGS ? x > WX - W_ROOT - 12 && x < WX + W_ROOT + 8 : !NOPODS && x > SP.b0 - 15 && x < SP.b1 + 10));
 
 // ---------- the page ----------
 // Two bands on the 900 x 700 page; the drawing is scaled to leave room on the left for the vertical measures.
@@ -128,7 +143,7 @@ const band = (sideOrTop) => {
     S ? '' : P('hd', radiators, 'radiators'),
     P('ht', pick(hatchSide, hatchTop)),
     P('sm', pick(seamSide, seamTop)),
-    P('sm', pick(rescueSide, rescueTop), 'rescue'),
+    P('sm', pick(rescueWSide ?? rescueSide, rescueWTop ?? rescueTop), 'rescue'),
     P('sm', rcs.split('Z').filter(Boolean).filter((_, i) => (S ? i % 3 === 0 : i % 3 !== 0)).map((d) => d + 'Z').join(''), 'rcs'),
     P('ol', poly(pick(SIDE, TOP))),
   ].join('');
@@ -137,8 +152,8 @@ const band = (sideOrTop) => {
 const sx = (x) => OX + x * K;
 const DX = 125, T = 7, GAP = 78, DY = SIDE_Y + 190 * K + 20;
 const xb = sx(0), xs = sx(740), xm = (xb + xs) / 2;
-const sTop = SIDE_Y, sBot = SIDE_Y + 150 * K, tTop = TOP_Y + (NOPODS ? Math.min(...TOP.map((q) => q[1])) * K : 0), tBot = TOP_Y + (NOPODS ? 240 - Math.min(...TOP.map((q) => q[1])) : 240) * K;
-const BEAM = NOPODS ? Math.round((240 - 2 * Math.min(...TOP.map((q) => q[1]))) / 10) : 24;
+const sTop = SIDE_Y, sBot = SIDE_Y + 150 * K, beamTopY = WINGS ? W_REACH : NOPODS ? Math.min(...TOP.map((q) => q[1])) : 0, tTop = TOP_Y + beamTopY * K, tBot = TOP_Y + (240 - beamTopY) * K;
+const BEAM = WINGS ? (240 - 2 * W_REACH) / 10 : NOPODS ? Math.round((240 - 2 * Math.min(...TOP.map((q) => q[1]))) / 10) : 24;
 const dims = [
   `M${r1(xb)},${r1(DY)}H${r1(xm - GAP)}M${r1(xm + GAP)},${r1(DY)}H${r1(xs)}M${r1(xb)},${r1(DY - T)}V${r1(DY + T)}M${r1(xs)},${r1(DY - T)}V${r1(DY + T)}`,
   `M${DX},${r1(sTop)}V${r1(sBot)}M${DX - T},${r1(sTop)}H${DX + T}M${DX - T},${r1(sBot)}H${DX + T}`,
