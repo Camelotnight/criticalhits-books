@@ -4,8 +4,8 @@
 // A sketch, not a deck plan (ruled 2026-12-03). The drag-to-turn 3D model (ShipModel.astro and
 // src/scripts/ship-model.js) is kept in the repo, unused, so it can come back.
 import { shipItems } from '../data/ship';
-// The drawing is projected from the 3D model by scripts/ship-drawing.mjs (rerun it after changing the model).
-import drawing from './ship-drawing.svg?raw';
+// The drawing is made by scripts/ship-drawing-stylized.mjs (the stylized outline; internal parts placed from the 3D model).
+import drawing from './ship-drawing-stylized.svg?raw';
 ---
 <div class="bench" data-ship-index>
   <figure class="model">

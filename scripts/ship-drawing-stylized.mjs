@@ -1,5 +1,5 @@
-// Option A for the Ship page: the original stylized Cooper's Reach outline (side view and top view), drawn with
-// the same discipline as the model projection in scripts/ship-drawing.mjs: three line weights, hatching on the
+// The Ship page drawing: the original stylized Cooper's Reach outline (side view and top view), drawn with
+// a draughtsman's discipline: three line weights, hatching on the
 // shadow side, dashed internal parts, thin dimension lines in the rule colour, gold for the selected system only.
 // Internal parts sit where the 3D model (src/scripts/ship-model.js) puts them, mapped onto the stylized hull.
 //   node scripts/ship-drawing-stylized.mjs [trace.svg]
