@@ -76,8 +76,12 @@ const inRect = (P, x0, x1, y0, y1) => {
 // ---------- the parts ----------
 // panel seams: two or three per view
 const keelGap = WINGS ? [WX - W_ROOT, WX + W_ROOT] : NOPODS ? [SP.f0, SP.f0] : [SP.f0, SP.f1]; // broken where the sponson stands in front of it
-const seamSide = [line([KEEL[0], [keelGap[0], 85 - (11 * keelGap[0]) / 470]]), line([[keelGap[1], 85 - (11 * keelGap[1]) / 470], KEEL[1], KEEL[2]]),
-  line([[150, 22], [150, 136]]), line([[470, 0], [470, 150]])].join('');
+// the keel: the bow-to-frame and frame-to-stern straights, broken where a sponson or wing stands in front
+const keelY = (x) => (x <= 470 ? 85 - (11 * x) / 470 : 74 + (4 * (x - 470)) / 270);
+const keelPts = (x0, x1) => [[x0, keelY(x0)], ...(x0 < 470 && x1 > 470 ? [[470, 74]] : []), [x1, keelY(x1)]];
+const fairing = WINGS === 'fairing';
+const seamSide = [line(keelPts(0, keelGap[0])), line(keelPts(keelGap[1], 740)),
+  line([[150, 22], [150, 136]]), ...(fairing ? [] : [line([[470, 0], [470, 150]])])].join('');
 const seamTop = [line([[0, 120], [740, 120]]), line([[170, 52], [170, 188]]), line([[590, 46], [590, 194]])].join('');
 // the sponsons: in the top view they are the bulge; a seam closes each against the hull
 const rescueSide = (NOPODS ? '' : rect(SP.f0, SP.f1, SY(1.8), SY(-1.8))) + line([[-32, 85], [0, 85]]);
@@ -107,7 +111,9 @@ const torch = rect(X(-22.5), X(-32.5), SY(2.4), SY(-2.4)) + rect(X(-22.5), X(-32
 // The command deck sits in the tapering bow, so its box follows the taper, and it is set back about 1.6 m from
 // where the model has it (z 20.5 to 28.5) so it clears the nose on the stylized outline.
 const command = fitted(SIDE, 100, 180, SY(2.9), SY(-0.5)) + fitted(TOP, 100, 180, TY(4.5), TY(-4.5));
-const caretaker = rect(X(-5.45), X(-6.95), SY(-0.8), SY(-1.8)) + rect(X(-5.45), X(-6.95), TY(0.65), TY(-0.65));
+// the Caretaker's core; with the ring fairings in place it sits just forward of them, clear of their outline
+const CK = WINGS === 'fairing' ? [X(-2.6), X(-4.1)] : [X(-5.45), X(-6.95)];
+const caretaker = rect(CK[0], CK[1], SY(-0.8), SY(-1.8)) + rect(CK[0], CK[1], TY(0.65), TY(-0.65));
 // with the ring at the tallest frame, the forward radiator headers move 2 m aft to clear it
 const radiators = [RING_WIDE ? [-14, -20, 7] : [-12, -18, 7], [-26, -32, 5.2]].flatMap(([a, b, x]) => [1, -1].map((s) => rect(X(a), X(b), TY(s * x) - 2.5, TY(s * x) + 2.5))).join('');
 
