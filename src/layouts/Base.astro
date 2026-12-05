@@ -82,7 +82,6 @@ const isCurrent = (href: string) => {
                 {item.mark && <li><a href={AMAZON_URL} rel="noopener">{AMAZON_SHORT}</a></li>}
               </>
             ))}
-            <li><a href="/how-i-work/" aria-current={isCurrent('/how-i-work/') ? 'page' : undefined}>My Process</a></li>
             <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
           </ul>
         </nav>
@@ -96,7 +95,6 @@ const isCurrent = (href: string) => {
                 {nav.filter((item) => !item.mark).map((item) => (
                   <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
                 ))}
-                <li><a href="/how-i-work/" aria-current={isCurrent('/how-i-work/') ? 'page' : undefined}>My Process</a></li>
                 <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
               </ul>
             </nav>
