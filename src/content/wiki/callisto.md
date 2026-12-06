@@ -48,6 +48,6 @@ The refining method is real physics too. Below about 2.17 kelvin, helium-4 becom
 
 Skuld City’s tilted floor is what you get when you spin a ring on a moon that already has gravity. The ring’s spin and the moon’s pull add together, and the floor is set square to the spin.
 
-<p class="further"><span>Further reading</span> <a href="https://science.nasa.gov/jupiter/jupiter-moons/callisto/" target="_blank" rel="noopener">Callisto, NASA<span class="visually-hidden"> (opens in a new tab)</span> ↗</a> · <a href="https://en.wikipedia.org/wiki/Callisto_(moon)" target="_blank" rel="noopener">Callisto, Wikipedia<span class="visually-hidden"> (opens in a new tab)</span> ↗</a> · <a href="https://planetarynames.wr.usgs.gov/Feature/5594" target="_blank" rel="noopener">Skuld crater, USGS<span class="visually-hidden"> (opens in a new tab)</span> ↗</a></p>
+<p class="further"><span>Further reading</span> <a href="https://science.nasa.gov/jupiter/jupiter-moons/callisto/" target="_blank" rel="noopener">Callisto, NASA<span class="visually-hidden"> (opens in a new tab)</span> ↗︎</a> · <a href="https://en.wikipedia.org/wiki/Callisto_(moon)" target="_blank" rel="noopener">Callisto, Wikipedia<span class="visually-hidden"> (opens in a new tab)</span> ↗︎</a> · <a href="https://planetarynames.wr.usgs.gov/Feature/5594" target="_blank" rel="noopener">Skuld crater, USGS<span class="visually-hidden"> (opens in a new tab)</span> ↗︎</a></p>
 
 </aside>

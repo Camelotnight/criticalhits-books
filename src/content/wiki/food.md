@@ -110,6 +110,6 @@ The ice carries bitter magnesium salts, so local water and local salt have a tas
 
 The taste problem is real. Since the 1960s astronauts have reported that food tastes bland in orbit, and hot sauce is a fixture on the International Space Station. One leading explanation is fluid shifting toward the head, which stuffs the nose like a head cold; smell makes up much of what we call taste. Precision fermentation, insect protein, spirulina, aeroponics and cultured meat are all real technologies today. Their costs are what sort them into everyday food and payday food.
 
-<p class="further"><span>Further reading</span> <a href="https://www.nasa.gov/sites/default/files/atoms/files/tasteinspace.pdf" target="_blank" rel="noopener">Taste in space, NASA<span class="visually-hidden"> (opens in a new tab)</span> ↗</a> · <a href="https://www.npr.org/sections/thesalt/2012/02/23/147294191/why-astronauts-crave-tabasco-sauce" target="_blank" rel="noopener">Why astronauts crave Tabasco, NPR<span class="visually-hidden"> (opens in a new tab)</span> ↗</a></p>
+<p class="further"><span>Further reading</span> <a href="https://www.nasa.gov/sites/default/files/atoms/files/tasteinspace.pdf" target="_blank" rel="noopener">Taste in space, NASA<span class="visually-hidden"> (opens in a new tab)</span> ↗︎</a> · <a href="https://www.npr.org/sections/thesalt/2012/02/23/147294191/why-astronauts-crave-tabasco-sauce" target="_blank" rel="noopener">Why astronauts crave Tabasco, NPR<span class="visually-hidden"> (opens in a new tab)</span> ↗︎</a></p>
 
 </aside>
