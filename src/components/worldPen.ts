@@ -1,0 +1,113 @@
+// Build-time helpers for the World page drawings (2026-12-06).
+//
+// 1. Natural scatter: the belt, the two Trojan swarms and the Patroclus cluster dots are placed from
+//    measured raindrops (src/data/natural-scatter.json) instead of a random-number formula.
+// 2. Pen pressure: the author's pen strokes in Hektor and the Patroclus pair keep every point where it
+//    was drawn, and only their width and ink vary, read from a pressure field cut from the same rain
+//    (src/data/pen-pressure.json).
+import { inflateSync } from 'node:zlib';
+import scatterData from '../data/natural-scatter.json';
+import pressureData from '../data/pen-pressure.json';
+
+type Pt = [number, number, number];
+const B = scatterData.blocks;
+const n1 = (n: number) => String(Number(n.toFixed(1)));
+const n2 = (n: number) => String(Number(n.toFixed(2))).replace(/^(-?)0\./, '$1.');
+
+// ---- The system map's belt and swarms.
+export function systemScatter(): string {
+  const dots = (pts: number[][], opacity: string) =>
+    (pts as Pt[]).map(([x, y, r]) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n2(r)}" fill="#C3B8A3" opacity="${opacity}"/>`).join('');
+  return dots(B.belt.points, '.28') + dots(B.swarm_l4.points, '.6') + dots(B.swarm_l5.points, '.6');
+}
+
+// ---- The Patroclus clusters: each hub keeps its circle, and its three stamped dots become that hub's
+// three measured neighbours.
+export function clusterDots(markup: string): string {
+  let i = 0;
+  return markup.replace(/<path d="M[\d.]+ [\d.]+h\.1M[\d.]+ [\d.]+h\.1M[\d.]+ [\d.]+h\.1" stroke="#c3b8a3" stroke-width="1\.6" stroke-linecap="round"\/>/g, () => {
+    const c = B.patroclus_clusters.clusters[i++];
+    return (c.dots as Pt[]).map(([x, y, r]) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n2(r)}" fill="#c3b8a3"/>`).join('');
+  });
+}
+
+// ---- Pen pressure.
+type Grid = { x0: number; y0: number; step: number; cols: number; rows: number; data: string };
+const fields = new Map<string, (x: number, y: number) => number>();
+function field(key: 'hektor' | 'patroclus') {
+  let f = fields.get(key);
+  if (f) return f;
+  const g = pressureData[key] as Grid, raw = inflateSync(Buffer.from(g.data, 'base64'));
+  const v = (c: number, r: number) => raw[r * g.cols + c] / 255;
+  f = (x, y) => {
+    const gx = Math.max(0, Math.min((x - g.x0) / g.step, g.cols - 1)), gy = Math.max(0, Math.min((y - g.y0) / g.step, g.rows - 1));
+    const c0 = Math.min(Math.floor(gx), g.cols - 2), r0 = Math.min(Math.floor(gy), g.rows - 2), u = gx - c0, w = gy - r0;
+    return (v(c0, r0) * (1 - u) + v(c0 + 1, r0) * u) * (1 - w) + (v(c0, r0 + 1) * (1 - u) + v(c0 + 1, r0 + 1) * u) * w;
+  };
+  fields.set(key, f);
+  return f;
+}
+const S = (a: number, b: number, t: number) => { const u = Math.max(0, Math.min((t - a) / (b - a), 1)); return u * u * (3 - 2 * u); };
+// A firm pen-down and a lift at the end.
+const taper = (t: number) => (0.8 + 0.2 * S(0, 0.15, t)) * (1 - 0.55 * S(0.65, 1, t));
+// Stroke width and ink of each pen class, as set in the component's styles.
+const PEN: Record<string, [number, number]> = { chat: [0.8, 0.4], cdash: [2.1, 0.6], cthick: [1.5, 0.7] };
+
+// One stroke as one filled outline of varying width with round caps, so it never inks over itself.
+function outline(pts: number[][], width: number, p: (x: number, y: number) => number): [string, number] {
+  const n = pts.length, len = [0];
+  for (let i = 1; i < n; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+  const total = len[n - 1] || 1;
+  let mean = 0;
+  const L: string[] = [], Rr: string[] = [], h: number[] = [];
+  for (let i = 0; i < n; i++) {
+    const a = pts[Math.max(i - 1, 0)], b = pts[Math.min(i + 1, n - 1)];
+    const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
+    const pr = p(pts[i][0], pts[i][1]);
+    mean += pr / n;
+    const hw = (width * (0.55 + 0.8 * pr) * taper(len[i] / total)) / 2;
+    h.push(hw);
+    L.push(`${n1(pts[i][0] + nx * hw)} ${n1(pts[i][1] + ny * hw)}`);
+    Rr.push(`${n1(pts[i][0] - nx * hw)} ${n1(pts[i][1] - ny * hw)}`);
+  }
+  const cap = (r: number) => { const s = n2(Math.max(r, 0.05)); return `A${s} ${s} 0 0 0 `; };
+  return [`M${L.join('L')}${cap(h[n - 1])}${Rr[n - 1]}${n > 1 ? 'L' + Rr.slice(0, -1).reverse().join('L') : ''}${cap(h[0])}${L[0]}Z`, mean];
+}
+
+// The points of one subpath. Straight runs keep the author's points as they are; a curved tail (Q) is
+// followed along the same curve, and a bare tick (h.1) is a single touch of the pen.
+function points(sub: string): number[][] {
+  const pts: number[][] = [];
+  for (const [, cmd, args] of ('M' + sub).matchAll(/([MLQh])([^MLQh]*)/g)) {
+    const v = args.trim().split(/[ ,]+/).filter(Boolean).map(Number);
+    if (cmd === 'M' || cmd === 'L') pts.push([v[0], v[1]]);
+    else if (cmd === 'Q') {
+      const [x0, y0] = pts[pts.length - 1];
+      for (let k = 1; k <= 5; k++) { const t = k / 5, u = 1 - t; pts.push([u * u * x0 + 2 * u * t * v[0] + t * t * v[2], u * u * y0 + 2 * u * t * v[1] + t * t * v[3]]); }
+    }
+  }
+  return pts;
+}
+
+// Rewrites the pen-stroke paths in a piece of drawing markup. Everything else passes through untouched.
+export function penPressure(markup: string, key: 'hektor' | 'patroclus'): string {
+  const p = field(key);
+  return markup.replace(/<path class="(chat|cdash|cthick|cdot)" d="([^"]+)"\/>/g, (_m, cls: string, d: string) => {
+    const subs = d.split('M').filter(Boolean);
+    if (cls === 'cdot') {
+      return subs.map((s) => {
+        const [x, y] = s.replace('h.1', '').trim().split(/[ ,]+/).map(Number), pr = p(x, y);
+        return `<circle class="cink" cx="${n1(x)}" cy="${n1(y)}" r="${n2(0.75 * (0.55 + 0.8 * pr))}" fill-opacity="${n2(0.6 * (0.75 + 0.5 * pr))}"/>`;
+      }).join('');
+    }
+    const [width, ink] = PEN[cls];
+    // Strokes that share an ink value share one path element.
+    const byInk = new Map<string, string>();
+    for (const s of subs) {
+      const pts = points(s);
+      const [path, mean] = outline(pts, width, p), o = n2(Math.min(ink * (0.75 + 0.5 * mean), 0.95));
+      byInk.set(o, (byInk.get(o) || '') + path);
+    }
+    return [...byInk].map(([o, path]) => `<path class="cink" fill-opacity="${o}" d="${path}"/>`).join('');
+  });
+}

@@ -15,10 +15,10 @@ const { width = 400, eager = false } = Astro.props;
 <button type="button" class="cover-open" aria-haspopup="dialog" aria-controls="cover-dialog" data-cover-open>
   <Cover width={width} eager={eager} />
 </button>
-<p class="cover-credit">Cover art by <a href={COVER_ARTIST_URL}>{COVER_ARTIST}</a></p>
+<p class="cover-credit">Cover art by <a href={COVER_ARTIST_URL} target="_blank" rel="noopener">{COVER_ARTIST} <span aria-hidden="true">↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
 <dialog class="cover-dialog" id="cover-dialog" aria-label="The cover, full size" data-cover-dialog>
   <img src="/images/cover-large.jpg" width="1200" height="1855" alt={COVER_ALT} loading="lazy" decoding="async" />
-  <p class="cover-credit">Cover art by <a href={COVER_ARTIST_URL}>{COVER_ARTIST}</a></p>
+  <p class="cover-credit">Cover art by <a href={COVER_ARTIST_URL} target="_blank" rel="noopener">{COVER_ARTIST} <span aria-hidden="true">↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
   <form method="dialog"><button class="btn cover-close" type="submit">Close</button></form>
 </dialog>
 <script>
