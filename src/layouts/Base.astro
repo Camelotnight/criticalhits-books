@@ -120,6 +120,16 @@ const isCurrent = (href: string) => {
         </div>
         <script is:inline>
           // Close the phone menu on an outside tap or Escape.
+          // With a mouse, the Explore menu opens when the pointer rests on it and closes when it leaves.
+          // A click or the keyboard still opens and closes it.
+          (() => {
+            const ex = document.querySelector('.explore'); if (!ex) return;
+            let away = 0, byHover = false;
+            ex.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'mouse') return; clearTimeout(away); if (!ex.open) { ex.open = true; byHover = true; } });
+            ex.addEventListener('pointerleave', (e) => { if (e.pointerType !== 'mouse') return; away = setTimeout(() => { ex.open = false; byHover = false; }, 180); });
+            // while the pointer is holding it open, a click on the word must not close it again
+            ex.querySelector('summary').addEventListener('click', (e) => { if (byHover && ex.open) { e.preventDefault(); byHover = false; } });
+          })();
           // The same goes for the Explore menu in the wide bar.
           document.addEventListener('click', (e) => { document.querySelectorAll('.menu[open], .explore[open]').forEach((m) => { if (!m.contains(e.target)) m.open = false; }); });
           document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; document.querySelectorAll('.menu[open], .explore[open]').forEach((m) => { m.open = false; m.querySelector('summary').focus(); }); });
@@ -188,6 +198,7 @@ const isCurrent = (href: string) => {
   .explore summary::after { content: ''; display: inline-block; margin-left: 7px; border: 4px solid transparent; border-top-color: currentColor; border-bottom-width: 0; vertical-align: middle; }
   .explore summary:hover, .explore[open] summary { color: var(--limb); }
   .explore summary.here { color: var(--limb); box-shadow: 0 2px 0 var(--gold); }
+  .explore ul::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
   .explore ul { position: absolute; left: -16px; top: calc(100% + 8px); min-width: 12rem; flex-direction: column; flex-wrap: nowrap; gap: 0; background: var(--void); box-shadow: inset 0 0 0 1px var(--rule), 0 12px 30px rgba(0, 0, 0, 0.5); padding: 6px 0; z-index: 20; }
   .explore ul a { display: block; padding: 9px 16px; }
   .explore ul a[aria-current='page'] { box-shadow: inset 3px 0 0 var(--gold); }

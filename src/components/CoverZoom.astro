@@ -16,6 +16,7 @@ const { width = 400, eager = false } = Astro.props;
   <Cover width={width} eager={eager} />
 </button>
 <p class="cover-credit">Cover art by <a href={COVER_ARTIST_URL} target="_blank" rel="noopener">{COVER_ARTIST} <span aria-hidden="true">↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
+<div class="cover-peek" data-cover-peek aria-hidden="true" hidden><img data-src="/images/cover-large.jpg" width="1200" height="1855" alt="" decoding="async" /></div>
 <dialog class="cover-dialog" id="cover-dialog" aria-label="The cover, full size" data-cover-dialog>
   <img src="/images/cover-large.jpg" width="1200" height="1855" alt={COVER_ALT} loading="lazy" decoding="async" />
   <p class="cover-credit">Cover art by <a href={COVER_ARTIST_URL} target="_blank" rel="noopener">{COVER_ARTIST} <span aria-hidden="true">↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a></p>
@@ -40,10 +41,37 @@ const { width = 400, eager = false } = Astro.props;
       opener.focus();
     });
   }
+  // With a mouse, resting on the cover shows it large beside itself, with no click. A click still opens
+  // the full-size view. Touch screens and narrow windows keep the click only.
+  const peek = document.querySelector<HTMLElement>('[data-cover-peek]');
+  if (opener && peek) {
+    const img = peek.querySelector('img')!;
+    const hide = () => { peek.hidden = true; };
+    opener.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || innerWidth < 900) return;
+      const r = opener.getBoundingClientRect(), gap = 24;
+      const h = Math.min(innerHeight - 32, 900), w = (h * 1200) / 1855;
+      const right = r.right + gap, left = r.left - gap - w;
+      const x = right + w <= innerWidth - 16 ? right : left >= 16 ? left : null;
+      if (x === null || w <= r.width * 1.25) return; // no room, or no bigger than the cover itself
+      if (!img.getAttribute('src')) img.src = img.dataset.src!;
+      peek.style.cssText = `left:${x}px;top:${Math.max(16, Math.min(r.top + r.height / 2 - h / 2, innerHeight - h - 16))}px;width:${w}px;height:${h}px`;
+      peek.hidden = false;
+    });
+    opener.addEventListener('pointerleave', hide);
+    opener.addEventListener('click', hide);
+    addEventListener('scroll', hide, { passive: true });
+  }
 </script>
 
 <style>
   .cover-open { display: block; width: 100%; padding: 0; margin: 0; border: 0; background: none; cursor: zoom-in; line-height: 0; }
+
+  /* the large view beside the cover while the mouse rests on it */
+  .cover-peek { position: fixed; z-index: 30; pointer-events: none; line-height: 0; background: var(--void); box-shadow: 0 0 0 1px var(--rule), 0 24px 60px rgba(0, 0, 0, 0.6); animation: cover-in 0.15s ease-out; }
+  .cover-peek[hidden] { display: none; }
+  .cover-peek img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  @media (prefers-reduced-motion: reduce) { .cover-peek { animation: none; } }
 
   /* the full-size view */
   :global(html.cover-lock) { overflow: hidden; }
