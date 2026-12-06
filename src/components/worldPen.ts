@@ -23,21 +23,23 @@ export function systemScatter(): string {
 
 // ---- The Patroclus clusters: each hub keeps its circle, and its three stamped dots become that hub's
 // three measured neighbours.
+// One measured dot lands on the "melted-ice habitats" label, so it is mirrored to the far side of its hub.
+const NUDGE: Record<string, number> = { '145.6,171.7': 128.3 };
 export function clusterDots(markup: string): string {
   let i = 0;
   return markup.replace(/<path d="M[\d.]+ [\d.]+h\.1M[\d.]+ [\d.]+h\.1M[\d.]+ [\d.]+h\.1" stroke="#c3b8a3" stroke-width="1\.6" stroke-linecap="round"\/>/g, () => {
     const c = B.patroclus_clusters.clusters[i++];
-    return (c.dots as Pt[]).map(([x, y, r]) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n2(r)}" fill="#c3b8a3"/>`).join('');
+    return (c.dots as Pt[]).map(([x, y0, r]) => [x, NUDGE[`${x},${y0}`] ?? y0, r]).map(([x, y, r]) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n2(r)}" fill="#c3b8a3"/>`).join('');
   });
 }
 
 // ---- Pen pressure.
 type Grid = { x0: number; y0: number; step: number; cols: number; rows: number; data: string };
 const fields = new Map<string, (x: number, y: number) => number>();
-type Key = 'hektor' | 'patroclus' | 'minerva' | 'callisto';
+type Key = 'hektor' | 'patroclus' | 'minerva' | 'callisto' | 'l4' | 'corridor';
 // Drawings with no field of their own, as [left, top, size] of the square the Patroclus field is laid over.
-const BORROW: Partial<Record<Key, [number, number, number]>> = { minerva: [35, 70, 430], callisto: [90, 180, 400] };
-// Minerva's cross-section (layer 3) and Callisto (layer 4) have no field of their own: their strokes read
+const BORROW: Partial<Record<Key, [number, number, number]>> = { minerva: [35, 70, 430], callisto: [90, 180, 400], l4: [0, -120, 800], corridor: [0, -120, 800] };
+// Minerva's cross-section (layer 3), Callisto (layer 4), the L4 view and the corridor have no field of their own: their strokes read
 // the Patroclus field, with the drawing's extent laid over the whole grid.
 function field(key: Key): (x: number, y: number) => number {
   let f = fields.get(key);
@@ -65,6 +67,7 @@ const S = (a: number, b: number, t: number) => { const u = Math.max(0, Math.min(
 const taper = (t: number) => (0.8 + 0.2 * S(0, 0.15, t)) * (1 - 0.55 * S(0.65, 1, t));
 // Stroke width and ink of each pen class, as set in the component's styles.
 const PEN: Record<string, [number, number]> = { chat: [0.8, 0.4], cdash: [2.1, 0.6], cthick: [1.5, 0.7] };
+const DOT: Record<string, [number, number]> = { cdot: [1.5, 0.6], 'cdot cfine': [1.25, 0.7], cpen: [1.5, 0.55] };
 
 // One stroke as one filled outline of varying width with round caps, so it never inks over itself.
 function outline(pts: number[][], width: number, p: (x: number, y: number) => number): [string, number] {
@@ -114,16 +117,38 @@ function points(sub: string): number[][] {
   return pts;
 }
 
+// Points at a fixed spacing along a line, starting at its first point.
+function along(pts: number[][], gap: number): number[][] {
+  const out: number[][] = [];
+  let next = 0, run = 0;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], d = Math.hypot(x1 - x0, y1 - y0);
+    while (next <= run + d && d > 0) { const u = (next - run) / d; out.push([x0 + (x1 - x0) * u, y0 + (y1 - y0) * u]); next += gap; }
+    run += d;
+  }
+  return out;
+}
+
 // Rewrites the pen-stroke paths in a piece of drawing markup. Everything else passes through untouched.
 export function penPressure(markup: string, key: Key, only?: string[]): string {
   const p = field(key);
-  return markup.replace(/<path class="(chat|cdash|cthick|cdot)" d="([^"]+)"\/>/g, (m, cls: string, d: string) => {
+  return markup.replace(/<path class="(chat|cdash|cthick|cdot|cdot cfine|cpen)" d="([^"]+)"\/>/g, (m, cls: string, d: string) => {
     if (only && !only.includes(cls)) return m;
     const subs = d.split('M').filter(Boolean);
-    if (cls === 'cdot') {
-      return subs.map((s) => {
-        const [x, y] = s.replace('h.1', '').trim().split(/[ ,]+/).map(Number), pr = p(x, y);
-        return `<circle class="cink" cx="${n1(x)}" cy="${n1(y)}" r="${n2(0.75 * (0.55 + 0.8 * pr))}" fill-opacity="${n2(0.6 * (0.75 + 0.5 * pr))}"/>`;
+    if (cls === 'cdot' || cls === 'cdot cfine' || cls === 'cpen') {
+      // A dot is a touch of the pen: its size and ink follow the pressure under it. Pressure is read in
+      // sixteen steps, and the dots of one step share a path element.
+      const [w0, ink0] = DOT[cls], steps = new Map<number, string>();
+      // The dotted bands in the hulls (cpen) are one line drawn with a dot every 3.9 units: the same dots,
+      // found by walking the line.
+      const spots = cls === 'cpen' ? subs.flatMap((s) => along(points(s), 3.9)) : subs.map((s) => s.replace('h.1', '').trim().split(/[ ,]+/).map(Number));
+      for (const [x, y] of spots) {
+        const k = Math.round(p(x, y) * 15);
+        steps.set(k, (steps.get(k) || '') + `M${n1(x)} ${n1(y)}h.1`);
+      }
+      return [...steps].sort((a, b) => a[0] - b[0]).map(([k, path]) => {
+        const pr = k / 15;
+        return `<path class="cinkd" stroke-width="${n2(w0 * (0.55 + 0.8 * pr))}" stroke-opacity="${n2(Math.min(ink0 * (0.75 + 0.5 * pr), 0.95))}" d="${path}"/>`;
       }).join('');
     }
     const [width, ink] = PEN[cls];
