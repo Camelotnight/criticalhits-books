@@ -34,6 +34,11 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
         <div class="side">
           <div class="player" id="player">
             <audio id="aud" controls preload="none" src="/audio/read/the-rescue.mp3" aria-label="Listen to Chapter Four, The Rescue"></audio>
+            <div class="pl-main" id="pl-main" hidden>
+              <button type="button" class="pl-btn pl-play" id="pl-play" aria-label="Play Chapter Four">Play</button>
+              <input type="range" id="pl-seek" min="0" max="1000" value="0" step="1" aria-label="Position in the chapter">
+              <span class="pl-time" id="pl-time">0:00</span>
+            </div>
             <div class="pl-row">
               <button type="button" class="pl-btn" id="back15">Back 15 s</button>
               <label class="pl-speed">Speed
@@ -314,6 +319,24 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
   // Player extras: back 15 s, speed, follow-along scrolling, and resume where the listener stopped.
   (() => {
     const aud = document.getElementById('aud'), follow = document.getElementById('follow');
+    // the page's own square controls stand in for the browser's player (which stays if scripts are off)
+    {
+      const main = document.getElementById('pl-main'), play = document.getElementById('pl-play'), seek = document.getElementById('pl-seek'), time = document.getElementById('pl-time');
+      const mmss = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+      let dragging = false;
+      aud.removeAttribute('controls'); main.hidden = false;
+      const draw = () => {
+        const d = aud.duration;
+        if (!dragging && d) seek.value = Math.round(aud.currentTime / d * 1000);
+        time.textContent = d ? mmss(aud.currentTime) + ' / ' + mmss(d) : mmss(aud.currentTime);
+        play.textContent = aud.paused ? 'Play' : 'Pause'; play.setAttribute('aria-label', (aud.paused ? 'Play' : 'Pause') + ' Chapter Four');
+      };
+      play.onclick = () => { if (aud.paused) aud.play().catch(() => {}); else aud.pause(); };
+      seek.addEventListener('input', () => { dragging = true; });
+      seek.addEventListener('change', () => { const go = () => { aud.currentTime = seek.value / 1000 * aud.duration; dragging = false; }; if (aud.duration) go(); else { aud.addEventListener('loadedmetadata', go, { once: true }); aud.load(); } });
+      ['timeupdate', 'play', 'pause', 'loadedmetadata', 'durationchange', 'ended'].forEach((ev) => aud.addEventListener(ev, draw));
+      draw();
+    }
     document.getElementById('back15').onclick = () => { aud.currentTime = Math.max(0, aud.currentTime - 15); };
     document.getElementById('speed').onchange = (e) => { aud.playbackRate = +e.target.value; };
     const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -367,7 +390,7 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
 .meta{color:var(--muted);font-size:.9rem;margin:.25rem 0 1.25rem}
 .lead p{margin:0 0 .75rem;line-height:1.6}.lead .why{color:var(--muted);font-size:.95rem}
 .player{padding:.75rem .9rem;background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:1rem}
-.player audio{width:100%}.pl-label{margin:.45rem 0 0;font-size:.78rem;color:var(--muted)}
+.player audio{width:100%}.pl-main{display:flex;align-items:center;gap:.6rem;font-size:.88rem}.pl-main[hidden]{display:none}.pl-play{min-width:4.6rem}.pl-time{font-size:.8rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}#pl-seek{flex:1;min-width:0;height:36px;margin:0;background:transparent;-webkit-appearance:none;appearance:none}#pl-seek::-webkit-slider-runnable-track{height:2px;background:var(--line-strong)}#pl-seek::-moz-range-track{height:2px;background:var(--line-strong)}#pl-seek::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:18px;margin-top:-8px;background:var(--gold);border:0;border-radius:0}#pl-seek::-moz-range-thumb{width:10px;height:18px;background:var(--gold);border:0;border-radius:0}.pl-label{margin:.45rem 0 0;font-size:.78rem;color:var(--muted)}
 .body-grid{display:grid;gap:2rem}
 @media (min-width:960px){.body-grid{grid-template-columns:23rem minmax(0,40rem);gap:2.5rem}.side{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 24px);overflow:auto}}
 .chapter p{font-size:1.08rem;line-height:1.75;margin:0 0 1.1rem;padding:.15rem .5rem;margin-left:-.5rem;border-left:2px solid transparent;cursor:pointer}
@@ -379,8 +402,8 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
 .hud-head{display:flex;align-items:center;gap:.4rem;margin-bottom:.45rem}
 .hud-title{margin:0 auto 0 0;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase}
 .hud2 button{font-family:var(--font-display);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;background:var(--bg);color:var(--muted);border:1px solid var(--line-strong);border-radius:3px;padding:.3rem .5rem;cursor:pointer;min-height:32px}
-.hud2 button[aria-pressed="true"]{border-color:#c2571f;color:#f0b07a}
-.hud2 button:disabled{opacity:.4;cursor:default}
+.hud2 button[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.hud2 button:disabled{opacity:1;border-color:var(--line-strong);color:var(--muted);cursor:default}
 #hudsvg{width:100%;height:auto;display:block}
 #hudsvg text{font-family:var(--font-display)}
 .visor{fill:rgba(239,238,224,.03);stroke:rgba(239,238,224,.45);stroke-width:1.2}

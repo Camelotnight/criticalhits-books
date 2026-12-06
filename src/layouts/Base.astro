@@ -79,7 +79,7 @@ const isCurrent = (href: string) => {
                 <li>
                   <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
                 </li>
-                {item.mark && <li><a href={AMAZON_URL} rel="noopener">{AMAZON_SHORT}</a></li>}
+                {item.mark && <li><a href={AMAZON_URL} target="_blank" rel="noopener">{AMAZON_SHORT} <span aria-hidden="true">↗</span><span class="visually-hidden"> on Amazon (opens in a new tab)</span></a></li>}
               </>
             ))}
             <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
@@ -87,7 +87,7 @@ const isCurrent = (href: string) => {
         </nav>
         <div class="nav-phone">
           <a class="pn" href="/read/the-rescue/" aria-current={isCurrent('/read/the-rescue/') ? 'page' : undefined}>Read Ch. 4</a>
-          <a class="pn" href={AMAZON_URL} rel="noopener">{AMAZON_SHORT}</a>
+          <a class="pn" href={AMAZON_URL} target="_blank" rel="noopener">{AMAZON_SHORT} <span aria-hidden="true">↗</span><span class="visually-hidden"> on Amazon (opens in a new tab)</span></a>
           <details class="menu">
             <summary><span class="menu-label">Menu</span></summary>
             <nav aria-label="Main">
