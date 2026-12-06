@@ -133,9 +133,12 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     <div class="rail">
       <p class="rail-lab">System locator</p>
       <a href="./" class="loc-link" data-home aria-label="Back to the solar system"><svg class="loc" id="loc" viewBox="0 0 200 190" aria-hidden="true">
-        <g class="lv" data-lv="minerva"><path d="M122.0 58.0 A76 76 0 0 1 8.0 123.8" fill="none" stroke="#efeee0" stroke-width="1.3"/><path d="M46 58L84.0 123.8M46 58L122.0 58.0M46 58L8.0 123.8M84.0 123.8L122.0 58.0M84.0 123.8L8.0 123.8" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="46" cy="58" r="6" fill="#efeee0"/><circle cx="84.0" cy="123.8" r="5" fill="#7d614e" stroke="#efeee0" stroke-width="1.3"/><circle class="ld on" cx="122.0" cy="58.0" r="4.2"/><circle class="ld" cx="96.0" cy="128.8" r="3"/><circle class="ld" cx="8.0" cy="123.8" r="4.2"/><text x="46.0" y="46.0" text-anchor="middle">Sun</text><text x="132.0" y="55.0" class="on">L4</text><text x="132.0" y="70.0" class="on">Minerva</text><text x="106.0" y="132.8">Jupiter</text><text x="106.0" y="147.8">Callisto</text><text x="4.0" y="143.8">L5 · Patroclus</text><text x="68" y="52" class="lq">5.2 AU</text></g>
-        <g class="lv" data-lv="callisto"><path d="M66.0 8.4 A100 100 0 0 1 66.0 181.6" fill="none" stroke="#efeee0" stroke-width="1.3"/><path d="M16 95L116.0 95.0M16 95L66.0 8.4M16 95L66.0 181.6M116.0 95.0L66.0 8.4M116.0 95.0L66.0 181.6" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="16" cy="95" r="6" fill="#efeee0"/><circle cx="116.0" cy="95.0" r="5" fill="#7d614e" stroke="#efeee0" stroke-width="1.3"/><circle class="ld" cx="66.0" cy="8.4" r="4.2"/><circle class="ld on" cx="129.0" cy="95.0" r="3"/><circle class="ld" cx="66.0" cy="181.6" r="4.2"/><text x="8.0" y="117.0">Sun</text><text x="78.0" y="14.4">L4 · Minerva</text><text x="138.0" y="91.0">Jupiter</text><text x="138.0" y="107.0" class="on">Callisto</text><text x="78.0" y="185.6">L5 · Patroclus</text><text x="50" y="89" class="lq">5.2 AU</text></g>
-        <g class="lv" data-lv="patroclus"><path d="M8.0 66.2 A76 76 0 0 1 122.0 132.0" fill="none" stroke="#efeee0" stroke-width="1.3"/><path d="M46 132L84.0 66.2M46 132L8.0 66.2M46 132L122.0 132.0M84.0 66.2L8.0 66.2M84.0 66.2L122.0 132.0" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="46" cy="132" r="6" fill="#efeee0"/><circle cx="84.0" cy="66.2" r="5" fill="#7d614e" stroke="#efeee0" stroke-width="1.3"/><circle class="ld" cx="8.0" cy="66.2" r="4.2"/><circle class="ld" cx="96.0" cy="61.2" r="3"/><circle class="ld on" cx="122.0" cy="132.0" r="4.2"/><text x="46.0" y="154.0" text-anchor="middle">Sun</text><text x="132.0" y="129.0" class="on">L5</text><text x="132.0" y="144.0" class="on">Patroclus</text><text x="106.0" y="58.2">Jupiter</text><text x="106.0" y="73.2">Callisto</text><text x="4.0" y="49.2">L4 · Minerva</text><text x="68" y="145" class="lq">5.2 AU</text></g>
+        <path id="lc-arc" fill="none" stroke="#efeee0" stroke-width="1.3"/>
+        <path id="lc-tri" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/>
+        <circle id="lc-sun" r="6" fill="#efeee0"/><circle id="lc-jup" r="5" fill="#7d614e" stroke="#efeee0" stroke-width="1.3"/>
+        <circle class="ld" id="lc-minerva" r="4.2"/><circle class="ld" id="lc-callisto" r="3"/><circle class="ld" id="lc-patroclus" r="4.2"/>
+        <g id="lc-lab"><text id="lt-sun">Sun</text><text id="lt-au" class="lq">5.2 AU</text>
+          <text id="lt-minerva"><tspan>L4</tspan><tspan dy="14">Minerva</tspan></text><text id="lt-jup"><tspan>Jupiter</tspan><tspan dy="15" id="lt-callisto">Callisto</tspan></text><text id="lt-patroclus"><tspan>L5</tspan><tspan dy="14">Patroclus</tspan></text></g>
       </svg></a>
       <h2 class="sr-only" id="placename" tabindex="-1"></h2>
       <p class="rail-lab">Views</p>
@@ -333,8 +336,9 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .loc .ld{fill:var(--void);stroke:var(--cream);stroke-width:1.3}
   .loc .ld.on{fill:var(--gold);stroke:var(--gold)}
   /* the locator turns with the view: the current place sits at the centre right, looking back at the Sun */
-  .loc .lv{display:none}
-  .loc .lv.on{display:inline}
+  #lc-lab{transition:opacity .25s ease}
+  #lc-lab.swing{opacity:0;transition:opacity .12s ease}
+  .loc .on tspan,.loc tspan.on{fill:var(--limb);font-weight:600}
   .loc text.on{fill:var(--limb);font-weight:600}
   .navl,.scl{list-style:none;margin:0;padding:0}
   .navl{display:flex;flex-direction:column;gap:2px}
@@ -788,12 +792,48 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   const resetMap = () => { sysmap.classList.remove('zoom'); sysmap.style.transform = ''; };
 
   // ---- The deep view: the left column ----
+  // The locator turns with the view: the current place takes the centre right, looking back at the Sun, and
+  // the other bodies swing round it. One eased turn; under reduced motion or with motion off it simply moves.
+  const LV = { minerva: { sx: 46, sy: 58, R: 76, rot: 60, sun: -1 }, callisto: { sx: 16, sy: 95, R: 100, rot: 0, sun: 0 }, patroclus: { sx: 46, sy: 132, R: 76, rot: -60, sun: 1 } };
+  const lc = (id) => document.getElementById(id);
+  let lvNow = null, lvRaf = 0;
+  function lvDraw(s, place, labels) {
+    const pt = (deg) => { const a = (deg + s.rot) * Math.PI / 180; return [s.sx + s.R * Math.cos(a), s.sy + s.R * Math.sin(a)]; };
+    const M = pt(-60), J = pt(0), P = pt(60), f = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1), S = [s.sx, s.sy];
+    lc('lc-arc').setAttribute('d', `M${f(M)}A${s.R} ${s.R} 0 0 1 ${f(P)}`);
+    lc('lc-tri').setAttribute('d', `M${f(S)}L${f(J)}M${f(S)}L${f(M)}M${f(S)}L${f(P)}M${f(J)}L${f(M)}M${f(J)}L${f(P)}`);
+    const at = (el, p) => { el.setAttribute('cx', p[0].toFixed(1)); el.setAttribute('cy', p[1].toFixed(1)); };
+    at(lc('lc-sun'), S); at(lc('lc-jup'), J); at(lc('lc-minerva'), M); at(lc('lc-patroclus'), P); at(lc('lc-callisto'), [J[0] + 13, J[1]]);
+    if (!labels) return;
+    const txt = (el, x, y, anchor) => { el.setAttribute('x', x.toFixed(1)); el.setAttribute('y', y.toFixed(1)); el.setAttribute('text-anchor', anchor || 'start'); [...el.children].forEach((t) => t.setAttribute('x', x.toFixed(1))); };
+    const body = (el, p) => { // a label sits to the right of a body on the Sun's far side, otherwise under or over it
+      if (p[0] - s.sx > s.R * 0.3) txt(el, p[0] + 11, Math.max(12, Math.min(172, p[1] - 3)));
+      else txt(el, Math.max(4, p[0] - 8), p[1] < s.sy ? p[1] - 24 : p[1] + 19);
+    };
+    body(lc('lt-minerva'), M); body(lc('lt-patroclus'), P); txt(lc('lt-jup'), J[0] + 22, J[1] - 4);
+    if (s.sun === 0) txt(lc('lt-sun'), s.sx - 8, s.sy + 22); else txt(lc('lt-sun'), s.sx, s.sy + (s.sun < 0 ? -12 : 22), 'middle');
+    txt(lc('lt-au'), s.sx + s.R * 0.32, s.sy + (s.sun > 0 ? 13 : -6));
+    ['minerva', 'callisto', 'patroclus'].forEach((k) => { lc('lc-' + k).classList.toggle('on', k === place); lc('lt-' + k).classList.toggle('on', k === place); });
+  }
+  function swing(place) {
+    const to = LV[place]; cancelAnimationFrame(lvRaf);
+    if (!lvNow || calm() || lvNow.place === place) { lvNow = { ...to, place }; lvDraw(lvNow, place, true); lc('lc-lab').classList.remove('swing'); return; }
+    const from = { ...lvNow }, t0 = performance.now(), D = 900;
+    lc('lc-lab').classList.add('swing');
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / D), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, mix = (k) => from[k] + (to[k] - from[k]) * e;
+      lvNow = { sx: mix('sx'), sy: mix('sy'), R: mix('R'), rot: mix('rot'), sun: to.sun, place };
+      lvDraw(lvNow, place, u === 1);
+      if (u < 1) lvRaf = requestAnimationFrame(step); else lc('lc-lab').classList.remove('swing');
+    };
+    lvRaf = requestAnimationFrame(step);
+  }
   const TITLE = { 1: 'Minerva Station · L4 Trojans', 2: 'Minerva Station · the corridor', 3: 'Minerva Station · axis to rim', 4: 'Callisto', 6: 'Patroclus' };
   function renderLeft() {
     const p = PLACE_OF[stop], P = PLACES[p];
     document.getElementById('placename').textContent = P.name;
     document.getElementById('stagetitle').textContent = TITLE[stop];
-    document.querySelectorAll('#loc .lv').forEach((el) => el.classList.toggle('on', el.dataset.lv === p));
+    swing(p);
     document.querySelectorAll('#navl a').forEach((a) => {
       const on = a.dataset.step ? +a.dataset.step === stop : a.dataset.nav === p;
       a.classList.toggle('on', on);
