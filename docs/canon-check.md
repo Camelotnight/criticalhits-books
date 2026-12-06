@@ -91,3 +91,17 @@ Written for the site and not in the approved copy (the author to review):
 - Ship page intro: "Built to reach people in trouble and bring them home. Pick a system to look closer."
 - Short connecting lines inside the ship panels (for example "More engine than a cutter this size should carry"), each a paraphrase of the dossier line cited above.
 - The sign-up note "Sign-up opens shortly." shows only while the Kit form ID is a placeholder.
+
+## The corridor step (`src/components/WorldMap.astro`, layer 2 and the departure timeline)
+
+Added 2026-12-06. Rows marked **flagged** are new writing or new figures and wait for the author's check.
+
+| Fact on the site | Source |
+|---|---|
+| Minerva, Hercules I and Hercules II at the corners of a triangle, about 50,000 km a side | The author, 2026-11-20 |
+| Insertion burn 90 seconds at 1.2 gravity; coast about 14 hours | Already on the site (corridor step, "Out to the yards") |
+| *Cold Comfort*, a settler transport inbound from Luna City for Hercules I | Already on the Minerva Traffic channel |
+| *Paid in Full* exchange with Minerva Traffic | Adapted from the channel's departure exchange; the destination is changed to the Hercules yards. **Flagged** |
+| Event times: Hold T-00:20:00, Go T-00:12:00, Coast T+06:00:00, Waypoint 0 T+13:20:00, Keep-out T+13:45:00, Dock T+14:00:00 | Invented to pace the timeline. **Flagged** |
+| "The whole burn fits inside this tick" | Arithmetic from the burn figures: about 50 km covered during the burn. **Flagged** |
+| The eight event definitions (Hold to Dock), Waypoint 0 and the keep-out ring among them | New writing from the facts above. **Flagged** |
