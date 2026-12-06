@@ -34,16 +34,19 @@ export function clusterDots(markup: string): string {
 // ---- Pen pressure.
 type Grid = { x0: number; y0: number; step: number; cols: number; rows: number; data: string };
 const fields = new Map<string, (x: number, y: number) => number>();
-type Key = 'hektor' | 'patroclus' | 'minerva';
-// Minerva's cross-section (layer 3) has no field of its own: its strokes read the Patroclus field, with the
-// drawing's extent (x 35 to 465, y 70 to 500) laid over the whole grid.
+type Key = 'hektor' | 'patroclus' | 'minerva' | 'callisto';
+// Drawings with no field of their own, as [left, top, size] of the square the Patroclus field is laid over.
+const BORROW: Partial<Record<Key, [number, number, number]>> = { minerva: [35, 70, 430], callisto: [90, 180, 400] };
+// Minerva's cross-section (layer 3) and Callisto (layer 4) have no field of their own: their strokes read
+// the Patroclus field, with the drawing's extent laid over the whole grid.
 function field(key: Key): (x: number, y: number) => number {
   let f = fields.get(key);
   if (f) return f;
-  if (key === 'minerva') {
+  const ext = BORROW[key];
+  if (ext) {
     const g = pressureData.patroclus as Grid, src = field('patroclus');
-    const sx = ((g.cols - 1) * g.step) / 430, sy = ((g.rows - 1) * g.step) / 430;
-    f = (x, y) => src(g.x0 + (x - 35) * sx, g.y0 + (y - 70) * sy);
+    const sx = ((g.cols - 1) * g.step) / ext[2], sy = ((g.rows - 1) * g.step) / ext[2];
+    f = (x, y) => src(g.x0 + (x - ext[0]) * sx, g.y0 + (y - ext[1]) * sy);
     fields.set(key, f);
     return f;
   }
@@ -112,9 +115,10 @@ function points(sub: string): number[][] {
 }
 
 // Rewrites the pen-stroke paths in a piece of drawing markup. Everything else passes through untouched.
-export function penPressure(markup: string, key: Key): string {
+export function penPressure(markup: string, key: Key, only?: string[]): string {
   const p = field(key);
-  return markup.replace(/<path class="(chat|cdash|cthick|cdot)" d="([^"]+)"\/>/g, (_m, cls: string, d: string) => {
+  return markup.replace(/<path class="(chat|cdash|cthick|cdot)" d="([^"]+)"\/>/g, (m, cls: string, d: string) => {
+    if (only && !only.includes(cls)) return m;
     const subs = d.split('M').filter(Boolean);
     if (cls === 'cdot') {
       return subs.map((s) => {
