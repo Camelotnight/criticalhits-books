@@ -46,6 +46,8 @@ function system(v: V, g: string) {
       line(ux1, ny + 4, ux2, ny + 4, 'stroke="#F1C485" stroke-width="1" class="ul"') + '</a>';
   };
   return `<g aria-hidden="true">${SCATTER}` +
+    // Mercury, Venus and Mars: ghosted orbits on the map's scale (Jupiter's 5.2 AU is 220 units), unnamed
+    [16.4, 30.6, 64.5].map((r) => `<circle cx="300" cy="260" r="${r}" fill="none" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".18"/>`).join('') +
     `<circle cx="300" cy="260" r="44" fill="none" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".4"/>` +
     // Earth and Ceres: muted, named, never links
     `<circle cx="332.7" cy="230.6" r="3.6" fill="#171D29" stroke="#C3B8A3" stroke-opacity=".75"/>${t(340.7, 224.6, v.small, '#C3B8A3', 'start', 'Earth', ' opacity=".85"')}` +
