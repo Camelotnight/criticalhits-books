@@ -873,7 +873,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   const LV = { minerva: { sx: 46, sy: 58, R: 76, rot: 60, sun: -1 }, callisto: { sx: 40, sy: 95, R: 78, rot: 0, sun: 0 }, patroclus: { sx: 46, sy: 132, R: 76, rot: -60, sun: 1 } };
   LV.home = LV.callisto; // on the first view the locator faces Jupiter with nothing picked out
   const lc = (id) => document.getElementById(id);
-  let lvNow = null, lvRaf = 0;
+  let lvNow = null, lvRaf = 0, lvLate = 0;
   function lvDraw(s, place, labels) {
     const pt = (deg) => { const a = (deg + s.rot) * Math.PI / 180; return [s.sx + s.R * Math.cos(a), s.sy + s.R * Math.sin(a)]; };
     const M = pt(-60), J = pt(0), P = pt(60), f = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1), S = [s.sx, s.sy];
@@ -894,10 +894,12 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     ['minerva', 'callisto', 'patroclus'].forEach((k) => { lc('lc-' + k).classList.toggle('on', k === place); lc('lt-' + k).classList.toggle('on', k === place); });
   }
   function swing(place) {
-    const to = LV[place]; cancelAnimationFrame(lvRaf);
+    const to = LV[place]; cancelAnimationFrame(lvRaf); clearTimeout(lvLate);
     if (!lvNow || calm() || lvNow.place === place) { lvNow = { ...to, place }; lvDraw(lvNow, place, true); lc('lc-lab').classList.remove('swing'); return; }
     const from = { ...lvNow }, t0 = performance.now(), D = 900;
     lc('lc-lab').classList.add('swing');
+    // If the browser holds animation frames back (a background tab), still land on the final view with labels.
+    clearTimeout(lvLate); lvLate = setTimeout(() => { if (lc('lc-lab').classList.contains('swing')) { cancelAnimationFrame(lvRaf); lvNow = { ...to, place }; lvDraw(lvNow, place, true); lc('lc-lab').classList.remove('swing'); } }, D + 250);
     const step = (now) => {
       const u = Math.min(1, (now - t0) / D), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, mix = (k) => from[k] + (to[k] - from[k]) * e;
       lvNow = { sx: mix('sx'), sy: mix('sy'), R: mix('R'), rot: mix('rot'), sun: to.sun, place };
