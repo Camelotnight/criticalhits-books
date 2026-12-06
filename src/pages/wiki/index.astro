@@ -63,6 +63,17 @@ const index = [
     </div>
   </section>
 
+  <nav class="jump" aria-label="On this page">
+    <div class="wrap">
+      <span class="jump-lab">Jump to</span>
+      <ul>
+        <li><a href="#field-notes">Gavin’s notebook</a></li>
+        {bySection.map((s) => <li><a href={`#${s.key}`}>{s.title}</a></li>)}
+        <li><a href="#quick-glossary">Quick glossary</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <section class="section notebook" id="field-notes" aria-labelledby="nb-title">
     <div class="wrap">
       <p class="eyebrow">Listen and play</p>
@@ -82,7 +93,16 @@ const index = [
                   <h3 class="nb-title"><a href={`/wiki/${e.id}/#field-note`}>{x.note.title}</a></h3>
                   <p class="nb-on">On <a href={`/wiki/${e.id}/`}>{e.data.title}</a></p>
                   <p class="nb-hook">“{x.note.hook}”</p>
-                  {x.note.audio && <audio controls preload="none" src={x.note.audio} aria-label={`Listen to ${x.note.title}`}></audio>}
+                  {x.note.audio && (
+                    <div class="np">
+                      <audio controls preload="none" src={x.note.audio} aria-label={`Listen to ${x.note.title}`}></audio>
+                      <div class="np-main" hidden>
+                        <button type="button" class="np-play" aria-label={`Play ${x.note.title}`}>Play</button>
+                        <input type="range" class="np-seek" min="0" max="1000" value="0" step="1" aria-label={`Position in ${x.note.title}`} />
+                        <span class="np-time">0:00</span>
+                      </div>
+                    </div>
+                  )}
                 </li>
               )}
               {x.interactive && (
@@ -126,7 +146,7 @@ const index = [
     </section>
   ))}
 
-  <section class="section portal">
+  <section class="section portal" id="quick-glossary">
     <div class="wrap">
       <h2>Quick glossary</h2>
       <p class="muted portal-blurb">
@@ -138,6 +158,30 @@ const index = [
   </section>
 
   <script is:inline type="application/json" id="wiki-index" set:html={JSON.stringify(index)} />
+  <script is:inline>
+    // The field notes use the site's own square player, as Chapter Four does. The browser's player stays if scripts are off.
+    (() => {
+      const mmss = (s) => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+      const all = [...document.querySelectorAll('.np')].map((np) => {
+        const aud = np.querySelector('audio'), main = np.querySelector('.np-main'), play = np.querySelector('.np-play'), seek = np.querySelector('.np-seek'), time = np.querySelector('.np-time');
+        const name = aud.getAttribute('aria-label').replace(/^Listen to /, '');
+        let dragging = false;
+        aud.removeAttribute('controls'); aud.hidden = true; main.hidden = false;
+        const draw = () => {
+          const d = aud.duration;
+          if (!dragging && d) seek.value = Math.round(aud.currentTime / d * 1000);
+          time.textContent = d ? mmss(aud.currentTime) + ' / ' + mmss(d) : mmss(aud.currentTime);
+          play.textContent = aud.paused ? 'Play' : 'Pause'; play.setAttribute('aria-label', (aud.paused ? 'Play ' : 'Pause ') + name);
+        };
+        play.onclick = () => { if (aud.paused) { all.forEach((a) => { if (a !== aud) a.pause(); }); aud.play().catch(() => {}); } else aud.pause(); };
+        seek.addEventListener('input', () => { dragging = true; });
+        seek.addEventListener('change', () => { const go = () => { aud.currentTime = seek.value / 1000 * aud.duration; dragging = false; }; if (aud.duration) go(); else { aud.addEventListener('loadedmetadata', go, { once: true }); aud.load(); } });
+        ['timeupdate', 'play', 'pause', 'loadedmetadata', 'durationchange', 'ended'].forEach((ev) => aud.addEventListener(ev, draw));
+        draw();
+        return aud;
+      });
+    })();
+  </script>
   <BookStrip />
 </Base>
 
@@ -235,6 +279,21 @@ const index = [
   .nb-on { font-size: 0.85rem; color: var(--muted); }
   .nb-hook { font-size: 0.92rem; font-style: italic; color: var(--muted); line-height: 1.5; flex: 1; }
   .nb-card audio { width: 100%; height: 40px; margin-top: 0.4rem; }
+  .np-main { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem; font-size: 0.88rem; }
+  .np-main[hidden] { display: none; }
+  .np-play { min-width: 4.6rem; min-height: 36px; padding: 0 0.7rem; background: transparent; color: var(--limb); border: 1px solid var(--line-strong); border-radius: var(--radius); font: inherit; cursor: pointer; }
+  .np-play:hover { border-color: var(--cream); }
+  .np-time { font-size: 0.8rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .np-seek { flex: 1; min-width: 0; height: 36px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; }
+  .np-seek::-webkit-slider-runnable-track { height: 2px; background: var(--line-strong); }
+  .np-seek::-moz-range-track { height: 2px; background: var(--line-strong); }
+  .np-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 18px; margin-top: -8px; background: var(--gold); border: 0; border-radius: 0; }
+  .np-seek::-moz-range-thumb { width: 10px; height: 18px; background: var(--gold); border: 0; border-radius: 0; }
+  .jump { padding-block: 0.25rem 0.5rem; font-size: 15px; }
+  .jump .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; }
+  .jump-lab { color: var(--muted); }
+  .jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .jump a { display: inline-block; padding: 6px 0; }
   .nb-try { align-self: flex-start; margin-top: 0.4rem; }
 
   /* Phase 1 restyle: ruled entries instead of bordered cards; titles in Limb, labels in sentence case. */

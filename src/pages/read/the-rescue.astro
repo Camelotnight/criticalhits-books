@@ -6,6 +6,7 @@
 import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import { PARAS, MARKS, CUES } from '../../data/the-rescue';
+import SignUp from '../../components/SignUp.astro';
 import { AMAZON_URL, AMAZON_LABEL, RELEASE, RELEASE_ISO, SIGNUP_CTA } from '../../config';
 const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
 ---
@@ -51,7 +52,7 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
           </div>
         <aside class="hud2" id="hud" aria-label="Kade’s suit display">
           <div class="strip"><span class="sb">BINGO <b id="strip-bingo">··</b></span><span hidden>GEL <b id="strip-gel">··</b></span><span>QUENCH <b id="strip-quench">··</b></span><span id="strip-status">STANDBY</span><button type="button" id="strip-open">Wireframe</button></div>
-          <div class="hud-head"><p class="hud-title">Suit display</p><button type="button" id="therm" aria-pressed="true" disabled title="Thermal overlay (T)">Thermal</button><button type="button" id="hud-collapse" aria-expanded="true" aria-controls="hud-panel">Hide wireframe</button></div>
+          <div class="hud-head"><p class="hud-title">Suit display</p><button type="button" id="therm" aria-pressed="true" disabled title="The thermal overlay comes on later in the chapter">Thermal · standby</button><button type="button" id="hud-collapse" aria-expanded="true" aria-controls="hud-panel">Hide wireframe</button></div>
           <div id="hud-panel">
             <svg id="hudsvg" viewBox="0 0 360 300" aria-hidden="true" focusable="false">
     <defs>
@@ -132,11 +133,12 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
           <p class="rel">Book One of The Capa Incident. <time datetime={RELEASE_ISO}>{RELEASE}</time>.</p>
           <div class="actions">
             <a class="btn btn-livery" href={AMAZON_URL} rel="noopener">{AMAZON_LABEL}</a>
-            <a class="btn btn--ghost" href="/about/#signup">{SIGNUP_CTA}</a>
+            <a class="btn btn--ghost" href="#signup">{SIGNUP_CTA}</a>
           </div>
           <ul class="more"><li><a href="/ship/">Tour <em>Cooper’s Reach</em></a></li><li><a href="/crew/">Meet the crew</a></li><li><a href="/book/">About the book</a></li></ul>
         </div>
       </section>
+      <div class="next-signup"><SignUp /></div>
     </div>
   </section>
 </Base>
@@ -230,6 +232,8 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
     const who = SPEAK[p]; $('hud-voice').hidden = !who; if (who) $('hud-voice-name').textContent = who;
     // thermal: available once the text turns the overlay on
     const thermOK = p >= 3; $('therm').disabled = !thermOK;
+    // until the text turns it on, the button says so, and does not look like a dead control
+    $('therm').textContent = thermOK ? 'Thermal' : 'Thermal · standby'; $('therm').title = thermOK ? 'Thermal overlay (T)' : 'The thermal overlay comes on later in the chapter';
     svg.classList.toggle('thermal', thermOK && $('therm').getAttribute('aria-pressed') === 'true');
     // path: nodes appear as the text reaches them
     const show = (id, on) => g(id).classList.toggle('on', on);
@@ -379,6 +383,7 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
   .next { display: grid; gap: 1.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line); max-width: 52rem; }
   @media (min-width: 640px) { .next { grid-template-columns: 150px 1fr; align-items: start; } }
   .next h2 { margin: 0.2rem 0 0.75rem; }
+  .next-signup { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); max-width: 52rem; }
   .next .rel { color: var(--muted); }
   .next .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1rem 0; }
   .next .more { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 17px; }

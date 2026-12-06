@@ -28,9 +28,13 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 // Every page has a Markdown twin for AI agents, written at build time (src/integrations/markdown-twins.mjs).
 const mdHref = path === '/404' ? '/404.md' : Astro.url.pathname.endsWith('/') ? `${Astro.url.pathname}index.md` : `${Astro.url.pathname}.md`;
 
+// The primary journey sits in the bar: the book, the free chapter, the pre-order. The four lore pages are
+// grouped under one Explore menu.
 const nav = [
   { href: '/book/', label: 'The Book' },
   { href: '/read/the-rescue/', label: 'Read Ch. 4', mark: true },
+];
+const explore = [
   { href: '/ship/', label: 'The Ship' },
   { href: '/crew/', label: 'The Crew' },
   { href: '/world/', label: 'The World' },
@@ -82,6 +86,16 @@ const isCurrent = (href: string) => {
                 {item.mark && <li><a href={AMAZON_URL} target="_blank" rel="noopener">{AMAZON_SHORT} <span aria-hidden="true">↗︎</span><span class="visually-hidden"> on Amazon (opens in a new tab)</span></a></li>}
               </>
             ))}
+            <li>
+              <details class="explore">
+                <summary class:list={{ here: explore.some((e) => isCurrent(e.href)) }}>Explore</summary>
+                <ul>
+                  {explore.map((item) => (
+                    <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+                  ))}
+                </ul>
+              </details>
+            </li>
             <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
           </ul>
         </nav>
@@ -95,6 +109,10 @@ const isCurrent = (href: string) => {
                 {nav.filter((item) => !item.mark).map((item) => (
                   <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
                 ))}
+                <li class="menu-group" aria-hidden="true">Explore</li>
+                {explore.map((item) => (
+                  <li><a class="sub" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+                ))}
                 <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
               </ul>
             </nav>
@@ -102,8 +120,9 @@ const isCurrent = (href: string) => {
         </div>
         <script is:inline>
           // Close the phone menu on an outside tap or Escape.
-          document.addEventListener('click', (e) => { const m = document.querySelector('.menu[open]'); if (m && !m.contains(e.target)) m.open = false; });
-          document.addEventListener('keydown', (e) => { const m = document.querySelector('.menu[open]'); if (m && e.key === 'Escape') { m.open = false; m.querySelector('summary').focus(); } });
+          // The same goes for the Explore menu in the wide bar.
+          document.addEventListener('click', (e) => { document.querySelectorAll('.menu[open], .explore[open]').forEach((m) => { if (!m.contains(e.target)) m.open = false; }); });
+          document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; document.querySelectorAll('.menu[open], .explore[open]').forEach((m) => { m.open = false; m.querySelector('summary').focus(); }); });
         </script>
       </div>
     </header>
@@ -161,6 +180,18 @@ const isCurrent = (href: string) => {
   }
   nav a:hover { color: var(--limb); }
   nav a[aria-current='page'] { color: var(--limb); box-shadow: 0 2px 0 var(--gold); }
+
+  .explore { position: relative; }
+  .explore summary { list-style: none; cursor: pointer; padding: 4px 0; font-size: 16px; color: var(--cream); }
+  .explore summary::-webkit-details-marker { display: none; }
+  .explore summary::after { content: ''; display: inline-block; margin-left: 7px; border: 4px solid transparent; border-top-color: currentColor; border-bottom-width: 0; vertical-align: middle; }
+  .explore summary:hover, .explore[open] summary { color: var(--limb); }
+  .explore summary.here { color: var(--limb); box-shadow: 0 2px 0 var(--gold); }
+  .explore ul { position: absolute; left: -16px; top: calc(100% + 8px); min-width: 12rem; flex-direction: column; flex-wrap: nowrap; gap: 0; background: var(--void); box-shadow: inset 0 0 0 1px var(--rule), 0 12px 30px rgba(0, 0, 0, 0.5); padding: 6px 0; z-index: 20; }
+  .explore ul a { display: block; padding: 9px 16px; }
+  .explore ul a[aria-current='page'] { box-shadow: inset 3px 0 0 var(--gold); }
+  .menu-group { padding: 10px 16px 2px; font-size: 14px; color: var(--muted); }
+  .menu nav a.sub { padding-left: 28px; }
 
   .nav-phone { display: none; align-items: center; gap: 4px 16px; }
   .pn { font-size: 16px; color: var(--cream); text-decoration: none; padding: 10px 0; white-space: nowrap; }
