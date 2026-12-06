@@ -27,7 +27,7 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
       <p class="comps">For readers of <cite>The Expanse</cite> and <cite>Delta-v</cite>.</p>
       <ul class="facts">{FORMATS.map((f) => <li>{f}</li>)}</ul>
       <div class="actions">
-        <a class="btn btn-livery" href={AMAZON_URL} rel="noopener">{AMAZON_LABEL}</a>
+        <a class="btn btn-livery" href={AMAZON_URL} target="_blank" rel="noopener">{AMAZON_LABEL} <span aria-hidden="true">↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         <a class="btn" href="#signup">{SIGNUP_CTA}</a>
       </div>
       <ul class="links">

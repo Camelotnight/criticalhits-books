@@ -17,7 +17,7 @@ const { bare = false } = Astro.props;
       <p class="bs-hook">Some distress calls should stay unanswered.</p>
       <p class="bs-title"><a href="/book/"><cite>The Jovian Crisis</cite>, Book One of The Capa Incident. <time datetime={RELEASE_ISO}>{RELEASE}</time>.</a></p>
       <div class="bs-btns">
-        <a class="btn btn-livery" href={AMAZON_URL} rel="noopener">{AMAZON_LABEL}</a>
+        <a class="btn btn-livery" href={AMAZON_URL} target="_blank" rel="noopener">{AMAZON_LABEL} <span aria-hidden="true">↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a>
         <Fragment set:html="<!-- SIGNUP SLOT: reserved for a future sign-up form. Intentionally empty; renders nothing. -->" />
         <a href="/read/the-rescue/">Read Chapter Four</a>
       </div>

@@ -132,7 +132,7 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
           </p>
           <p class="rel">Book One of The Capa Incident. <time datetime={RELEASE_ISO}>{RELEASE}</time>.</p>
           <div class="actions">
-            <a class="btn btn-livery" href={AMAZON_URL} rel="noopener">{AMAZON_LABEL}</a>
+            <a class="btn btn-livery" href={AMAZON_URL} target="_blank" rel="noopener">{AMAZON_LABEL} <span aria-hidden="true">↗︎</span><span class="visually-hidden"> (opens in a new tab)</span></a>
             <a class="btn btn--ghost" href="#signup">{SIGNUP_CTA}</a>
           </div>
           <ul class="more"><li><a href="/ship/">Tour <em>Cooper’s Reach</em></a></li><li><a href="/crew/">Meet the crew</a></li><li><a href="/book/">About the book</a></li></ul>
