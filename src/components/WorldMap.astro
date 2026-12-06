@@ -406,6 +406,8 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .facts dd{color:var(--limb)}
   .actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
   .wiki{font-size:16px}
+  .wiki.ext{flex-basis:100%}
+  .wiki.ext small{display:inline-block;width:100%;font-size:13px;color:var(--muted,#c3b8a3);text-decoration:none}
   .stagefoot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
   .motion,.tr-ctl button{font-family:var(--font-body);font-size:15px;background:none;color:var(--limb);border:1px solid var(--rule);padding:6px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
   .motion:hover,.tr-ctl button:hover{border-color:var(--cream)}
@@ -699,7 +701,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
       { id: 'moon', label: 'Callisto', at: pc(230, 450), kicker: 'Galilean moon · the Green Zone', title: 'Callisto from orbit',
         html: '<p>The quietest of Jupiter’s big moons, and the busiest sky. It sits outside the main radiation belts, so baseline people can live here, and its old, cold crust is the steadiest ground at Jupiter. Fuel comes up from it, scoop catch goes down to it, and workers on rotation pass through one logistics node overhead.</p>',
         facts: [['From Jupiter', '1.88 million km'], ['Surface dose', 'about 0.01 rem a day'], ['Surface gravity', 'about 1/8 gravity']],
-        wiki: ['callisto', 'Callisto'] },
+        wiki: ['callisto', 'Callisto'], ext: ['https://en.wikipedia.org/wiki/Callisto_(moon)', 'Callisto'] },
       { id: 'hellone', label: 'Hell One', at: pc(566, 290), kicker: 'Callisto Logistics Node One', title: 'Hell One',
         html: '<p>The workforce named it, and the name stuck. Hell One is the busiest port at Jupiter, always overbooked with refinery traffic, and the drop shuttles to Skuld City run from here.</p>',
         facts: [['Formal name', 'Callisto Logistics Node One'], ['Busiest with', 'refinery traffic and drop shuttles']],
@@ -842,7 +844,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   }
 
   // One canon figure per place where the book has one; the rest stay bare (no numbering, no filler).
-  const FACT = { 'The turntable ring': '0.8 gravity', 'The Registry': 'in person', 'Skuld City': '90 km', 'Callisto': '1/8 gravity' };
+  const FACT = { 'The turntable ring': '0.8 gravity', 'The Registry': 'in person' };
   function renderItems() {
     const s = STOPS[stop];
     itemsEl.innerHTML = '';
@@ -868,7 +870,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     document.querySelectorAll('.wm .layer .chit').forEach((g) => g.classList.toggle('sel', !!g.closest(`[data-layer="${stop}"]`) && g.dataset.item === it.id));
     const facts = it.facts ? `<dl class="facts">${it.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
     const zoom = it.zoom && HASH[it.zoom[0]] ? `<a class="btn" href="#${HASH[it.zoom[0]]}">${it.zoom[1]}</a>` : '';
-    card.innerHTML = `<p class="kicker">${it.kicker}</p><h2>${it.title}</h2>${it.html}${facts}<div class="actions">${zoom}<a class="wiki" href="${WIKI}${it.wiki[0]}/">Encyclopedia: ${it.wiki[1]}</a></div>`;
+    card.innerHTML = `<p class="kicker">${it.kicker}</p><h2>${it.title}</h2>${it.html}${facts}<div class="actions">${zoom}<a class="wiki" href="${WIKI}${it.wiki[0]}/">Encyclopedia: ${it.wiki[1]}</a>${it.ext ? `<a class="wiki ext" href="${it.ext[0]}" target="_blank" rel="noopener">Wikipedia: ${it.ext[1]} ↗<small>Leaves this site, opens in a new tab</small></a>` : ''}</div>`;
   };
 
   // The drawn things and their labels are the pointer targets: a named thing opens its card. There are no
