@@ -181,59 +181,17 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
             <text x="780" y="508" text-anchor="end" class="lbl-s">SUN · INNER SYSTEM</text>
           </svg>
           <!-- 03 THE CORRIDOR -->
-          <svg class="layer" data-layer="2" viewBox="0 0 800 560" aria-hidden="true">
-            <!-- The triangle, closer in: Minerva bottom left, Hercules II bottom right, Hercules I at the apex -->
-            <g class="corr"><path d="M176 415 L300 200"/><path d="M370 200 L477 385"/></g>
-            <text class="lbl-c" transform="translate(222 300) rotate(-60)" text-anchor="middle">~50,000 KM</text>
-            <text class="lbl-c" transform="translate(444 288) rotate(60)" text-anchor="middle">~50,000 KM</text>
-            <!-- Minerva, side-on -->
-            <rect x="70" y="440" width="80" height="40" fill="#1c2331" stroke="#f1c485" stroke-opacity=".7"/>
-            <g stroke="#f1c485" stroke-opacity=".18"><path d="M70 448H150M70 472H150"/></g>
-            <ellipse cx="150" cy="460" rx="5" ry="20" fill="#1c2331" stroke="#f1c485" stroke-opacity=".8"/>
-            <line x1="40" y1="460" x2="300" y2="460" stroke="#f1c485" stroke-opacity=".3" stroke-dasharray="1 4"/>
-            <text x="40" y="428" class="lbl-a">MINERVA STATION</text>
-            <circle cx="172" cy="460" r="10" fill="none" stroke="#c3b8a3"/><circle cx="196" cy="460" r="8" fill="none" stroke="#a59b88"/>
-            <circle class="strobe" cx="172" cy="450" r="2"/><circle class="strobe b" cx="196" cy="468" r="2"/>
-            <text x="84" y="500" class="lbl-s">COLLARS</text>
-            <g fill="#efeee0"><path d="M222 456l8 4-8 4z"/><path d="M238 448l8 4-8 4z"/><path d="M238 464l8 4-8 4z"/><path d="M256 456l8 4-8 4z"/><path d="M272 448l8 4-8 4z"/><path d="M272 468l8 4-8 4z"/><path d="M290 458l8 4-8 4z"/></g>
-            <text x="212" y="436" class="lbl-s">HOLDING STACK</text>
-            <!-- lanes -->
-            <g class="lane"><g class="lane-dot"><circle cx="250" cy="418" r="1.8"/><circle cx="310" cy="418" r="1.8"/><circle cx="370" cy="418" r="1.8"/><circle cx="430" cy="418" r="1.8"/></g></g>
-            <g class="lane back"><g class="lane-dot"><circle cx="240" cy="504" r="1.8"/><circle cx="300" cy="504" r="1.8"/><circle cx="360" cy="504" r="1.8"/><circle cx="420" cy="504" r="1.8"/><circle cx="480" cy="504" r="1.8"/></g></g>
-            <!-- Cooper's Reach, shown when she is on the traffic channel -->
-            <g id="reachmk" class="reachmk" transform="translate(246 512)" opacity="0">
-              <path d="M-7 -4 L7 0 L-7 4 Z" fill="#f1c485"/><circle r="11" fill="none" stroke="#f1c485" stroke-opacity=".6"/>
-              <text x="0" y="24" text-anchor="middle" class="lbl-a" style="font-size:10px;fill:#f1c485">COOPER’S REACH</text>
-            </g>
-            <!-- burn and coast, along the corridor side of the triangle -->
-            <rect x="331" y="454" width="12" height="12" fill="none" stroke="#f1c485" transform="rotate(45 337 460)"/>
-            <line class="burn" x1="348" y1="460" x2="392" y2="460"/>
-            <text x="318" y="486" class="lbl-a" style="font-size:10.5px">IGNITION</text>
-            <text x="318" y="442" class="lbl-a" style="font-size:10.5px">90 S · 1.2 GRAVITY</text>
-            <path class="corr" d="M392 460 L500 460"/>
-            <text x="398" y="486" class="lbl-c">COAST · ~14 H</text>
-            <text x="250" y="552" class="lbl-c">CORRIDOR · ~50,000 KM</text>
-            <!-- Hercules I, clad, at the apex -->
-            <rect x="245" y="85" width="200" height="110" rx="6" class="clad"/>
-            <g stroke="#5f4f40" stroke-width="1" opacity=".8"><path d="M285 85v110M325 85v110M365 85v110M405 85v110"/></g>
-            <ellipse cx="245" cy="140" rx="14" ry="55" fill="#8a7864" stroke="#a89077"/>
-            <circle class="strobe" cx="236" cy="98" r="2.4"/><circle class="strobe b" cx="236" cy="182" r="2.4"/>
-            <text x="245" y="72" class="lbl">HERCULES I</text>
-            <!-- Hercules II: bare lattice inside its envelope -->
-            <rect x="490" y="386" width="270" height="148" class="env"/>
-            <g class="lattice"><rect x="520" y="400" width="220" height="120" rx="6"/>
-              <path d="M550 400v120M580 400v120M610 400v120M640 400v120M670 400v120M700 400v120M520 430H740M520 460H740M520 490H740"/>
-              <path d="M520 400l40 120M580 400l40 120M640 400l40 120" stroke-opacity=".35"/>
-              <ellipse cx="520" cy="460" rx="15" ry="60"/></g>
-            <g class="drones"><circle cx="600" cy="412" r="2" fill="#efeee0"/><circle cx="700" cy="505" r="2" fill="#efeee0"/></g>
-            <g class="drones b"><circle cx="560" cy="480" r="2" fill="#efeee0"/><circle cx="660" cy="440" r="2" fill="#efeee0"/></g>
-            <text x="490" y="374" class="lbl">HERCULES II</text>
-            <text x="560" y="552" class="lbl-c">CONSTRUCTION ENVELOPE</text>
-            <!-- Venus convoy, inbound -->
-            <g stroke="#f1c485" stroke-opacity=".6" fill="none"><path d="M790 236 L712 330" stroke-dasharray="4 4"/><path d="M712 318l0 12 11 -4"/></g>
-            <g fill="#f1c485" fill-opacity=".8"><circle cx="764" cy="268" r="3"/><circle cx="751" cy="284" r="3"/><circle cx="738" cy="300" r="3"/></g>
-            <text x="780" y="222" text-anchor="end" class="lbl-s" style="fill:#b98a4d">VENUS FEEDSTOCK CONVOY</text>
-            <text x="780" y="68" text-anchor="end" class="lbl-s">HERCULES IS FAR LARGER THAN MINERVA</text>
+          <svg class="layer cor" data-layer="2" viewBox="0 0 800 560" aria-hidden="true">
+            <!-- The triangle to scale, each station enlarged in a lens. Pen bands and hatching are the author's own strokes, kept inside the hulls. -->
+            <defs><pattern id="cor-gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#c3b8a3" stroke-opacity=".07" stroke-width=".8"/></pattern></defs>
+<rect width="800" height="560" fill="#171d29"/><rect width="800" height="560" fill="url(#cor-gr)"/>
+<path d="M120 500L400 15L680 500" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/>
+<text class="cs" text-anchor="middle" transform="translate(246 256) rotate(-60)">about 50,000 km</text><text class="cs" text-anchor="middle" transform="translate(554 256) rotate(60)">about 50,000 km</text>
+<path d="M120 500v9M176 500v6M232 500v6M288 500v6M344 500v6M400 500v9M456 500v6M512 500v6M568 500v6M624 500v6M680 500v9" stroke="#c3b8a3" stroke-width=".8"/><text class="cs" x="148" y="524" text-anchor="middle">10,000 km</text>
+<circle cx="680" cy="500" r="22" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-dasharray="6 5"/><circle cx="680" cy="500" r="9" fill="none" stroke="#f1c485" stroke-width=".8"/>
+<g class="chit" data-item="convoy"><path d="M-6 404C30 440 70 474 114 496" fill="none" stroke="transparent" stroke-width="22"/><rect x="54" y="430" width="110" height="24" fill="transparent"/><path class="cln" d="M-6 404C30 440 70 474 114 496" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-dasharray="1.5 4"/><g fill="#c3b8a3"><circle cx="12" cy="421.5" r="1.8"/><circle cx="33" cy="441" r="1.8"/><circle cx="40" cy="447" r="1.8"/></g><text class="cm" x="58" y="448" style="font-weight:400">Venus convoy</text></g><g class="chit" data-item="cc"><rect x="226" y="300" width="130" height="36" fill="transparent"/><g transform="translate(232 306) rotate(-60) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#efeee0" stroke-width="1.3" vector-effect="non-scaling-stroke"/><path d="M7 0H17" stroke="#efeee0" stroke-width=".8" vector-effect="non-scaling-stroke"/></g><text class="cs" x="248" y="318" style="font-style:italic">Cold Comfort</text></g><g class="chit" data-item="burn"><rect x="180" y="468" width="440" height="62" fill="transparent"/><path d="M122 500H658" stroke="#efeee0" stroke-width="2.8"/><text class="cm" x="400" y="486" text-anchor="middle">Coast leg</text><text class="cs" x="400" y="524" text-anchor="middle">about 14 hours, about 50,000 km</text></g>
+<path d="M658 500H678" stroke="#efeee0" stroke-width="1.3" stroke-dasharray="4 3"/>
+<g class="chit" data-item="burn"><rect x="112" y="524" width="150" height="30" fill="transparent"/><path d="M121 493v14" stroke="#f1c485" stroke-width="2.8"/><path d="M122 511L186 538" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".6"/><text class="cs" x="192" y="546">The whole burn fits inside this tick</text></g><g class="chit" data-item="stack"><rect x="10" y="262" width="140" height="140" fill="transparent"/><path d="M120 500L78 330" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".6"/><circle cx="78" cy="330" r="62" fill="#171d29"/><clipPath id="cor-c1"><circle cx="78" cy="330" r="62"/></clipPath><g clip-path="url(#cor-c1)"><path d="M0 314H62M0 358H62" fill="none" stroke="#efeee0" stroke-width="2.4"/><clipPath id="cor-pm"><rect x="0" y="315" width="62" height="42"/></clipPath><g clip-path="url(#cor-pm)"><path class="cpen" d="M14.0 336.0L15.0 336.0L16.0 336.0L17.0 336.0L18.0 336.0L19.0 335.9L20.0 335.9L21.0 335.9L22.0 335.9L23.0 335.9L24.0 335.9L25.0 335.9L26.0 335.9L27.0 336.0L28.0 335.9L29.0 335.8L30.0 335.7L31.0 335.7L32.0 335.7L33.0 335.7L34.0 335.7L35.0 335.7L36.0 335.8L37.0 335.9L38.0 336.0L39.0 336.0L40.0 336.1L41.0 336.1L42.0 336.1L43.0 336.1L44.0 336.1L45.0 336.1L46.0 336.1L47.0 336.1L48.0 336.1L49.0 336.1L50.0 336.0L51.0 336.0L52.0 336.0L53.0 336.0L54.0 336.0M26.0 316.2L26.4 316.2L26.8 316.3L27.1 316.5L27.5 316.7L27.9 317.1L28.3 317.5L28.6 317.9L29.0 318.5L29.3 319.1L29.7 319.7L30.0 320.5L30.3 321.3L30.6 322.1L30.9 323.0L31.1 324.0L31.4 325.0L31.6 326.0L31.8 327.1L32.0 328.2L32.1 329.4L32.2 330.5L32.4 331.7L32.5 332.9L32.5 334.2L32.6 335.4L32.6 336.6L32.6 337.8L32.5 339.1L32.4 340.3L32.3 341.5L32.1 342.6L31.9 343.8L31.7 344.9L31.5 346.0L31.2 347.0L31.0 348.0L30.8 348.9L30.6 349.9L30.3 350.7L30.0 351.5L29.7 352.3L29.4 353.0L29.1 353.6L28.6 354.1L28.3 354.6L28.0 355.0L27.5 355.3L27.1 355.5L26.7 355.6L26.4 355.7L26.0 355.8M42.0 316.2L42.4 316.3L42.7 316.5L43.0 316.7L43.3 317.0L43.7 317.3L44.0 317.7L44.3 318.1L44.7 318.6L45.0 319.2L45.4 319.9L45.6 320.6L45.8 321.4L46.1 322.3L46.3 323.2L46.5 324.1L46.7 325.1L46.7 326.2L46.8 327.3L46.9 328.4L46.9 329.5L46.9 330.7L46.9 331.8L46.9 333.0L46.9 334.2L47.0 335.4L47.0 336.6L47.0 337.8L47.0 339.0L47.0 340.2L47.1 341.4L47.1 342.5L47.0 343.7L47.0 344.8L47.0 345.9L46.9 346.9L46.8 347.9L46.5 348.9L46.3 349.8L46.0 350.6L45.7 351.4L45.5 352.2L45.2 352.8L44.8 353.4L44.5 354.0L44.2 354.5L43.8 354.9L43.5 355.2L43.1 355.5L42.8 355.7L42.4 355.8L42.0 355.8"/><path class="chat" d="M18.0 356.4L17.6 355.4L17.2 354.4L16.8 353.5L16.3 352.5L15.9 351.5L15.5 350.5M22.7 356.4L22.2 355.5L21.7 354.6L21.2 353.7L20.8 352.8L20.3 351.9L19.9 351.0L19.4 350.0M27.1 356.4L26.6 355.4L26.1 354.4L25.6 353.4L25.1 352.3L24.7 351.3L24.2 350.3M31.9 356.4L31.4 355.4L30.9 354.4L30.5 353.4L30.0 352.4L29.5 351.3L29.0 350.3M35.5 356.4L35.2 355.4L34.8 354.5L34.4 353.5L34.0 352.6L33.6 351.6L33.3 350.7M39.8 356.4L39.3 355.4L38.8 354.4L38.3 353.3L37.8 352.3L37.3 351.3L36.8 350.3M44.1 356.4L43.7 355.4L43.3 354.4L42.9 353.4L42.4 352.4L42.0 351.5L41.5 350.5M48.6 356.4L48.2 355.4L47.7 354.4L47.3 353.4L46.9 352.4L46.4 351.4L46.0 350.4M53.4 356.4L52.9 355.4L52.4 354.4L52.0 353.4L51.5 352.4L51.0 351.4L50.6 350.3M57.4 356.4L57.0 355.4L56.5 354.5L56.1 353.5L55.7 352.5L55.3 351.5L54.9 350.5M22.2 315.6L22.8 316.5L23.5 317.4L24.1 318.3M31.1 315.6L31.7 317.0L32.2 318.3M41.2 315.6L41.7 316.5L42.2 317.4L42.7 318.3M49.7 315.6L50.3 316.9L50.9 318.3M59.6 315.6L60.1 316.5L60.5 317.4L61.0 318.3"/></g><ellipse cx="62" cy="336" rx="6" ry="22" fill="#171d29" stroke="#efeee0" stroke-width="2.4"/><path d="M62 331h8v10h-8" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><g transform="translate(84 326) rotate(170) scale(0.8)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#efeee0" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g><g transform="translate(96 344) rotate(195) scale(0.8)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#efeee0" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g><g transform="translate(108 330) rotate(165) scale(0.8)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#efeee0" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g><path d="M124 336h18" stroke="#f1c485" stroke-width="2.8"/><path d="M124 330l6 6-6 6-6-6z" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/></g><circle class="cln" cx="78" cy="330" r="62" fill="none" stroke="#c3b8a3" stroke-width=".8"/><circle cx="120" cy="500" r="2.6" fill="#efeee0"/><text class="cm" x="16" y="254">Minerva Station</text></g><g class="chit" data-item="stack"><rect x="86" y="404" width="60" height="20" fill="transparent"/></g><g class="chit" data-item="twin"><rect x="650" y="262" width="150" height="140" fill="transparent"/><path d="M680 500L722 330" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".6"/><circle cx="722" cy="330" r="62" fill="#171d29"/><clipPath id="cor-c2"><circle cx="722" cy="330" r="62"/></clipPath><g clip-path="url(#cor-c2)"><circle cx="760" cy="330" r="74" fill="none" stroke="#f1c485" stroke-width=".8"/><path d="M748 278a12 52 0 0 0 0 104" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><path d="M712 330L723.3 347.8M712 330L711 381.8M712 330L700.7 347.8M712 330L702.2 300.2M712 330L713 278.2M712 330L722.4 304" stroke="#c3b8a3" stroke-width=".8"/><path d="M720.2 292H800M723.2 311H800M724 330H800M723.2 349H800M720.2 368H800" fill="none" stroke="#efeee0" stroke-width=".8"/><path d="M712 278L756.2 292M723.2 311L756.2 292M723.2 311L760 330M723.2 349L760 330M723.2 349L756.2 368M712 382L756.2 368" fill="none" stroke="#c3b8a3" stroke-width=".8"/><g class="cln" fill="none" stroke="#efeee0" stroke-width="1.3"><path d="M712 278H800M712 382H800M748 278a12 52 0 0 1 0 104"/><ellipse cx="712" cy="330" rx="12" ry="52"/></g><path d="M723.2 349H759.2A12 52 0 0 1 748 382H712A12 52 0 0 0 723.2 349Z" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><path d="M728.2 360.6h18M721 372.1h14.4" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".7"/><clipPath id="cor-p2"><rect x="712" y="279" width="88" height="102"/></clipPath><g clip-path="url(#cor-p2)"><path class="cpen" d="M728.0 320.5L729.0 320.4L730.0 320.5L731.0 320.5L732.0 320.5L733.0 320.6L734.0 320.6L735.0 320.6L736.0 320.6L737.0 320.6L738.0 320.5L739.0 320.5L740.0 320.5L741.0 320.4L742.0 320.4L743.0 320.4L744.0 320.3L745.0 320.4L746.0 320.4L747.0 320.3L748.0 320.3L749.0 320.3L750.0 320.3L751.0 320.3L752.0 320.3L753.0 320.3L754.0 320.3L755.0 320.3L756.0 320.3L757.0 320.3L758.0 320.3L759.0 320.3L760.0 320.3L761.0 320.3L762.0 320.3L763.0 320.3L764.0 320.4L765.0 320.4L766.0 320.3L767.0 320.3L768.0 320.3L769.0 320.3L770.0 320.4L771.0 320.4L772.0 320.4L773.0 320.4L774.0 320.4L775.0 320.4L776.0 320.4L777.0 320.4L778.0 320.4L779.0 320.4L780.0 320.5L781.0 320.5L782.0 320.5L783.0 320.5L784.0 320.5L785.0 320.5L786.0 320.5L787.0 320.5L788.0 320.5L789.0 320.5L790.0 320.5M728.0 339.5L729.0 339.5L730.0 339.5L731.0 339.6L732.0 339.6L733.0 339.7L734.0 339.8L735.0 339.9L736.0 339.9L737.0 340.1L738.0 340.1L739.0 340.2L740.0 340.2L741.0 340.1L742.0 340.2L743.0 340.2L744.0 340.1L745.0 340.1L746.0 340.0L747.0 340.0L748.0 340.1L749.0 340.1L750.0 340.2L751.0 340.2L752.0 340.3L753.0 340.5L754.0 340.6L755.0 340.6L756.0 340.7L757.0 340.9L758.0 341.0L759.0 341.1L760.0 341.2L761.0 341.0L762.0 341.1L763.0 341.0L764.0 340.9L765.0 340.8L766.0 340.6L767.0 340.4L768.0 340.4L769.0 340.1L770.0 340.0L771.0 339.9L772.0 339.7L773.0 339.7L774.0 339.7L775.0 339.7L776.0 339.7L777.0 339.6L778.0 339.6L779.0 339.6L780.0 339.6L781.0 339.6L782.0 339.6L783.0 339.5L784.0 339.5L785.0 339.5L786.0 339.5L787.0 339.5L788.0 339.5L789.0 339.5L790.0 339.5M770.0 280.2L770.3 280.1L770.6 280.1L771.0 280.1L771.3 280.1L771.7 280.2L772.0 280.3L772.4 280.4L772.7 280.6L773.1 280.8L773.5 281.1L773.8 281.4L774.2 281.7L774.5 282.1L774.8 282.6L775.1 283.0L775.3 283.5L775.5 284.0L775.8 284.6L775.9 285.2L776.1 285.8L776.3 286.4L776.6 287.0L776.8 287.6L777.1 288.3L777.5 288.9L777.8 289.6L778.1 290.3L778.4 291.1L778.7 291.8L779.1 292.6L779.5 293.4L779.8 294.2L780.1 295.1L780.5 296.0L780.8 296.9L781.1 297.8L781.2 298.7L781.3 299.7L781.5 300.7L781.6 301.7L781.7 302.8L781.7 303.8L781.7 304.9L781.7 306.0L781.7 307.1L781.6 308.2L781.6 309.3L781.5 310.5L781.5 311.6L781.5 312.8L781.5 313.9L781.6 315.1L781.6 316.2L781.7 317.4L781.9 318.6L782.0 319.8L782.0 320.9L782.1 322.1L782.2 323.3L782.3 324.5L782.3 325.8L782.4 327.0L782.3 328.2L782.3 329.4L782.4 330.6L782.3 331.8L782.2 333.0L782.1 334.2L782.0 335.4L781.9 336.7L781.7 337.8L781.6 339.0L781.5 340.2L781.4 341.4L781.2 342.6L781.1 343.7L781.1 344.9L780.9 346.0L780.9 347.2L780.8 348.3L780.7 349.4L780.7 350.6L780.5 351.7L780.3 352.7L780.1 353.8L779.9 354.8L779.7 355.9L779.5 356.9L779.2 357.9L778.9 358.8L778.7 359.8L778.4 360.7L778.0 361.6L777.7 362.5L777.4 363.4L777.2 364.2L777.1 365.1L776.8 365.9L776.7 366.7L776.6 367.6L776.4 368.3L776.4 369.1L776.3 369.9L776.2 370.6L776.1 371.3L776.0 372.0L775.9 372.7L775.7 373.4L775.5 374.0L775.2 374.5L775.0 375.0L774.7 375.5L774.5 376.0L774.2 376.5L774.0 376.9L773.7 377.3L773.4 377.7L773.1 378.0L772.9 378.3L772.6 378.6L772.3 378.8L772.0 379.1L771.7 379.2L771.4 379.4L771.2 379.5L770.9 379.6L770.6 379.7L770.3 379.8L770.0 379.8"/><path class="chat" d="M716.0 380.4L715.6 379.4L715.3 378.4L714.9 377.4L714.5 376.4L714.1 375.5L713.7 374.5L713.3 373.5L712.8 372.6L712.4 371.6L711.9 370.7M721.1 380.4L720.6 379.4L720.2 378.5L719.7 377.5L719.3 376.6L718.8 375.6L718.3 374.7L717.9 373.8L717.4 372.8L716.9 371.9L716.4 371.0L715.9 370.0M726.5 380.4L726.1 379.4L725.6 378.5L725.1 377.5L724.7 376.5L724.3 375.5L723.9 374.5L723.5 373.5L723.1 372.5L722.7 371.5L722.2 370.5M731.3 380.4L730.9 379.5L730.5 378.6L730.0 377.7L729.6 376.8L729.2 375.9L728.8 374.9L728.4 374.0L728.0 373.1L727.6 372.2L727.2 371.3L726.8 370.4M736.3 380.4L735.9 379.5L735.4 378.5L735.0 377.6L734.5 376.7L734.1 375.7L733.6 374.8L733.2 373.9L732.7 373.0L732.3 372.0L731.8 371.1L731.4 370.2M742.3 380.4L741.8 379.4L741.4 378.4L740.9 377.4L740.5 376.4L740.1 375.4L739.6 374.5L739.2 373.5L738.8 372.5L738.4 371.5L737.9 370.5M748.5 380.4L748.2 379.4L747.8 378.5L747.4 377.5L747.0 376.6L746.7 375.6L746.3 374.6L745.9 373.7L745.5 372.7L745.1 371.8L744.7 370.8M753.5 380.4L753.1 379.5L752.6 378.6L752.2 377.7L751.7 376.8L751.3 375.9L750.9 374.9L750.5 374.0L750.0 373.1L749.6 372.2L749.2 371.3L748.9 370.3M759.6 380.4L759.2 379.4L758.7 378.5L758.3 377.5L757.9 376.5L757.5 375.5L757.0 374.5L756.6 373.6L756.2 372.6L755.8 371.6L755.4 370.6M765.1 380.4L764.6 379.4L764.2 378.4L763.7 377.4L763.3 376.4L762.8 375.4L762.4 374.4L762.0 373.4L761.5 372.4L761.1 371.4L760.6 370.5M771.0 380.4L770.5 379.5L770.1 378.6L769.7 377.7L769.3 376.7L768.8 375.8L768.4 374.9L768.0 374.0L767.5 373.1L767.1 372.1L766.7 371.2L766.3 370.3M776.6 380.4L776.1 379.4L775.7 378.4L775.3 377.4L774.9 376.4L774.4 375.4L774.0 374.4L773.6 373.5L773.2 372.5L772.7 371.5L772.3 370.5M782.5 380.4L782.1 379.5L781.7 378.6L781.3 377.7L780.8 376.7L780.4 375.8L780.0 374.9L779.6 374.0L779.2 373.1L778.7 372.2L778.3 371.3L777.9 370.4M788.2 380.4L787.7 379.5L787.3 378.6L786.8 377.7L786.4 376.8L786.0 375.8L785.5 374.9L785.1 374.0L784.7 373.1L784.3 372.2L783.9 371.2L783.5 370.3M721.5 279.6L722.0 280.7L722.5 281.9L723.0 283.0L723.5 284.1M732.8 279.6L733.1 280.7L733.3 281.9L733.6 283.0L733.9 284.1M744.2 279.6L744.7 280.7L745.2 281.9L745.7 283.0L746.2 284.1M755.7 279.6L756.2 280.7L756.7 281.9L757.2 283.0L757.7 284.1M768.4 279.6L768.9 280.7L769.5 281.9L770.0 283.0L770.5 284.1M780.6 279.6L781.1 280.7L781.6 281.8L782.1 283.0L782.6 284.1"/></g><path d="M712 324.4h-8.399999999999999v11.2h8.399999999999999" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/></g><circle class="cln" cx="722" cy="330" r="62" fill="none" stroke="#c3b8a3" stroke-width=".8"/><circle cx="680" cy="500" r="3.6" fill="#efeee0"/><text class="cm" x="784" y="254" text-anchor="end">Hercules II</text><text class="cs" x="784" y="410" text-anchor="end">bare lattice</text></g><g class="chit" data-item="hercules"><rect x="540" y="20" width="160" height="140" fill="transparent"/><path d="M400 15L610 90" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".6"/><circle cx="610" cy="90" r="62" fill="#171d29"/><clipPath id="cor-c3"><circle cx="610" cy="90" r="62"/></clipPath><g clip-path="url(#cor-c3)"><path d="M600 38H700M600 142H700" fill="none" stroke="#efeee0" stroke-width="1.3"/><path d="M640 38a12 52 0 0 1 0 104M622 60h18M650 78h30M618 112h22M656 124h24" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".7"/><clipPath id="cor-p1"><rect x="600" y="39" width="100" height="102"/></clipPath><g clip-path="url(#cor-p1)"><path class="cpen" d="M615.0 90.0L616.0 89.9L617.0 89.9L618.0 90.0L619.0 90.2L620.0 90.3L621.0 90.5L622.0 90.6L623.0 90.8L624.0 90.9L625.0 90.9L626.0 90.8L627.0 90.8L628.0 90.7L629.0 90.6L630.0 90.5L631.0 90.4L632.0 90.3L633.0 90.2L634.0 90.0L635.0 89.9L636.0 89.9L637.0 89.8L638.0 89.8L639.0 89.7L640.0 89.7L641.0 89.7L642.0 89.8L643.0 89.9L644.0 89.9L645.0 90.1L646.0 90.2L647.0 90.4L648.0 90.5L649.0 90.5L650.0 90.5L651.0 90.5L652.0 90.5L653.0 90.4L654.0 90.4L655.0 90.2L656.0 90.3L657.0 90.3L658.0 90.3L659.0 90.3L660.0 90.4L661.0 90.4L662.0 90.5L663.0 90.4L664.0 90.4L665.0 90.3L666.0 90.4L667.0 90.3L668.0 90.3L669.0 90.3L670.0 90.2L671.0 90.2L672.0 90.1L673.0 90.1L674.0 90.0L675.0 90.0L676.0 90.0M615.0 63.0L616.0 63.0L617.0 63.0L618.0 63.0L619.0 63.0L620.0 63.0L621.0 63.0L622.0 62.9L623.0 62.9L624.0 62.9L625.0 62.9L626.0 62.8L627.0 62.8L628.0 62.9L629.0 62.9L630.0 62.9L631.0 62.9L632.0 62.9L633.0 62.9L634.0 62.9L635.0 63.0L636.0 63.1L637.0 63.1L638.0 63.1L639.0 63.2L640.0 63.2L641.0 63.2L642.0 63.2L643.0 63.2L644.0 63.2L645.0 63.3L646.0 63.3L647.0 63.3L648.0 63.3L649.0 63.4L650.0 63.3L651.0 63.4L652.0 63.4L653.0 63.4L654.0 63.4L655.0 63.4L656.0 63.4L657.0 63.4L658.0 63.4L659.0 63.3L660.0 63.4L661.0 63.4L662.0 63.4L663.0 63.5L664.0 63.5L665.0 63.5L666.0 63.5L667.0 63.4L668.0 63.4L669.0 63.4L670.0 63.4L671.0 63.3L672.0 63.3L673.0 63.2L674.0 63.2L675.0 63.0L676.0 63.0M615.0 117.0L616.0 117.0L617.0 117.1L618.0 117.2L619.0 117.3L620.0 117.3L621.0 117.4L622.0 117.5L623.0 117.6L624.0 117.6L625.0 117.6L626.0 117.6L627.0 117.6L628.0 117.6L629.0 117.7L630.0 117.7L631.0 117.8L632.0 117.8L633.0 117.9L634.0 117.9L635.0 117.9L636.0 117.9L637.0 117.9L638.0 117.9L639.0 118.0L640.0 118.0L641.0 118.0L642.0 118.0L643.0 118.0L644.0 118.0L645.0 117.9L646.0 117.9L647.0 117.8L648.0 117.6L649.0 117.5L650.0 117.5L651.0 117.4L652.0 117.4L653.0 117.3L654.0 117.4L655.0 117.4L656.0 117.4L657.0 117.3L658.0 117.4L659.0 117.4L660.0 117.4L661.0 117.4L662.0 117.5L663.0 117.6L664.0 117.6L665.0 117.6L666.0 117.6L667.0 117.6L668.0 117.6L669.0 117.5L670.0 117.5L671.0 117.5L672.0 117.5L673.0 117.4L674.0 117.4L675.0 117.2L676.0 117.0M622.0 40.2L622.3 40.2L622.6 40.2L622.9 40.1L623.3 40.1L623.7 40.1L624.0 40.3L624.4 40.4L624.8 40.6L625.2 40.7L625.7 40.9L626.0 41.3L626.3 41.6L626.7 42.0L627.0 42.4L627.3 42.8L627.6 43.3L627.9 43.8L628.1 44.4L628.4 44.9L628.7 45.5L629.0 46.1L629.2 46.7L629.5 47.4L629.7 48.1L630.0 48.8L630.3 49.5L630.4 50.2L630.7 51.0L630.9 51.8L631.1 52.6L631.2 53.5L631.4 54.3L631.4 55.2L631.6 56.2L631.7 57.1L631.8 58.0L631.8 59.0L631.9 60.0L632.0 61.0L632.1 62.0L632.2 63.0L632.2 64.1L632.3 65.1L632.3 66.2L632.4 67.3L632.6 68.3L632.7 69.4L632.8 70.6L633.0 71.7L633.1 72.8L633.4 73.9L633.6 75.1L633.7 76.2L633.8 77.4L634.1 78.6L634.2 79.7L634.3 80.9L634.3 82.1L634.4 83.3L634.6 84.5L634.6 85.7L634.6 87.0L634.7 88.2L634.7 89.4L634.8 90.6L634.8 91.8L634.7 93.0L634.7 94.3L634.6 95.5L634.6 96.7L634.5 97.9L634.5 99.1L634.4 100.3L634.3 101.5L634.2 102.6L634.1 103.8L634.0 105.0L633.9 106.1L633.8 107.3L633.6 108.4L633.5 109.5L633.4 110.6L633.3 111.7L633.2 112.8L632.9 113.9L632.7 114.9L632.5 116.0L632.4 117.0L632.2 118.0L632.0 119.0L631.8 120.0L631.7 121.0L631.5 121.9L631.3 122.8L631.1 123.7L630.7 124.6L630.4 125.4L630.2 126.3L629.9 127.1L629.7 127.9L629.4 128.6L629.3 129.4L629.2 130.2L629.0 130.9L628.8 131.6L628.7 132.3L628.5 133.0L628.2 133.6L628.0 134.2L627.7 134.7L627.5 135.3L627.2 135.8L626.9 136.3L626.5 136.7L626.3 137.1L626.0 137.5L625.6 137.8L625.3 138.2L625.0 138.5L624.7 138.7L624.4 139.0L624.1 139.2L623.8 139.4L623.5 139.5L623.2 139.6L622.9 139.7L622.6 139.8L622.3 139.8L622.0 139.8M658.0 40.2L658.3 40.3L658.6 40.2L658.9 40.3L659.2 40.4L659.5 40.4L659.9 40.5L660.2 40.7L660.6 40.9L660.9 41.1L661.1 41.4L661.4 41.8L661.7 42.1L661.9 42.5L662.1 43.0L662.3 43.5L662.4 44.0L662.7 44.5L662.9 45.0L663.1 45.6L663.2 46.2L663.4 46.8L663.6 47.4L663.9 48.0L664.0 48.7L664.1 49.4L664.3 50.1L664.3 50.9L664.5 51.6L664.6 52.4L664.8 53.2L664.9 54.1L665.0 54.9L665.1 55.8L665.4 56.6L665.4 57.6L665.5 58.5L665.7 59.4L666.0 60.3L666.2 61.3L666.4 62.3L666.5 63.3L666.7 64.3L667.0 65.3L667.1 66.3L667.3 67.4L667.4 68.5L667.6 69.6L667.7 70.7L667.9 71.8L668.0 72.9L668.1 74.0L668.2 75.2L668.3 76.3L668.5 77.5L668.6 78.6L668.7 79.8L668.9 81.0L668.9 82.2L668.9 83.4L669.0 84.6L669.0 85.8L669.1 87.0L669.1 88.2L669.1 89.4L669.2 90.6L669.3 91.8L669.4 93.0L669.4 94.2L669.5 95.4L669.6 96.6L669.7 97.8L669.7 99.0L669.7 100.2L669.7 101.4L669.7 102.6L669.7 103.8L669.7 104.9L669.7 106.1L669.7 107.3L669.7 108.4L669.7 109.5L669.7 110.7L669.7 111.8L669.6 112.9L669.5 114.0L669.4 115.0L669.3 116.1L669.1 117.1L669.0 118.2L668.8 119.2L668.6 120.1L668.5 121.1L668.2 122.1L668.1 123.0L667.8 123.9L667.5 124.8L667.3 125.6L667.0 126.5L666.8 127.3L666.4 128.1L666.1 128.8L665.7 129.5L665.4 130.3L665.1 130.9L664.8 131.6L664.4 132.2L664.0 132.8L663.7 133.4L663.4 133.9L663.1 134.4L662.8 135.0L662.5 135.4L662.3 135.9L662.1 136.4L661.8 136.8L661.5 137.2L661.2 137.5L661.0 137.9L660.7 138.2L660.4 138.4L660.2 138.7L659.9 138.9L659.6 139.0L659.4 139.3L659.1 139.4L658.8 139.5L658.6 139.6L658.3 139.8L658.0 139.8"/><path class="chat" d="M606.0 140.4L605.6 139.5L605.1 138.5L604.7 137.6L604.3 136.7L603.8 135.7L603.4 134.8L602.9 133.9L602.5 133.0L602.0 132.0L601.6 131.1L601.1 130.2M610.7 140.4L610.3 139.4L609.8 138.5L609.4 137.5L609.0 136.5L608.6 135.6L608.1 134.6L607.7 133.6L607.3 132.6L607.0 131.6L606.6 130.6M616.1 140.4L615.7 139.5L615.2 138.5L614.7 137.6L614.3 136.7L613.8 135.7L613.3 134.8L612.8 133.9L612.4 132.9L611.9 132.0L611.5 131.0L611.1 130.1M621.3 140.4L620.8 139.4L620.3 138.5L619.9 137.5L619.4 136.5L619.0 135.5L618.6 134.5L618.1 133.5L617.7 132.5L617.3 131.5L616.9 130.4M626.9 140.4L626.4 139.5L626.0 138.6L625.6 137.6L625.2 136.7L624.7 135.7L624.3 134.8L623.9 133.9L623.4 133.0L623.0 132.0L622.5 131.1L622.1 130.2M632.4 140.4L631.9 139.5L631.5 138.5L631.0 137.6L630.5 136.6L630.0 135.7L629.6 134.8L629.1 133.8L628.7 132.9L628.2 131.9L627.7 131.0L627.3 130.0M638.0 140.4L637.5 139.4L637.1 138.4L636.7 137.4L636.2 136.4L635.8 135.4L635.4 134.5L634.9 133.5L634.5 132.5L634.1 131.5L633.6 130.5M642.8 140.4L642.4 139.5L642.0 138.5L641.5 137.6L641.1 136.7L640.7 135.8L640.3 134.8L639.9 133.9L639.4 133.0L639.0 132.1L638.5 131.2L638.1 130.3M647.7 140.4L647.3 139.4L646.9 138.4L646.5 137.4L646.1 136.4L645.6 135.4L645.2 134.4L644.8 133.5L644.3 132.5L643.9 131.5L643.4 130.5M652.9 140.4L652.6 139.4L652.2 138.5L651.8 137.5L651.4 136.6L651.0 135.6L650.7 134.7L650.3 133.7L649.9 132.7L649.5 131.8L649.1 130.8M658.4 140.4L658.0 139.4L657.6 138.5L657.1 137.5L656.7 136.6L656.2 135.7L655.7 134.7L655.3 133.8L654.8 132.9L654.3 131.9L653.8 131.0L653.4 130.1M664.0 140.4L663.5 139.5L663.0 138.6L662.5 137.7L662.1 136.8L661.6 135.8L661.2 134.9L660.8 134.0L660.3 133.1L659.9 132.1L659.5 131.2L659.2 130.2M668.7 140.4L668.4 139.4L668.0 138.5L667.6 137.5L667.2 136.6L666.8 135.6L666.4 134.6L666.1 133.7L665.7 132.7L665.3 131.8L664.9 130.8M674.9 140.4L674.5 139.4L674.1 138.4L673.7 137.4L673.2 136.5L672.9 135.5L672.4 134.5L672.0 133.5L671.6 132.6L671.2 131.6L670.7 130.6M611.5 39.6L612.0 40.7L612.4 41.9L612.9 43.0L613.4 44.1M624.5 39.6L625.1 40.7L625.6 41.9L626.1 43.0L626.7 44.1M636.1 39.6L636.5 40.5L637.0 41.4L637.5 42.3L638.0 43.2L638.5 44.1M647.2 39.6L647.7 40.7L648.2 41.8L648.7 43.0L649.2 44.1M659.7 39.6L660.2 40.7L660.8 41.8L661.3 43.0L661.8 44.1M672.1 39.6L672.6 40.7L673.1 41.8L673.6 43.0L674.1 44.1"/></g><ellipse cx="600" cy="90" rx="12" ry="52" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><path d="M600 84.5h-8.4v11h8.4" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/></g><circle class="cln" cx="610" cy="90" r="62" fill="none" stroke="#c3b8a3" stroke-width=".8"/><circle cx="400" cy="15" r="3.6" fill="#efeee0"/><text class="cm ch1" x="688" y="60">Hercules I</text><text class="cs" x="688" y="77">finished,</text><text class="cs" x="688" y="92">regolith clad</text></g><g id="cor-ship"><circle r="14" fill="transparent"/><path d="M7 0L-6 -5L-3 0L-6 5z" fill="#f1c485"/></g><text class="cs ckeep" x="786" y="546" text-anchor="end">Distances to scale. Stations and zones enlarged.</text><g id="reachmk" class="reachmk" opacity="0"></g>
           </svg>
 
           <!-- 05 CALLISTO AND HELL ONE -->
@@ -313,6 +271,18 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
           </svg>
         <div id="hots"></div>
       </div>
+      <section class="dep" id="dep" aria-label="Departure timeline" hidden>
+        <div class="dp-read">
+          <div class="dp-clock" id="dp-clock">T- 00:20:00</div>
+          <div class="dp-ro">Gravity <span id="dp-grav">0.0</span></div>
+          <div class="dp-ro">Phase <span id="dp-phase">Holding</span></div>
+          <div class="dp-tc">Time compressed</div>
+          <button class="dp-pp" id="dp-pp" type="button">Pause</button>
+        </div>
+        <div class="dp-strip" id="dp-strip"><div class="dp-base"></div><div class="dp-done" id="dp-done"></div><div class="dp-burn"></div><div class="dp-mk" id="dp-mk"></div><div class="dp-tip" id="dp-tip" role="tooltip" hidden></div></div>
+        <div class="dp-radio" id="dp-radio"><div class="dp-caret" id="dp-caret"></div><div class="dp-card" id="dp-card"></div></div>
+        <p class="dp-hint">Select the ship on the drawing to play the departure again.</p>
+      </section>
       <p class="rule-label chips-label" id="listlabel">Places</p>
       <ul class="items chips" id="items" aria-labelledby="listlabel"></ul>
     </figure>
@@ -593,6 +563,72 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   &.still .tk-run .tk-dup{display:none}
   &.still .tk-tape{-webkit-mask-image:none;mask-image:none}
 
+  /* ---- The corridor step: the to-scale drawing and its departure timeline. The radio rail is hidden here,
+     because the timeline carries its own exchange. ---- */
+  @media (min-width:1001px){ &[data-view="deep"][data-stop="2"]{grid-template-areas:"title title title" "left stage stage"} }
+  &[data-stop="2"] .wm-radio,&[data-stop="2"] #hots{display:none}
+  .cor .cm{font-size:15.5px;fill:var(--limb);font-weight:600}
+  .cor .cs{font-size:12.5px;fill:var(--cream)}
+  .cor .chit,#cor-ship{cursor:pointer}
+  .cor .chit:hover .cm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .cor .chit:hover .cln{stroke:var(--limb)}
+  .cor .cpen{fill:none;stroke:var(--cream);stroke-opacity:.55;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:.1 3.8}
+  .cor .chat{fill:none;stroke:var(--cream);stroke-opacity:.4;stroke-width:.8;stroke-linecap:round}
+  .dep{margin-top:22px}
+  .dp-read{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px}
+  .dp-clock{font-size:30px;color:var(--limb);font-weight:600;min-width:8.2em}
+  .dp-ro{font-size:15px}
+  .dp-ro span{color:var(--limb);font-weight:600}
+  .dp-tc{font-size:13px;margin-left:auto}
+  .dp-pp{font:inherit;font-size:15px;color:var(--limb);background:none;border:1px solid var(--rule);padding:6px 12px;min-height:44px;cursor:pointer}
+  .dp-pp:hover{border-color:var(--cream)}
+  .dp-pp:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .dp-strip{position:relative;height:84px;margin:10px 6px 0}
+  .dp-base,.dp-done{position:absolute;left:0;top:42px;height:1px;background:rgba(195,184,163,.5)}
+  .dp-base{right:0}
+  .dp-burn{position:absolute;top:41px;height:3px;background:var(--gold);left:26.667%;width:11.111%}
+  .dp-done{height:2px;top:41.5px;background:var(--limb);width:0}
+  .dp-ev{position:absolute;top:0;height:84px;width:0;padding:0;border:0;background:none;font:inherit;color:var(--cream);cursor:pointer}
+  .dp-ev i{position:absolute;left:-5px;top:37px;width:11px;height:11px;border-radius:50%;border:1.3px solid var(--limb);background:var(--void)}
+  .dp-ev.past i{background:var(--limb)}
+  .dp-ev em{position:absolute;font-style:normal;font-size:13.5px;white-space:nowrap;transform:translateX(-50%);line-height:1.2}
+  .dp-ev em::after{content:"i";display:inline-block;width:11px;height:11px;margin-left:5px;border:1px solid currentColor;border-radius:50%;font-size:9px;line-height:11px;text-align:center;font-style:italic;font-weight:400;opacity:.75;vertical-align:1px}
+  .dp-ev.up em{top:8px}
+  .dp-ev.dn em{top:58px}
+  .dp-ev.first em{transform:none;left:-5px}
+  .dp-ev.cur em{color:var(--limb);font-weight:600}
+  .dp-ev:hover em,.dp-ev:focus-visible em{color:var(--limb);text-decoration:underline;text-underline-offset:3px}
+  .dp-ev:focus-visible{outline:none}
+  .dp-ev:focus-visible i{outline:3px solid var(--gold);outline-offset:2px}
+  .dp-mk{position:absolute;top:32px;left:0;width:0;height:0;pointer-events:none}
+  .dp-mk::before{content:"";position:absolute;left:-1px;top:-2px;width:2px;height:24px;background:var(--gold)}
+  .dp-mk::after{content:"";position:absolute;left:-6px;top:-8px;border:6px solid transparent;border-top-color:var(--gold);border-bottom:0}
+  .dp-tip{position:absolute;bottom:88px;left:0;width:min(280px,92%);box-sizing:border-box;background:var(--void);border:1px solid var(--line-strong);padding:8px 12px 9px;font-size:13.5px;line-height:1.4;color:var(--cream);pointer-events:none;z-index:4}
+  .dp-tip b{color:var(--limb);font-weight:600;display:block}
+  .dp-tip[hidden]{display:none}
+  .dp-radio{position:relative;min-height:16.5em;margin-top:6px;padding-top:1px}
+  .dp-caret{position:absolute;top:0;width:1px;height:14px;background:var(--cream);opacity:.7}
+  .dp-card{position:relative;margin-top:14px;left:0;width:min(100%,470px);border-left:1px solid var(--line-strong);padding:2px 0 0 14px}
+  .dp-card p{margin:0 0 8px;font-size:15px;line-height:1.45}
+  .dp-card p.def{font-size:14px}
+  .dp-card p.def b{color:var(--limb);font-weight:600}
+  .dp-card .who{display:block;font-size:12.5px;color:var(--cream)}
+  .dp-card q{color:var(--limb);quotes:"\201C" "\201D"}
+  .dp-card .chan{font-size:12.5px;margin:0 0 6px}
+  .dp-card p.dim{opacity:.4}
+  .dp-hint{margin:10px 0 0;font-size:14px;color:var(--cream)}
+  @media (max-width:1000px){ .cor .cm{font-size:18px} .cor .cs{font-size:14px} }
+  @media (max-width:700px){
+    .cor .cm{font-size:27px}
+    .cor .cs{display:none}
+    .cor .cs.ckeep{display:inline;font-size:22px}
+    .cor .ch1{transform:translate(-44px,92px)}
+    .dp-clock{font-size:24px;min-width:0;width:100%}
+    .dp-tc{margin-left:0}
+    .dp-ev em{font-size:12.5px}
+    .dp-radio{min-height:19em}
+  }
+
   /* ---- Tablet ---- */
   @media (max-width:1000px){
     &{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "lede" "hint" "map" "places" "radio";grid-template-rows:none;padding-top:40px}
@@ -689,7 +725,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
         html: '<p>Where Titan’s nitrogen tankers deliver the air of L4. Minerva breathes nitrogen and oxygen shipped in through here.</p><p class="sci">624 Hektor is a real asteroid, the largest known Jupiter Trojan: a Trojan hero that ended up in the Greek camp.</p>',
         wiki: ['titan-technate', 'Titan Technate Collective'] },
     ]},
-    { name: 'The Corridor', field: 'Field · Minerva to Hercules · ~50,000 km', crumbs: ['Sun', 'L4', 'Corridor'], focus: pc(160, 460), items: [
+    { name: 'The Corridor', field: 'Field · The corridor · to scale', crumbs: ['Sun', 'L4', 'Corridor'], focus: pc(160, 460), items: [
       { id: 'stack', label: 'The holding stack', at: pc(250, 460), kicker: 'Minerva endcap · zero gravity', title: 'The holding stack',
         html: '<p>Ships queue off Minerva’s endcap for the locks, under strobing collar lights. On a bad day the stack backs up past the secondary collar, and a corporate hauler, dark on the public registry, can still cut straight to the front.</p>',
         facts: [['Cleared by', 'Minerva Traffic'], ['Weight', 'zero, on the docking axis']],
@@ -710,6 +746,9 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
         html: '<p>Raw carbon from the cloud platforms of Venus, sent the long way on a Hohmann transfer. The spinnery at Minerva turns it into the filament Hercules is built from.</p>',
         facts: [['From', 'the cloud platforms of Venus'], ['Route', 'a slow Hohmann transfer']],
         wiki: ['arachne-weavers', 'Arachne weavers'] },
+      { id: 'cc', label: 'Cold Comfort', at: pc(232, 306), kicker: 'Inbound from Luna City', title: 'Cold Comfort',
+        html: '<p>A settler transport, inbound from Luna City for Hercules I.</p>',
+        wiki: ['hercules', 'Hercules'] },
     ]},
     { name: 'Minerva', field: 'Field · Minerva, Axis to Rim · not to scale', crumbs: ['Sun', 'L4', 'Corridor', 'Minerva'], items: [
       { id: 'axis', g: 0, label: 'The axis · 0 gravity', at: pc(400, 64), kicker: '0 gravity', title: 'The docking axis',
@@ -869,6 +908,12 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     card.innerHTML = `<p class="kicker">${it.kicker}</p><h2>${it.title}</h2>${it.html}${facts}<div class="actions">${zoom}<a class="wiki" href="${WIKI}${it.wiki[0]}/">Encyclopedia: ${it.wiki[1]}</a></div>`;
   };
 
+  // On the corridor step the drawing itself is the pointer target: a named thing opens its card.
+  layerOf(2).addEventListener('click', (e) => {
+    const g = e.target.closest('[data-item]'); if (!g || stop !== 2) return;
+    const i = STOPS[2].items.findIndex((it) => it.id === g.dataset.item); if (i >= 0) select(i);
+  });
+
   // Between the steps of one place the drawing still dives in or pulls back, as it did live.
   function place(el, scale, origin) {
     el.style.transformOrigin = origin ? `${origin[0]}% ${origin[1]}%` : '50% 50%';
@@ -898,14 +943,14 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     if (n === from && item === undefined) return;
     stop = n; sel = 0;
     if (n === 0) {
-      root.dataset.view = 'first';
+      root.dataset.view = 'first'; root.dataset.stop = 0;
       resetMap();
       sync();
       if (lastPlace) { const a = document.querySelector(`.wm-places a[data-place="${lastPlace}"]`); if (a && document.activeElement !== a) a.focus({ preventScroll: true }); }
       return;
     }
     const entering = from === 0 || PLACE_OF[from] !== PLACE_OF[n];
-    root.dataset.view = 'deep';
+    root.dataset.view = 'deep'; root.dataset.stop = n;
     swapLayer(entering ? null : from, n);
     renderLeft(); renderItems();
     select(Math.min(item || 0, STOPS[n].items.length - 1));
@@ -1385,5 +1430,114 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   const n0 = parse();
   if (n0) { stop = -1; show(n0, +q.get('item') || 0); } else sync();
   for (let i = 0; i < (+q.get('calls') || 0); i++) call(true);
+})();
+</script>
+
+<script is:inline>
+// ---- The corridor step: one departure, Minerva to the Hercules yards, played once on a compressed clock.
+// The exchange is new writing in the book's register, adapted from the Minerva Traffic channel. The event
+// times and the definitions are flagged for the author's canon check (docs/canon-check.md).
+(() => {
+  const root = document.getElementById('wm'), dep = document.getElementById('dep');
+  if (!root || !dep) return;
+  const $ = (id) => document.getElementById('dp-' + id);
+  const ship = document.getElementById('cor-ship');
+  const DEF = {
+    'Hold': ['Hold', 'The ship waits in the holding stack off Minerva’s endcap for a departure window.'],
+    'Go': ['Go', 'Minerva Traffic clears the departure. The ship leaves the stack for its ignition marker.'],
+    'Ignition': ['Ignition', 'The insertion burn starts at the marker: 90 seconds at 1.2 gravity.'],
+    'Burn end': ['Burn end', 'Engines off. Traffic service ends and the coast begins.'],
+    'Coast': ['Coast', 'No thrust, zero gravity aboard. About 14 hours across about 50,000 km.'],
+    'WP 0': ['Waypoint 0', 'WP is short for waypoint. Waypoint 0 is the fixed point where the coast ends and the approach to Hercules II begins.'],
+    'Keep-out': ['Keep-out ring', 'The ring that marks the construction envelope around Hercules II, where cladding runs are under way.'],
+    'Dock': ['Dock', 'Arrival at the docking axis of Hercules II.'],
+  };
+  const L = 90, H0 = 180;
+  // n name, p playback second, rt mission seconds from ignition, path to the next event
+  const EV = [
+    { n: 'Hold', p: 0, rt: -1200, path: [[128, 500], [128, 500]] },
+    { n: 'Go', p: 9, rt: -720, path: [[128, 500], [124, 494], [121, 500]] },
+    { n: 'Ignition', p: 24, rt: 0, path: [[121, 500], [122, 500]] },
+    { n: 'Burn end', p: 34, rt: 90, path: [[122, 500], [360, 500]] },
+    { n: 'Coast', p: 47, rt: 21600, path: [[360, 500], [658, 500]] },
+    { n: 'WP 0', p: 64, rt: 48000, path: [[658, 500], [671, 500]] },
+    { n: 'Keep-out', p: 72, rt: 49500, path: [[671, 500], [676, 500]] },
+    { n: 'Dock', p: 80, rt: 50400, path: [[676, 500], [676, 500]] }];
+  const TR = 'Minerva Traffic', PF = 'Paid in Full';
+  const RADIO = [
+    { e: 0, t: .6, w: PF, s: 'Minerva Traffic, Paid in Full, holding in the stack. Request departure for the Hercules yards.' },
+    { e: 1, t: 9.4, w: TR, s: 'Paid in Full, cleared for departure, Hercules yards. Leave the stack by the secondary collar, burn at your marker. Read back.' },
+    { e: 1, t: 14.5, w: PF, s: 'Cleared Hercules yards. Out by the secondary collar, burn at the marker. Paid in Full.' },
+    { e: 1, t: 19.5, w: TR, s: 'Readback correct.' },
+    { e: 3, t: 34.4, w: TR, s: 'Paid in Full, burn observed. Traffic service ends. Good coast.' },
+    { e: 4, t: 47.4, w: 'Hercules II construction command', s: 'Safety call, safety call. All corridor traffic, cladding run under way. Keep clear of the envelope.' }];
+  const strip = $('strip'), pos = (p) => p / L * 100;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const calm = () => reduce.matches || root.classList.contains('still');
+  let t = 0, playing = false, last = null, shown = '', raf = 0, on = false;
+  const btns = EV.map((e, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dp-ev ' + (i % 2 ? 'dn' : 'up') + (i ? '' : ' first');
+    b.style.left = pos(e.p) + '%'; b.innerHTML = '<i></i><em>' + e.n + '</em>'; b.setAttribute('aria-label', 'Jump to ' + DEF[e.n][0] + '. ' + DEF[e.n][1]);
+    b.onclick = () => { t = e.p + .01; draw(true); };
+    const tip = () => { const T = $('tip'), d = DEF[e.n]; T.innerHTML = '<b>' + d[0] + '</b>' + d[1]; T.hidden = false; const W = strip.clientWidth; T.style.left = Math.max(-6, Math.min(W * pos(e.p) / 100 - 20, W + 6 - T.offsetWidth)) + 'px'; };
+    const untip = () => { $('tip').hidden = true; };
+    b.addEventListener('mouseenter', tip); b.addEventListener('focus', tip); b.addEventListener('mouseleave', untip); b.addEventListener('blur', untip);
+    strip.appendChild(b); return b;
+  });
+  const pad = (n) => String(Math.floor(n)).padStart(2, '0');
+  const fmt = (s) => (s < 0 ? 'T- ' : 'T+ ') + pad(Math.abs(s) / 3600) + ':' + pad(Math.abs(s) % 3600 / 60) + ':' + pad(Math.abs(s) % 60);
+  const at = (t) => { let i = EV.length - 1; while (i > 0 && EV[i].p > t) i--; return i; };
+  function along(pts, f) {
+    let tot = 0; const seg = [];
+    for (let k = 1; k < pts.length; k++) { const d = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); seg.push(d); tot += d; }
+    if (!tot) return [pts[0][0], pts[0][1], 0];
+    let r = f * tot;
+    for (let k = 0; k < seg.length; k++) {
+      if (r <= seg[k] || k === seg.length - 1) { const a = pts[k], b = pts[k + 1], u = seg[k] ? Math.min(r / seg[k], 1) : 0; return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI]; }
+      r -= seg[k];
+    }
+  }
+  const pp = $('pp');
+  const setP = () => { pp.textContent = playing ? 'Pause' : t >= L - .02 ? 'Replay' : 'Play'; };
+  function draw(jump) {
+    const i = at(t), e = EV[i], nx = EV[i + 1], span = nx ? nx.p - e.p : L - e.p, f = Math.min((t - e.p) / span, 1);
+    const rt = nx ? e.rt + (nx.rt - e.rt) * f : e.rt;
+    $('clock').textContent = fmt(Math.round(rt));
+    const ph = t < 24 ? 'Holding' : t < 34 ? 'Burning' : t < 64 ? 'Coasting' : t < 80 ? 'Approach' : 'Docked';
+    $('phase').textContent = ph; $('grav').textContent = ph === 'Burning' ? '1.2' : '0.0';
+    const [x, y, a] = along(e.path, nx ? f : 0);
+    ship.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + (i ? a.toFixed(0) : H0) + ')');
+    $('mk').style.left = pos(t) + '%'; $('done').style.width = pos(t) + '%';
+    btns.forEach((b, k) => { b.classList.toggle('past', k <= i); b.classList.toggle('cur', k === i); b.toggleAttribute('aria-current', k === i); });
+    const lines = RADIO.filter((r) => r.e === i), nd = lines.filter((r) => playing && r.t > t).length, key = i + ':' + nd;
+    if (key !== shown || jump) {
+      shown = key; const c = $('card');
+      c.innerHTML = '<p class="def"><b>' + DEF[e.n][0] + '.</b> ' + DEF[e.n][1] + '</p>' + (!lines.length ? '' : '<p class="chan">Minerva Traffic channel, 41 light-minutes from Geneva</p>' +
+        lines.map((r) => '<p' + (playing && r.t > t ? ' class="dim"' : '') + '><span class="who">' + r.w + '</span><q>' + r.s + '</q></p>').join(''));
+      const W = $('radio').clientWidth, X = strip.offsetLeft - $('radio').offsetLeft + strip.clientWidth * pos(e.p) / 100;
+      $('caret').style.left = X + 'px';
+      c.style.left = Math.max(0, Math.min(X - 14, W - c.offsetWidth)) + 'px';
+    }
+  }
+  function tick(now) {
+    raf = 0; if (!on) return;
+    if (playing && last != null) { t += (now - last) / 1000; if (t >= L) { t = L - .01; playing = false; setP(); } }
+    last = now; draw();
+    if (playing) raf = requestAnimationFrame(tick);
+  }
+  const run = () => { last = null; if (playing && !raf) raf = requestAnimationFrame(tick); };
+  const again = () => { t = 0; playing = !calm(); if (!playing) t = 47.01; setP(); draw(true); run(); };
+  pp.onclick = () => { if (!playing && t >= L - .02) { t = 0; playing = true; } else playing = !playing; setP(); draw(true); run(); };
+  ship.addEventListener('click', () => { t = 0; playing = true; setP(); draw(true); run(); });
+  addEventListener('resize', () => { if (on) draw(true); });
+  document.addEventListener('visibilitychange', () => { last = null; });
+  // The step and the motion switch are both written on the root: watch it.
+  function sync() {
+    const now = root.dataset.stop === '2';
+    if (now !== on) { on = now; dep.hidden = !on; if (on) again(); else { playing = false; setP(); } }
+    else if (on && playing && calm()) { playing = false; setP(); draw(true); }
+  }
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ['data-stop', 'class'] });
+  sync();
 })();
 </script>
