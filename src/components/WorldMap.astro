@@ -924,7 +924,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     document.querySelectorAll('.wm .layer .chit').forEach((g) => g.classList.toggle('sel', !!g.closest(`[data-layer="${stop}"]`) && g.dataset.item === it.id));
     const facts = it.facts ? `<dl class="facts">${it.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
     const zoom = it.zoom && HASH[it.zoom[0]] ? `<a class="btn" href="#${HASH[it.zoom[0]]}">${it.zoom[1]}</a>` : '';
-    card.innerHTML = `<div class="c-main"><p class="kicker">${it.kicker}</p><h2>${it.title}</h2>${it.html}</div><div class="c-side">${facts}<div class="actions">${zoom}<a class="wiki" href="${WIKI}${it.wiki[0]}/">Encyclopedia: ${it.wiki[1]}</a>${it.ext ? `<a class="wiki ext" href="${it.ext[0]}" target="_blank" rel="noopener">Wikipedia: ${it.ext[1]} ↗<small>Leaves this site, opens in a new tab</small></a>` : ''}</div></div>`;
+    card.innerHTML = `<div class="c-main"><p class="kicker">${it.kicker}</p><h2>${it.title}</h2>${it.html}</div><div class="c-side">${facts}<div class="actions">${zoom}<a class="wiki" href="${WIKI}${it.wiki[0]}/">Encyclopedia: ${it.wiki[1]}</a>${it.ext ? `<a class="wiki ext" href="${it.ext[0]}" target="_blank" rel="noopener">Wikipedia: ${it.ext[1]} ↗︎<small>Leaves this site, opens in a new tab</small></a>` : ''}</div></div>`;
   };
 
   // The drawn things and their labels are the pointer targets: a named thing opens its card. There are no
