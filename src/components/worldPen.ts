@@ -2,7 +2,7 @@
 //
 // 1. Natural scatter: the belt, the two Trojan swarms and the Patroclus cluster dots are placed from
 //    measured raindrops (src/data/natural-scatter.json) instead of a random-number formula.
-// 2. Pen pressure: the author's pen strokes in Hektor and the Patroclus pair keep every point where it
+// 2. Pen pressure: the author's pen strokes in Hektor, the Patroclus pair and Minerva's cross-section keep every point where it
 //    was drawn, and only their width and ink vary, read from a pressure field cut from the same rain
 //    (src/data/pen-pressure.json).
 import { inflateSync } from 'node:zlib';
@@ -34,9 +34,19 @@ export function clusterDots(markup: string): string {
 // ---- Pen pressure.
 type Grid = { x0: number; y0: number; step: number; cols: number; rows: number; data: string };
 const fields = new Map<string, (x: number, y: number) => number>();
-function field(key: 'hektor' | 'patroclus') {
+type Key = 'hektor' | 'patroclus' | 'minerva';
+// Minerva's cross-section (layer 3) has no field of its own: its strokes read the Patroclus field, with the
+// drawing's extent (x 35 to 465, y 70 to 500) laid over the whole grid.
+function field(key: Key): (x: number, y: number) => number {
   let f = fields.get(key);
   if (f) return f;
+  if (key === 'minerva') {
+    const g = pressureData.patroclus as Grid, src = field('patroclus');
+    const sx = ((g.cols - 1) * g.step) / 430, sy = ((g.rows - 1) * g.step) / 430;
+    f = (x, y) => src(g.x0 + (x - 35) * sx, g.y0 + (y - 70) * sy);
+    fields.set(key, f);
+    return f;
+  }
   const g = pressureData[key] as Grid, raw = inflateSync(Buffer.from(g.data, 'base64'));
   const v = (c: number, r: number) => raw[r * g.cols + c] / 255;
   f = (x, y) => {
@@ -59,7 +69,8 @@ function outline(pts: number[][], width: number, p: (x: number, y: number) => nu
   for (let i = 1; i < n; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
   const total = len[n - 1] || 1;
   let mean = 0;
-  const L: string[] = [], Rr: string[] = [], h: number[] = [];
+  const L: number[][] = [], Rr: number[][] = [], h: number[] = [];
+  const q = (v: number) => Math.round(v * 10);
   for (let i = 0; i < n; i++) {
     const a = pts[Math.max(i - 1, 0)], b = pts[Math.min(i + 1, n - 1)];
     const d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
@@ -67,11 +78,22 @@ function outline(pts: number[][], width: number, p: (x: number, y: number) => nu
     mean += pr / n;
     const hw = (width * (0.55 + 0.8 * pr) * taper(len[i] / total)) / 2;
     h.push(hw);
-    L.push(`${n1(pts[i][0] + nx * hw)} ${n1(pts[i][1] + ny * hw)}`);
-    Rr.push(`${n1(pts[i][0] - nx * hw)} ${n1(pts[i][1] - ny * hw)}`);
+    L.push([q(pts[i][0] + nx * hw), q(pts[i][1] + ny * hw)]);
+    Rr.push([q(pts[i][0] - nx * hw), q(pts[i][1] - ny * hw)]);
   }
-  const cap = (r: number) => { const s = n2(Math.max(r, 0.05)); return `A${s} ${s} 0 0 0 `; };
-  return [`M${L.join('L')}${cap(h[n - 1])}${Rr[n - 1]}${n > 1 ? 'L' + Rr.slice(0, -1).reverse().join('L') : ''}${cap(h[0])}${L[0]}Z`, mean];
+  // Written as steps from one rounded point to the next (tenths of a unit), which halves the path data
+  // and cannot drift, because each step is the difference of two rounded positions.
+  const t = (v: number) => { const s = String(v / 10).replace(/^(-?)0\./, '$1.'); return s; };
+  const pair = (dx: number, dy: number) => t(dx) + (dy < 0 ? '' : ' ') + t(dy);
+  let cur = L[0], out = `M${t(cur[0])} ${t(cur[1])}`, run = '';
+  const step = (to: number[]) => { run += (run && to[0] - cur[0] >= 0 ? ' ' : '') + pair(to[0] - cur[0], to[1] - cur[1]); cur = to; };
+  const flush = () => { if (run) out += 'l' + run; run = ''; };
+  const cap = (r: number, to: number[]) => { flush(); const s = n2(Math.max(r, 0.05)); out += `a${s} ${s} 0 0 0 ${pair(to[0] - cur[0], to[1] - cur[1])}`; cur = to; };
+  for (let i = 1; i < n; i++) step(L[i]);
+  cap(h[n - 1], Rr[n - 1]);
+  for (let i = n - 2; i >= 0; i--) step(Rr[i]);
+  cap(h[0], L[0]);
+  return [out + 'z', mean];
 }
 
 // The points of one subpath. Straight runs keep the author's points as they are; a curved tail (Q) is
@@ -90,7 +112,7 @@ function points(sub: string): number[][] {
 }
 
 // Rewrites the pen-stroke paths in a piece of drawing markup. Everything else passes through untouched.
-export function penPressure(markup: string, key: 'hektor' | 'patroclus'): string {
+export function penPressure(markup: string, key: Key): string {
   const p = field(key);
   return markup.replace(/<path class="(chat|cdash|cthick|cdot)" d="([^"]+)"\/>/g, (_m, cls: string, d: string) => {
     const subs = d.split('M').filter(Boolean);
