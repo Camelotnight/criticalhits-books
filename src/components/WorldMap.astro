@@ -46,12 +46,19 @@ function system(v: V, g: string) {
       line(ux1, ny + 4, ux2, ny + 4, 'stroke="#F1C485" stroke-width="1" class="ul"') + '</a>';
   };
   return `<g aria-hidden="true">${SCATTER}` +
-    // Mercury, Venus and Mars: ghosted orbits on the map's scale (Jupiter's 5.2 AU is 220 units), unnamed
-    [16.4, 30.6, 64.5].map((r) => `<circle cx="300" cy="260" r="${r}" fill="none" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".18"/>`).join('') +
-    `<circle cx="300" cy="260" r="44" fill="none" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".4"/>` +
+    // Mercury, Venus and Mars: ghosted orbits on the map's scale (Jupiter's 5.2 AU is 220 units)
+    ([['Mercury', 16.4, 15, 'start'], ['Venus', 30.6, 172, 'end'], ['Mars', 64.5, -105, 'start']] as [string, number, number, string][]).map(([name, r, deg, anchor]) => {
+      const [x, y] = at(deg, r), dx = anchor === 'end' ? -6.5 : 6.5;
+      return `<circle cx="300" cy="260" r="${r}" fill="none" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".18"/>` +
+        `<circle cx="${f1(x)}" cy="${f1(y)}" r="2.4" fill="#171D29" stroke="#C3B8A3" stroke-opacity=".5"/>${t(x + dx, y + 4, v.small, '#C3B8A3', anchor, name, ' opacity=".55"')}`;
+    }).join('') +
+    // Earth's orbit, on the same scale as everything else here: 1 AU is 220 / 5.2 = 42.3 units
+    `<circle cx="300" cy="260" r="42.3" fill="none" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".4"/>` +
     // Earth and Ceres: muted, named, never links
-    `<circle cx="332.7" cy="230.6" r="3.6" fill="#171D29" stroke="#C3B8A3" stroke-opacity=".75"/>${t(340.7, 224.6, v.small, '#C3B8A3', 'start', 'Earth', ' opacity=".85"')}` +
-    `<circle cx="189.7" cy="215.4" r="2.8" fill="#171D29" stroke="#C3B8A3" stroke-opacity=".55"/>${t(183.7, 207.4, v.small, '#C3B8A3', 'end', 'Ceres', ' opacity=".6"')}` +
+    line(300, 260, 331.5, 231.7, 'stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".6"') +
+    `<circle cx="331.5" cy="231.7" r="3.6" fill="#171D29" stroke="#C3B8A3" stroke-opacity=".75"/>${t(339.5, 225.7, v.small, '#C3B8A3', 'start', 'Earth', ' opacity=".85"')}` +
+    `<text font-size="${v.small}" fill="#C3B8A3" text-anchor="middle" transform="translate(315.2,241.0) rotate(-41.9)">1 AU</text>` +
+    `<circle cx="191.4" cy="216.1" r="2.8" fill="#171D29" stroke="#C3B8A3" stroke-opacity=".55"/>${t(185.4, 208.1, v.small, '#C3B8A3', 'end', 'Ceres', ' opacity=".6"')}` +
     `<circle cx="300" cy="260" r="${R}" fill="none" stroke="#EFEEE0" stroke-width="2.4"/>` +
     line(300, 260, Jx, Jy, solid) + line(300, 260, L4x, L4y, solid) + line(Jx, Jy, L4x, L4y, solid) +
     line(300, 260, L5x, L5y, dash) + line(Jx, Jy, L5x, L5y, dash) +
