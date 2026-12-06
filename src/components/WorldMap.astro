@@ -35,7 +35,7 @@ function system(v: V, g: string) {
   const t = (x: number, y: number, size: number, fill: string, anchor: string, text: string, extra = '') =>
     `<text x="${f1(x)}" y="${f1(y)}" font-size="${size}" fill="${fill}" text-anchor="${anchor}"${extra}>${text}</text>`;
   const line = (x1: number, y1: number, x2: number, y2: number, extra: string) => `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" ${extra}/>`;
-  const solid = 'stroke="#C3B8A3" stroke-opacity=".75"', dash = 'stroke="#C3B8A3" stroke-opacity=".4" stroke-dasharray="3 4"';
+  const solid = 'stroke="#C3B8A3" stroke-width="1.3" stroke-opacity=".75"', dash = 'stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".5" stroke-dasharray="3 4"';
   const uw = (txt: string, size: number) => txt.length * size * 0.5; // rough width of a Literata label
   const mark = (place: string, label: string, aria: string, L: string, x: number, y: number, p: V['l4']) => {
     const [lx, ly, la, nx, ny, na] = p;
@@ -44,26 +44,25 @@ function system(v: V, g: string) {
     const fy = Math.min(ly - v.L, ny - v.label, y - 12) - 6, fy2 = Math.max(ny + 8, y + 12, ly + 4) + 6;
     return `<a href="#${place}" class="mk" data-place="${place}" aria-label="${aria}">` +
       `<rect class="fr" x="${f1(fx)}" y="${f1(fy)}" width="${f1(fx2 - fx)}" height="${f1(fy2 - fy)}"/>` +
-      `<circle class="pulse" cx="${f1(x)}" cy="${f1(y)}" r="5.5"/><circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="#F1C485"/>` +
+      `<circle cx="${f1(x)}" cy="${f1(y)}" r="5.5" fill="#F1C485"/>` +
       t(lx, ly, v.L, '#F1C485', la, L) + t(nx, ny, v.label, '#EFEEE0', na, label, ' class="lab"') +
       line(ux1, ny + 4, ux2, ny + 4, 'stroke="#F1C485" stroke-width="1" class="ul"') + '</a>';
   };
-  return `<defs><radialGradient id="${g}"><stop offset="0" stop-color="#EFEEE0" stop-opacity=".55"/><stop offset=".35" stop-color="#F1C485" stop-opacity=".18"/><stop offset="1" stop-color="#F1C485" stop-opacity="0"/></radialGradient></defs>` +
-    `<g aria-hidden="true">${SCATTER}` +
-    `<circle cx="300" cy="260" r="44" fill="none" stroke="#C3B8A3" stroke-opacity=".32"/>` +
+  return `<g aria-hidden="true">${SCATTER}` +
+    `<circle cx="300" cy="260" r="44" fill="none" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".4"/>` +
     // Earth and Ceres: muted, named, never links
     `<circle cx="332.7" cy="230.6" r="3.6" fill="#171D29" stroke="#C3B8A3" stroke-opacity=".75"/>${t(340.7, 224.6, v.small, '#C3B8A3', 'start', 'Earth', ' opacity=".85"')}` +
     `<circle cx="189.7" cy="215.4" r="2.8" fill="#171D29" stroke="#C3B8A3" stroke-opacity=".55"/>${t(183.7, 207.4, v.small, '#C3B8A3', 'end', 'Ceres', ' opacity=".6"')}` +
-    `<circle cx="300" cy="260" r="${R}" fill="none" stroke="#EFEEE0" stroke-width="1.6"/>` +
+    `<circle cx="300" cy="260" r="${R}" fill="none" stroke="#EFEEE0" stroke-width="2.4"/>` +
     line(300, 260, Jx, Jy, solid) + line(300, 260, L4x, L4y, solid) + line(Jx, Jy, L4x, L4y, solid) +
     line(300, 260, L5x, L5y, dash) + line(Jx, Jy, L5x, L5y, dash) +
-    `<path d="M274.0,275.0 A30,30 0 0 0 300.0,290.0" fill="none" stroke="#C3B8A3" stroke-opacity=".7"/><path d="M300.0,290.0 A30,30 0 0 0 326.0,275.0" fill="none" stroke="#C3B8A3" stroke-opacity=".7"/>` +
+    `<path d="M274.0,275.0 A30,30 0 0 0 300.0,290.0" fill="none" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".7"/><path d="M300.0,290.0 A30,30 0 0 0 326.0,275.0" fill="none" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".7"/>` +
     t(277, 304.8, v.small, '#C3B8A3', 'middle', '60°') + t(323, 304.8, v.small, '#C3B8A3', 'middle', '60°') +
     `<text font-size="${v.small}" fill="#C3B8A3" text-anchor="middle" transform="translate(402.3,308.0) rotate(30)">5.2 AU</text>` +
     `<text font-size="${v.small}" fill="#C3B8A3" text-anchor="middle" transform="translate(401.3,440.0) rotate(-30)">5.2 AU</text>` +
     `<text font-size="${v.small}" fill="#C3B8A3" text-anchor="middle" transform="translate(306,390.0) rotate(90)">5.2 AU</text>` +
-    `<circle cx="300" cy="260" r="34" fill="url(#${g})"/><circle cx="300" cy="260" r="7" fill="#EFEEE0"/>${t(288, 248, v.label, '#EFEEE0', 'end', 'Sun')}` +
-    `<circle cx="${Jx}" cy="${Jy}" r="8.5" fill="#7D614E" stroke="#EFEEE0" stroke-width="1"/>${t(Jx - 14, Jy + 22, v.label, '#EFEEE0', 'end', 'Jupiter')}</g>` +
+    `<circle cx="300" cy="260" r="7" fill="#EFEEE0"/>${t(288, 248, v.label, '#EFEEE0', 'end', 'Sun')}` +
+    `${jup(Jx, Jy, 11)}${t(Jx - 16, Jy + 25, v.label, '#EFEEE0', 'end', 'Jupiter')}</g>` +
     mark('minerva', 'Minerva Station', 'Minerva Station, at L4', 'L4', L4x, L4y, v.l4) +
     mark('patroclus', 'Patroclus', 'Patroclus, at L5', 'L5', L5x, L5y, v.l5);
 }
@@ -73,22 +72,22 @@ const MOONS: [string, string][] = [['Io', '421,700 km'], ['Europa', '671,000 km'
 function moonsDesk() {
   const xs = [186.1, 246.5, 343.3];
   const t = (x: number, y: number, s: number, f: string, a: string, txt: string, extra = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="${a}"${extra}>${txt}</text>`;
-  return `<g aria-hidden="true"><line x1="${Jx}" y1="${Jy + 9}" x2="30" y2="548" stroke="#C3B8A3" stroke-opacity=".3"/><line x1="${Jx}" y1="${Jy + 9}" x2="570" y2="548" stroke="#C3B8A3" stroke-opacity=".3"/>` +
-    `<rect x="30" y="548" width="540" height="104" fill="#171D29" stroke="#C3B8A3" stroke-opacity=".3"/>` +
-    `<circle cx="64" cy="598" r="18" fill="#7D614E" stroke="#EFEEE0" stroke-width="1"/><line x1="84" y1="598" x2="550" y2="598" stroke="#C3B8A3" stroke-opacity=".35"/>` +
+  return `<g aria-hidden="true"><line x1="${Jx}" y1="${Jy + 9}" x2="30" y2="548" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".4"/><line x1="${Jx}" y1="${Jy + 9}" x2="570" y2="548" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".4"/>` +
+    `<rect x="30" y="548" width="540" height="104" fill="#171D29" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".4"/>` +
+    `${jup(64, 598, 18)}<line x1="84" y1="598" x2="550" y2="598" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".4"/>` +
     MOONS.map(([n, km], i) => `<circle cx="${xs[i]}" cy="598" r="3" fill="#C3B8A3"/>` + t(i === 0 ? xs[i] + 12 : i === 1 ? xs[i] - 12 : xs[i], 584, 11.5, '#C3B8A3', ['end', 'start', 'middle'][i], km) + t(xs[i], 624, 14, '#EFEEE0', 'middle', n)).join('') + '</g>' +
     `<a href="#callisto" class="mk" data-place="callisto" aria-label="Callisto, with Skuld City and Hell One"><rect class="fr" x="494" y="568" width="80" height="80"/>` +
-    `<circle class="pulse" cx="540" cy="598" r="7.5"/><circle cx="540" cy="598" r="7.5" fill="none" stroke="#EFEEE0" stroke-width="1.3"/><circle cx="540" cy="598" r="3.4" fill="#EFEEE0"/>` +
+    `<circle cx="540" cy="598" r="7.5" fill="none" stroke="#EFEEE0" stroke-width="1.3"/><circle cx="540" cy="598" r="3.4" fill="#EFEEE0"/>` +
     t(562, 581, 11.5, '#C3B8A3', 'end', '1,882,700 km') + t(562, 624, 14, '#EFEEE0', 'end', 'Callisto', ' class="lab"') +
     `<line x1="502.6" y1="628" x2="562" y2="628" stroke="#F1C485" stroke-width="1" class="ul"/>` + t(562, 641, 11.5, '#C3B8A3', 'end', 'Skuld City, Hell One') + '</a>';
 }
 function moonsPhone() {
   const xs = [96.3, 135.5, 198.3];
   const t = (x: number, y: number, s: number, f: string, a: string, txt: string, extra = '') => `<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="${a}"${extra}>${txt}</text>`;
-  return `<g aria-hidden="true"><circle cx="12" cy="46" r="11" fill="#7D614E" stroke="#EFEEE0" stroke-width="1"/><line x1="24" y1="46" x2="336" y2="46" stroke="#C3B8A3" stroke-opacity=".35"/>` +
+  return `<g aria-hidden="true">${jup(12, 46, 11)}<line x1="24" y1="46" x2="336" y2="46" stroke="#C3B8A3" stroke-width=".8" stroke-opacity=".4"/>` +
     MOONS.map(([n, km], i) => { const up = i === 1; return `<circle cx="${xs[i]}" cy="46" r="3" fill="#C3B8A3"/>` + t(xs[i], up ? 22 : 68, 13, '#EFEEE0', 'middle', n) + t(xs[i], up ? 36 : 84, 11, '#C3B8A3', 'middle', km); }).join('') + '</g>' +
     `<a href="#callisto" class="mk" data-place="callisto" aria-label="Callisto, with Skuld City and Hell One"><rect class="fr" x="284" y="8" width="64" height="82"/>` +
-    `<circle class="pulse" cx="326" cy="46" r="7"/><circle cx="326" cy="46" r="7" fill="none" stroke="#EFEEE0" stroke-width="1.3"/><circle cx="326" cy="46" r="3.2" fill="#EFEEE0"/>` +
+    `<circle cx="326" cy="46" r="7" fill="none" stroke="#EFEEE0" stroke-width="1.3"/><circle cx="326" cy="46" r="3.2" fill="#EFEEE0"/>` +
     t(346, 22, 11, '#C3B8A3', 'end', '1,882,700 km') + t(346, 68, 13, '#EFEEE0', 'end', 'Callisto', ' class="lab"') +
     `<line x1="290.9" y1="72" x2="346" y2="72" stroke="#F1C485" stroke-width="1" class="ul"/>` + t(346, 84, 11, '#C3B8A3', 'end', 'Skuld City, Hell One') + '</a>';
 }
@@ -106,6 +105,7 @@ const LOCATOR = `<g aria-hidden="true"><circle cx="300" cy="260" r="${R}" fill="
   `<text x="${f1(L4x + 8)}" y="328" font-size="36" fill="#C3B8A3" text-anchor="middle" class="loc-l4">L4</text><text x="${f1(L5x - 8)}" y="328" font-size="36" fill="#C3B8A3" text-anchor="middle" class="loc-l5">L5</text>` +
   `<g id="locring"><circle r="30" fill="none" stroke="#F1C485" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle r="13" fill="#F1C485"/></g></g>`;
 
+const jup = (cx: number, cy: number, r: number) => `<use href="#wm-jup" x="${cx - r}" y="${cy - r}" width="${2 * r}" height="${2 * r}"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#EFEEE0" stroke-width="1.3"/>`;
 const PLACES = [
   ['minerva', 'Minerva Station', 'and the Hercules yards, at L4'],
   ['callisto', 'Callisto', 'with Skuld City and Hell One'],
@@ -114,11 +114,15 @@ const PLACES = [
 const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orbit, as far from Jupiter as Jupiter sits from the Sun.';
 ---
 <div class="wm" id="wm" data-view="first">
+  <!-- Jupiter as the site's own mark draws it: flat bands and the red spot, used wherever Jupiter appears -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="wm-jupc"><circle cx="16" cy="16" r="12"/></clipPath>
+    <symbol id="wm-jup" viewBox="4 4 24 24"><g clip-path="url(#wm-jupc)"><rect width="32" height="32" fill="#e8c79a"/><rect y="7" width="32" height="3" fill="#b9733f"/><rect y="13" width="32" height="2" fill="#f3e2c4"/><rect y="17" width="32" height="3.5" fill="#a8622f"/><rect y="23" width="32" height="2" fill="#c98a55"/><ellipse cx="20.5" cy="21.5" rx="3" ry="1.8" fill="#c0412b"/></g></symbol></defs></svg>
   <h1 class="wm-title">The World</h1>
 
   <!-- First view -->
-  <p class="wm-lede wm-f">{SENTENCE}</p>
-  <p class="wm-hint wm-f">Pick a place to fly in.</p>
+  <div class="stage-head home-head wm-f"><h2>Solar system</h2><p class="field">Sun to Jupiter · not to scale</p></div>
+  <p class="wm-lede wm-f"><b>Solar system</b>{SENTENCE}</p>
+  <p class="wm-hint wm-f">Places</p>
   <ul class="wm-places wm-f" aria-label="Places">
     {PLACES.map(([id, name, sub]) => <li data-place={id}><a href={`#${id}`} data-place={id}><span class="nm">{name}</span> <span class="sub">{sub}</span> <span class="go" aria-hidden="true">Fly in <span class="ar">→</span></span></a></li>)}
   </ul>
@@ -130,14 +134,32 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   </figure>
 
   <!-- Deep view: the locator, the place and its steps down the left -->
-  <aside class="wm-left wm-d" aria-label="Where you are">
-    <a href="./" class="loc-link" data-home aria-label="Back to the solar system"><svg class="loc" viewBox="20 0 560 560" aria-hidden="true" set:html={LOCATOR} /></a>
-    <a href="./" class="home" data-home>Solar system</a>
-    <h2 class="place" id="placename" tabindex="-1"></h2>
-    <p class="sub" id="placesub"></p>
-    <ol class="ladder" id="ladder" aria-label="Scale"></ol>
-    <nav class="others" id="others" aria-label="Other places"></nav>
-    <p class="keys">Keys: <kbd>+</kbd> and <kbd>−</kbd> change scale.</p>
+  <aside class="wm-left" aria-label="Views">
+    <div class="rail">
+      <p class="rail-lab">System locator</p>
+      <a href="./" class="loc-link" data-home aria-label="Back to the solar system"><svg class="loc" id="loc" viewBox="0 0 200 190" aria-hidden="true">
+        <path id="lc-arc" fill="none" stroke="#efeee0" stroke-width="1.3"/>
+        <path id="lc-tri" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/>
+        <circle id="lc-sun" r="6" fill="#efeee0"/><g id="lc-jup"><use href="#wm-jup" x="-6" y="-6" width="12" height="12"/><circle r="6" fill="none" stroke="#efeee0" stroke-width="1.3"/></g>
+        <circle class="ld" id="lc-minerva" r="4.2"/><circle class="ld" id="lc-callisto" r="3"/><circle class="ld" id="lc-patroclus" r="4.2"/>
+        <g id="lc-lab"><text id="lt-sun">Sun</text><text id="lt-au" class="lq">5.2 AU</text>
+          <text id="lt-minerva"><tspan>L4</tspan><tspan dy="14">Minerva</tspan></text><text id="lt-jup"><tspan>Jupiter</tspan><tspan dy="15" id="lt-callisto">Callisto</tspan></text><text id="lt-patroclus"><tspan>L5</tspan><tspan dy="14">Patroclus</tspan></text></g>
+      </svg></a>
+      <h2 class="sr-only" id="placename" tabindex="-1"></h2>
+      <p class="rail-lab">Views</p>
+      <ul class="navl" id="navl">
+        <li><a href="./" data-home data-nav="0"><span>Solar system</span><span class="nsub">5.2 AU</span></a></li>
+        <li><a href="#minerva" data-nav="minerva"><span>Minerva Station</span><span class="nsub">L4</span></a>
+          <ul class="scl" aria-label="Minerva scales">
+            <li><a href="#minerva" data-step="1">L4 Trojans</a></li>
+            <li><a href="#minerva/corridor" data-step="2">~50,000 km</a></li>
+            <li><a href="#minerva/tiers" data-step="3">Axis to rim</a></li>
+          </ul></li>
+        <li><a href="#callisto" data-nav="callisto"><span>Callisto</span><span class="nsub">Jupiter</span></a></li>
+        <li><a href="#patroclus" data-nav="patroclus"><span>Patroclus</span><span class="nsub">L5</span></a></li>
+      </ul>
+      <p class="keys">Keys: <kbd>+</kbd> and <kbd>−</kbd> change scale.</p>
+    </div>
   </aside>
 
   <div class="wm-stage wm-d" id="stage">
@@ -155,36 +177,18 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
       <p class="sr-only" id="wgsay" aria-live="polite"></p>
     </section>
 
+    <div class="stage-head"><h2 id="stagetitle"></h2><p class="field" id="field"></p></div>
     <figure class="drawing" id="drawing">
       <div class="canvas" id="canvas">
-        <div class="hud" aria-hidden="true"><span class="field" id="field"></span></div>
           <!-- 02 LEADING TROJANS -->
           <svg class="layer" data-layer="1" viewBox="0 0 800 560" aria-hidden="true">
-            <!-- Minerva, Hercules I and Hercules II: an equal-sided triangle, ~50,000 km a side (the author, 2026-11-20) -->
-            <g class="corr"><path d="M240 370 L352 178"/><path d="M246 380 L424 380"/><path d="M372 178 L484 360"/></g>
-            <text class="lbl-c" transform="translate(282 268) rotate(-60)" text-anchor="middle">~50,000 KM</text>
-            <text class="lbl-c" x="335" y="398" text-anchor="middle">CORRIDOR · ~50,000 KM</text>
-            <text class="lbl-c" transform="translate(442 262) rotate(59)" text-anchor="middle">~50,000 KM</text>
-            <g transform="translate(230 380)"><rect x="-12" y="-4" width="24" height="8" rx="2" fill="#f1c485"/><ellipse cx="12" cy="0" rx="1.6" ry="4" fill="#f5d3a3"/></g>
-            <text x="230" y="406" text-anchor="middle" class="lbl-a">MINERVA</text>
-            <g transform="translate(362 155)"><rect x="-62" y="-19" width="124" height="38" rx="4" class="clad"/><ellipse cx="-62" cy="0" rx="5" ry="19" fill="#8a7864"/></g>
-            <text x="362" y="124" text-anchor="middle" class="lbl">HERCULES I</text>
-            <g transform="translate(490 380)"><rect x="-62" y="-19" width="124" height="38" rx="4" class="lattice" stroke-dasharray="3 3"/></g>
-            <text x="490" y="420" text-anchor="middle" class="lbl">HERCULES II</text>
-            <text x="490" y="436" text-anchor="middle" class="lbl-s">UNDER CONSTRUCTION</text>
-            <g fill="#a59b88" transform="translate(-70 46)"><rect x="178" y="420" width="10" height="7"/><rect x="192" y="416" width="7" height="11"/><rect x="183" y="430" width="14" height="5"/></g>
-            <text x="120" y="502" text-anchor="middle" class="lbl">ACHILLES</text>
-            <g fill="#a59b88" transform="translate(40 -4)"><ellipse cx="630" cy="440" rx="20" ry="13"/><ellipse cx="652" cy="436" rx="15" ry="11"/></g>
-            <text x="682" y="466" text-anchor="middle" class="lbl">HEKTOR</text>
-            <g stroke="#a59b88" fill="none" stroke-width="1.2"><path d="M700 92h80M772 86l8 6-8 6"/><path d="M700 520l70 0M762 514l8 6-8 6"/></g>
-            <text x="780" y="80" text-anchor="end" class="lbl-s">JUPITER · 5.2 AU</text>
-            <text x="780" y="508" text-anchor="end" class="lbl-s">SUN · INNER SYSTEM</text>
+            <!-- L4, the leading Trojans. Flat line work in the corridor step's language (see README). The dotted bands and hatching in the hulls are the author's pen strokes. -->
+            <path d="M230 392L360 167L490 392" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><path d="M248 392H444" stroke="#efeee0" stroke-width="2.4"/><text class="cs" x="296" y="280" text-anchor="middle" transform="rotate(-60 296 286)">about 50,000 km</text><text class="cs" x="424" y="280" text-anchor="middle" transform="rotate(60 424 286)">about 50,000 km</text><text class="cs" x="338" y="382" text-anchor="middle">The corridor, about 50,000 km</text><g class="chit" data-item="minerva"><rect x="150" y="372" width="150" height="62" fill="transparent"/><rect x="201" y="383" width="42" height="18" fill="#171d29"/><path class="cln" d="M204 383H240M204 401H240M240 383a3 9 0 0 1 0 18" fill="none" stroke="#efeee0" stroke-width="2.4"/><clipPath id="l1m"><rect x="204" y="384" width="36" height="16"/></clipPath><g clip-path="url(#l1m)"><path class="cpen" d="M212.0 392.0L213.0 391.9L214.0 391.8L215.0 391.7L216.0 391.8L217.0 391.8L218.0 391.9L219.0 391.9L220.0 392.1L221.0 392.2L222.0 392.2L223.0 392.2L224.0 392.2L225.0 392.1L226.0 392.1L227.0 392.0L228.0 391.9L229.0 391.8L230.0 391.8L231.0 391.7L232.0 391.7L233.0 391.6L234.0 391.7L235.0 391.8L236.0 391.9L237.0 392.0M216.6 385.2L217.1 385.3L217.7 385.6L218.2 386.2L218.7 387.0L219.1 387.9L219.4 389.0L219.6 390.1L219.7 391.4L219.7 392.6L219.7 393.9L219.5 395.1L219.1 396.1L218.7 397.1L218.2 397.8L217.7 398.4L217.2 398.7L216.6 398.8M229.2 385.2L229.8 385.2L230.4 385.6L230.8 386.2L231.1 387.0L231.4 388.0L231.6 389.0L231.7 390.2L231.7 391.4L231.8 392.6L231.8 393.8L231.7 395.0L231.5 396.1L231.2 397.0L230.8 397.8L230.3 398.4L229.8 398.7L229.2 398.8"/><path class="chat" d="M208.0 399.4L207.4 398.1L206.8 396.7M212.6 399.4L212.1 398.5L211.7 397.5L211.2 396.5M216.4 399.4L215.7 398.4L215.1 397.3L214.5 396.3M220.1 399.4L219.7 398.5L219.2 397.5L218.8 396.6M225.3 399.4L225.0 398.2L224.7 397.1M230.2 399.4L229.7 398.1L229.2 396.8M235.2 399.4L234.8 398.5L234.4 397.6L233.9 396.6M212.5 384.6L213.1 385.2L213.8 385.8M222.0 384.6L222.5 385.2L223.0 385.8M232.5 384.6L232.4 385.2L232.3 385.8"/></g><ellipse class="cln" cx="204" cy="392" rx="3" ry="9" fill="#171d29" stroke="#efeee0" stroke-width="2.4"/><path d="M204 389h-4.5v6h4.5" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><text class="cm" x="224" y="426" text-anchor="middle">Minerva Station</text></g><g class="chit" data-item="hercules"><rect x="306" y="138" width="280" height="58" fill="transparent"/><rect x="310.5" y="145" width="99" height="44" fill="#171d29"/><path class="cln" d="M316 145H404M316 189H404M404 145a5.5 22 0 0 1 0 44" fill="none" stroke="#efeee0" stroke-width="1.3"/><path d="M342.4 154.9h14.08M364.4 162.6h22M338 176.9h17.6" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".7"/><clipPath id="l1a"><rect x="316" y="146" width="88" height="42"/></clipPath><g clip-path="url(#l1a)"><path class="cpen" d="M326.5 167.0L327.5 167.0L328.5 167.0L329.5 166.9L330.5 166.9L331.5 166.9L332.5 166.9L333.5 166.9L334.6 166.9L335.6 166.8L336.6 166.8L337.6 166.8L338.6 166.8L339.6 166.8L340.6 166.7L341.6 166.7L342.6 166.7L343.6 166.7L344.6 166.7L345.6 166.6L346.6 166.6L347.6 166.6L348.6 166.6L349.7 166.6L350.7 166.6L351.7 166.5L352.7 166.5L353.7 166.5L354.7 166.5L355.7 166.5L356.7 166.4L357.7 166.4L358.7 166.4L359.7 166.4L360.7 166.3L361.7 166.3L362.7 166.3L363.8 166.4L364.8 166.4L365.8 166.4L366.8 166.6L367.8 166.7L368.8 166.8L369.8 166.8L370.8 166.9L371.8 166.9L372.8 166.9L373.8 166.9L374.8 166.9L375.8 166.9L376.8 166.9L377.8 166.9L378.9 166.9L379.9 167.1L380.9 167.1L381.9 167.1L382.9 167.2L383.9 167.3L384.9 167.4L385.9 167.4L386.9 167.4L387.9 167.4L388.9 167.5L389.9 167.5L390.9 167.4L391.9 167.4L392.9 167.4L394.0 167.4L395.0 167.3L396.0 167.3L397.0 167.3L398.0 167.2L399.0 167.1L400.0 167.0L401.0 167.0M326.5 155.6L327.5 155.6L328.5 155.6L329.5 155.7L330.5 155.7L331.5 155.7L332.5 155.8L333.5 155.7L334.6 155.7L335.6 155.7L336.6 155.7L337.6 155.6L338.6 155.6L339.6 155.5L340.6 155.4L341.6 155.3L342.6 155.2L343.6 155.1L344.6 155.1L345.6 155.0L346.6 155.0L347.6 155.0L348.6 155.0L349.7 155.0L350.7 155.1L351.7 155.1L352.7 155.1L353.7 155.1L354.7 155.0L355.7 155.0L356.7 154.9L357.7 154.9L358.7 154.8L359.7 154.7L360.7 154.5L361.7 154.5L362.7 154.4L363.8 154.2L364.8 154.1L365.8 154.0L366.8 153.9L367.8 154.0L368.8 154.0L369.8 154.1L370.8 154.2L371.8 154.2L372.8 154.4L373.8 154.6L374.8 154.7L375.8 154.9L376.8 155.0L377.8 155.2L378.9 155.3L379.9 155.3L380.9 155.3L381.9 155.3L382.9 155.4L383.9 155.4L384.9 155.4L385.9 155.4L386.9 155.4L387.9 155.4L388.9 155.4L389.9 155.4L390.9 155.5L391.9 155.5L392.9 155.5L394.0 155.4L395.0 155.4L396.0 155.4L397.0 155.5L398.0 155.5L399.0 155.5L400.0 155.5L401.0 155.6M326.5 178.4L327.5 178.6L328.5 178.7L329.5 178.8L330.5 178.9L331.5 179.1L332.5 179.1L333.5 179.1L334.6 179.2L335.6 179.4L336.6 179.5L337.6 179.6L338.6 179.6L339.6 179.6L340.6 179.6L341.6 179.7L342.6 179.8L343.6 179.8L344.6 179.9L345.6 180.0L346.6 180.0L347.6 180.0L348.6 179.8L349.7 179.7L350.7 179.6L351.7 179.4L352.7 179.2L353.7 179.1L354.7 179.1L355.7 179.1L356.7 179.1L357.7 179.1L358.7 179.1L359.7 179.2L360.7 179.3L361.7 179.3L362.7 179.3L363.8 179.3L364.8 179.3L365.8 179.2L366.8 179.1L367.8 178.9L368.8 178.7L369.8 178.6L370.8 178.4L371.8 178.3L372.8 178.3L373.8 178.3L374.8 178.4L375.8 178.4L376.8 178.5L377.8 178.6L378.9 178.6L379.9 178.7L380.9 178.8L381.9 178.8L382.9 178.9L383.9 178.9L384.9 178.9L385.9 178.8L386.9 178.7L387.9 178.6L388.9 178.5L389.9 178.4L390.9 178.2L391.9 178.2L392.9 178.3L394.0 178.4L395.0 178.4L396.0 178.4L397.0 178.5L398.0 178.5L399.0 178.5L400.0 178.5L401.0 178.4M346.8 147.2L347.1 147.2L347.5 147.3L347.8 147.5L348.2 147.7L348.6 148.1L348.9 148.5L349.2 148.9L349.6 149.5L349.9 150.1L350.2 150.7L350.7 151.4L351.1 152.2L351.5 153.0L351.8 153.9L352.2 154.9L352.6 155.8L352.8 156.9L353.0 158.0L353.2 159.1L353.3 160.3L353.3 161.5L353.2 162.7L353.1 163.9L352.9 165.2L352.8 166.4L352.6 167.6L352.4 168.8L352.4 170.0L352.4 171.2L352.3 172.4L352.2 173.6L352.2 174.8L352.1 175.9L352.1 177.0L352.0 178.0L351.9 179.1L351.7 180.1L351.6 181.0L351.4 181.9L351.1 182.7L350.8 183.5L350.6 184.2L350.3 184.9L349.9 185.5L349.5 185.9L349.0 186.3L348.6 186.7L348.1 186.8L347.6 186.9L347.2 186.9L346.8 186.8M377.6 147.2L377.9 147.2L378.3 147.3L378.7 147.4L379.1 147.6L379.6 147.9L380.0 148.2L380.4 148.7L380.8 149.2L381.2 149.8L381.7 150.5L382.1 151.2L382.4 152.0L382.7 152.9L383.0 153.8L383.2 154.8L383.5 155.8L383.6 156.9L383.8 158.0L383.9 159.1L384.0 160.3L384.2 161.5L384.2 162.7L384.3 163.9L384.4 165.1L384.3 166.4L384.4 167.6L384.4 168.9L384.3 170.1L384.2 171.3L384.1 172.5L384.0 173.7L383.8 174.8L383.6 176.0L383.3 177.0L383.0 178.1L382.8 179.1L382.5 180.0L382.1 180.9L381.8 181.8L381.4 182.6L381.1 183.3L380.7 183.9L380.3 184.5L379.9 185.0L379.5 185.4L379.2 185.8L378.9 186.1L378.5 186.3L378.2 186.5L377.9 186.7L377.6 186.8"/><path class="chat" d="M320.0 187.4L319.6 186.5L319.2 185.5L318.8 184.6L318.3 183.7L318.0 182.7L317.5 181.8L317.2 180.9M325.3 187.4L324.8 186.5L324.4 185.5L324.0 184.6L323.6 183.7L323.2 182.7L322.8 181.8L322.4 180.8M331.6 187.4L331.2 186.5L330.8 185.5L330.4 184.6L330.0 183.7L329.5 182.7L329.1 181.8L328.7 180.9M336.8 187.4L336.4 186.4L335.9 185.5L335.4 184.5L334.9 183.6L334.5 182.6L334.1 181.6L333.6 180.7M341.6 187.4L341.1 186.4L340.7 185.5L340.2 184.5L339.8 183.5L339.3 182.5L338.8 181.6L338.3 180.6M347.5 187.4L347.1 186.5L346.7 185.5L346.3 184.6L345.9 183.6L345.5 182.7L345.0 181.7L344.6 180.8M352.6 187.4L352.2 186.5L351.8 185.5L351.3 184.6L350.9 183.6L350.5 182.7L350.1 181.7L349.7 180.8M358.9 187.4L358.4 186.5L358.0 185.5L357.6 184.6L357.1 183.6L356.7 182.7L356.3 181.7L355.8 180.8M364.4 187.4L364.0 186.3L363.5 185.2L363.1 184.2L362.6 183.1L362.2 182.0L361.7 181.0M369.3 187.4L368.8 186.4L368.3 185.5L367.8 184.5L367.4 183.5L366.9 182.5L366.4 181.6L366.0 180.6M374.5 187.4L374.0 186.4L373.6 185.5L373.1 184.5L372.7 183.5L372.2 182.6L371.7 181.6L371.3 180.7M380.4 187.4L379.9 186.5L379.5 185.5L379.0 184.6L378.6 183.6L378.1 182.7L377.7 181.7L377.3 180.7M386.2 187.4L385.7 186.5L385.3 185.5L384.9 184.6L384.5 183.6L384.0 182.7L383.6 181.7L383.2 180.8M392.2 187.4L391.8 186.5L391.4 185.5L390.9 184.5L390.5 183.6L390.0 182.6L389.6 181.7L389.2 180.7M398.0 187.4L397.6 186.5L397.2 185.5L396.7 184.6L396.3 183.7L395.9 182.7L395.5 181.8L395.1 180.8M325.5 146.6L325.8 147.6L326.2 148.6L326.5 149.6M338.0 146.6L338.4 147.6L338.8 148.6L339.2 149.6M350.0 146.6L350.5 147.6L351.1 148.6L351.6 149.6M361.8 146.6L362.2 147.6L362.6 148.6L363.0 149.6M374.2 146.6L374.5 147.6L374.8 148.6L375.1 149.6M386.9 146.6L387.4 147.6L387.9 148.6L388.3 149.6M398.9 146.6L399.1 147.6L399.2 148.6L399.4 149.6"/></g><ellipse class="cln" cx="316" cy="167" rx="5.5" ry="22" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><path d="M316 164h-4.5v6h4.5" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><text class="cm" x="424" y="163">Hercules I</text><text class="cs" x="424" y="180">finished, regolith clad</text></g><g class="chit" data-item="twin"><rect x="430" y="364" width="130" height="96" fill="transparent"/><rect x="440.5" y="370" width="99" height="44" fill="#171d29"/><path d="M534 370a5.5 22 0 0 0 0 44" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><path d="M450.4 378.8H538.4M451.389 387.6H539.389M451.389 396.4H539.389M450.4 405.2H538.4" fill="none" stroke="#efeee0" stroke-width=".8"/><path d="M451.5 378.8L475.333 387.6L451.5 396.4M451.5 396.4L475.333 405.2M480.833 378.8L504.667 387.6L480.833 396.4M480.833 396.4L504.667 405.2M510.167 378.8L534 387.6L510.167 396.4M510.167 396.4L534 405.2" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".8"/><clipPath id="l1b"><rect x="446" y="371" width="88" height="42"/></clipPath><g clip-path="url(#l1b)"><path class="cpen" d="M457.5 383.2L458.5 383.2L459.5 383.1L460.5 383.1L461.5 383.1L462.5 383.1L463.5 383.1L464.5 383.1L465.6 383.2L466.6 383.2L467.6 383.3L468.6 383.4L469.6 383.4L470.6 383.6L471.6 383.6L472.6 383.7L473.6 383.8L474.6 383.8L475.6 383.9L476.6 383.8L477.6 383.8L478.6 383.8L479.7 383.8L480.7 383.7L481.7 383.7L482.7 383.7L483.7 383.8L484.7 383.8L485.7 383.9L486.7 383.9L487.7 384.0L488.7 384.2L489.7 384.3L490.7 384.3L491.7 384.4L492.7 384.6L493.8 384.7L494.8 384.8L495.8 384.9L496.8 384.8L497.8 384.8L498.8 384.7L499.8 384.6L500.8 384.6L501.8 384.4L502.8 384.2L503.8 384.1L504.8 383.9L505.8 383.7L506.8 383.6L507.8 383.5L508.9 383.5L509.9 383.4L510.9 383.4L511.9 383.4L512.9 383.4L513.9 383.4L514.9 383.4L515.9 383.4L516.9 383.4L517.9 383.3L518.9 383.3L519.9 383.3L520.9 383.3L521.9 383.3L523.0 383.4L524.0 383.3L525.0 383.3L526.0 383.3L527.0 383.3L528.0 383.3L529.0 383.3L530.0 383.2M457.5 400.8L458.5 400.8L459.5 400.9L460.5 400.9L461.5 400.9L462.5 401.1L463.5 401.3L464.5 401.4L465.6 401.5L466.6 401.6L467.6 401.7L468.6 401.7L469.6 401.6L470.6 401.5L471.6 401.5L472.6 401.4L473.6 401.4L474.6 401.3L475.6 401.3L476.6 401.3L477.6 401.3L478.6 401.2L479.7 401.3L480.7 401.2L481.7 401.2L482.7 401.1L483.7 401.1L484.7 401.1L485.7 401.0L486.7 401.0L487.7 401.0L488.7 400.9L489.7 400.9L490.7 400.9L491.7 400.9L492.7 400.9L493.8 400.9L494.8 401.0L495.8 401.0L496.8 401.0L497.8 401.2L498.8 401.2L499.8 401.3L500.8 401.4L501.8 401.5L502.8 401.6L503.8 401.7L504.8 401.7L505.8 401.6L506.8 401.6L507.8 401.6L508.9 401.5L509.9 401.5L510.9 401.4L511.9 401.4L512.9 401.4L513.9 401.3L514.9 401.3L515.9 401.2L516.9 401.2L517.9 401.2L518.9 401.3L519.9 401.3L520.9 401.3L521.9 401.3L523.0 401.4L524.0 401.4L525.0 401.4L526.0 401.3L527.0 401.3L528.0 400.7L529.0 400.7L530.0 400.8M500.6 372.2L500.9 372.2L501.3 372.2L501.7 372.3L502.2 372.5L502.5 372.9L502.8 373.4L503.0 373.9L503.3 374.5L503.5 375.1L503.8 375.8L504.0 376.6L504.3 377.4L504.6 378.2L504.8 379.1L505.1 380.0L505.3 381.0L505.5 382.1L505.6 383.2L505.7 384.3L505.8 385.4L505.9 386.6L506.0 387.8L506.0 389.0L506.1 390.2L506.1 391.4L506.1 392.6L506.0 393.8L506.0 395.0L505.9 396.2L505.8 397.4L505.7 398.6L505.5 399.7L505.4 400.8L505.2 401.9L505.0 402.9L504.8 403.9L504.5 404.8L504.3 405.7L504.0 406.6L503.8 407.3L503.5 408.1L503.2 408.7L502.9 409.3L502.6 409.8L502.3 410.3L502.1 410.7L501.8 411.1L501.5 411.3L501.2 411.6L500.9 411.7L500.6 411.8"/><path class="chat" d="M450.0 412.4L449.6 411.5L449.1 410.5L448.7 409.6L448.4 408.7L447.9 407.7L447.5 406.8L447.1 405.8M455.3 412.4L454.9 411.5L454.6 410.5L454.2 409.6L453.8 408.7L453.4 407.7L453.0 406.8L452.5 405.9M459.7 412.4L459.3 411.5L458.9 410.5L458.5 409.6L458.1 408.7L457.6 407.7L457.2 406.8L456.8 405.9M465.4 412.4L465.1 411.4L464.7 410.3L464.4 409.3L463.9 408.3L463.5 407.2L463.1 406.2M469.9 412.4L469.5 411.5L469.1 410.5L468.6 409.6L468.2 408.6L467.8 407.7L467.4 406.7L467.0 405.8M475.2 412.4L474.8 411.5L474.3 410.6L473.9 409.6L473.5 408.7L473.1 407.7L472.7 406.8L472.3 405.8M480.7 412.4L480.3 411.5L479.9 410.6L479.5 409.6L479.1 408.7L478.7 407.8L478.4 406.9L478.0 405.9M485.9 412.4L485.5 411.5L485.1 410.5L484.6 409.6L484.2 408.6L483.8 407.7L483.4 406.8L483.0 405.8M491.4 412.4L491.0 411.4L490.6 410.3L490.2 409.3L489.8 408.2L489.4 407.2L489.0 406.1M496.8 412.4L496.3 411.4L495.8 410.4L495.2 409.4L494.7 408.4L494.2 407.4L493.7 406.4L493.2 405.4M501.9 412.4L501.4 411.5L501.0 410.5L500.6 409.6L500.1 408.6L499.7 407.7L499.3 406.7L498.9 405.8M507.2 412.4L506.8 411.5L506.3 410.5L505.9 409.6L505.5 408.6L505.0 407.6L504.6 406.7L504.2 405.7M512.7 412.4L512.3 411.5L511.9 410.5L511.5 409.6L511.1 408.7L510.7 407.8L510.3 406.8L509.9 405.9M517.9 412.4L517.5 411.5L517.1 410.5L516.6 409.6L516.2 408.7L515.8 407.7L515.4 406.8L515.0 405.8M522.9 412.4L522.5 411.3L522.0 410.3L521.6 409.2L521.2 408.1L520.7 407.1L520.3 406.0M527.2 412.4L526.8 411.3L526.4 410.3L525.9 409.2L525.5 408.1L525.0 407.0L524.6 406.0M455.0 371.6L455.4 372.6L455.8 373.6L456.2 374.6M466.6 371.6L467.0 372.6L467.3 373.6L467.7 374.6M478.0 371.6L478.5 372.6L479.1 373.6L479.6 374.6M489.4 371.6L489.9 372.6L490.4 373.6L490.9 374.6M500.3 371.6L500.7 372.6L501.1 373.6L501.4 374.6M510.7 371.6L511.2 372.6L511.6 373.6L512.0 374.6M521.2 371.6L521.3 372.6L521.5 373.6L521.7 374.6"/></g><path class="cln" d="M446 370H534M446 414H534M534 370a5.5 22 0 0 1 0 44" fill="none" stroke="#efeee0" stroke-width="1.3"/><ellipse class="cln" cx="446" cy="392" rx="5.5" ry="22" fill="none" stroke="#efeee0" stroke-width="1.3"/><path d="M446 389h-4.5v6h4.5" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><text class="cm" x="490" y="440" text-anchor="middle">Hercules II</text><text class="cs" x="490" y="456" text-anchor="middle">under construction</text></g><g class="chit" data-item="hektor"><rect x="620" y="416" width="120" height="86" fill="transparent"/><path class="cln" d="M650 432c2-12 20-16 30-9c6-7 24-5 28 5c4 11-8 20-22 17c-8 6-26 5-32-2c-4-4-5-8-4-11z" fill="none" stroke="#efeee0" stroke-width="1.3"/><path d="M614 456l26 -26M620 456l26 -26M626 456l26 -26M632 456l26 -26M638 456l26 -26M644 456l26 -26M650 456l26 -26M656 456l26 -26M662 456l26 -26M668 456l26 -26M674 456l26 -26M680 456l26 -26M686 456l26 -26M692 456l26 -26M698 456l26 -26M704 456l26 -26M710 456l26 -26M716 456l26 -26" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".45" clip-path="url(#l1h)"/><clipPath id="l1h"><path d="M650 438c2 6 12 10 20 10c8 2 20 1 30-6l4 12h-56z"/></clipPath><text class="cm" x="680" y="480" text-anchor="middle">Hektor</text><text class="cs" x="680" y="496" text-anchor="middle">Titan Technate depot</text></g><path d="M700 92H780M773 87l7 5l-7 5" fill="none" stroke="#c3b8a3" stroke-width=".8"/><text class="cs" x="692" y="96" text-anchor="end">Jupiter, 5.2 AU</text><path d="M700 528H780M773 523l7 5l-7 5" fill="none" stroke="#c3b8a3" stroke-width=".8"/><text class="cs" x="692" y="532" text-anchor="end">the Sun and the inner system</text><text class="cs ckeep" x="20" y="546">Stylized, not to scale.</text>
           </svg>
           <!-- 03 THE CORRIDOR -->
           <svg class="layer cor" data-layer="2" viewBox="0 0 800 560" aria-hidden="true">
             <!-- The triangle to scale, each station enlarged in a lens. Pen bands and hatching are the author's own strokes, kept inside the hulls. -->
-            <defs><pattern id="cor-gr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#c3b8a3" stroke-opacity=".07" stroke-width=".8"/></pattern></defs>
-<rect width="800" height="560" fill="#171d29"/><rect width="800" height="560" fill="url(#cor-gr)"/>
+            
 <path d="M120 500L400 15L680 500" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/>
 <text class="cs" text-anchor="middle" transform="translate(246 256) rotate(-60)">about 50,000 km</text><text class="cs" text-anchor="middle" transform="translate(554 256) rotate(60)">about 50,000 km</text>
 <path d="M120 500v9M176 500v6M232 500v6M288 500v6M344 500v6M400 500v9M456 500v6M512 500v6M568 500v6M624 500v6M680 500v9" stroke="#c3b8a3" stroke-width=".8"/><text class="cs" x="148" y="524" text-anchor="middle">10,000 km</text>
@@ -196,81 +200,22 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 
           <!-- 05 CALLISTO AND HELL ONE -->
           <svg class="layer" data-layer="4" viewBox="0 0 800 560" aria-hidden="true">
-            <defs>
-              <radialGradient id="callistoShade" cx="0.68" cy="0.3" r="0.85"><stop offset="0" stop-color="#5a5146"/><stop offset="0.55" stop-color="#3a342e"/><stop offset="1" stop-color="#16181c"/></radialGradient>
-            </defs>
-            <ellipse cx="290" cy="380" rx="290" ry="95" transform="rotate(-18 290 380)" fill="none" stroke="#4d4f52" stroke-dasharray="3 6"/>
-            <circle cx="290" cy="380" r="200" fill="url(#callistoShade)"/>
-            <g id="craters"></g>
-            <text x="150" y="520" class="lbl-s" style="fill:#c3b8a3">CALLISTO · GREEN ZONE</text>
-            <text x="150" y="536" class="lbl-s">ABOUT 0.01 REM A DAY · 1/8 GRAVITY AT THE SURFACE</text>
-            <!-- Skuld City, foreshortened on the limb -->
-            <g transform="rotate(-35 395 262)">
-              <ellipse cx="395" cy="262" rx="30" ry="13" fill="#1b1d21" stroke="#7d6c5a"/>
-              <ellipse cx="395" cy="262" rx="22" ry="8" fill="none" stroke="#f1c485" stroke-width="1.6"/>
-              <path d="M368 256v-7M375 251v-7M386 249v-7M404 249v-7M415 251v-7M422 256v-7" stroke="#efeee0" stroke-opacity=".6"/>
-            </g>
-            <text x="395" y="222" text-anchor="middle" class="lbl-a">SKULD CITY, IN SKULD CRATER</text>
-            <!-- front half of the orbit, in front of the moon -->
-            <path d="M 14.2 469.6 A 290 95 -18 0 0 565.8 290.4" fill="none" stroke="#efeee0" stroke-opacity=".5" stroke-dasharray="3 6"/>
-            <!-- drop shuttle run -->
-            <path class="corr" d="M548 300 Q 480 300 410 262"/>
-            <circle cx="482" cy="294" r="2.6" fill="#efeee0"/>
-            <text x="452" y="318" class="lbl-c">DROP SHUTTLES</text>
-            <!-- Hell One: a plain node marker. Its structure is not ruled, so the map does not draw one. -->
-            <g transform="translate(566 290)">
-              <circle r="14" fill="none" stroke="#efeee0" stroke-opacity=".5" stroke-dasharray="2 3"/>
-              <rect x="-7" y="-7" width="14" height="14" fill="#1c2331" stroke="#efeee0" transform="rotate(45)"/>
-              <g fill="#efeee0"><path d="M34 22l7 3-7 3z"/><path d="M46 28l7 3-7 3z"/><path d="M58 34l7 3-7 3z"/></g>
-            </g>
-            <text x="590" y="262" class="lbl" style="fill:#efeee0">HELL ONE</text>
-            <text x="590" y="276" class="lbl-s">CALLISTO LOGISTICS NODE ONE</text>
-            <text x="626" y="340" class="lbl-s">SLIP QUEUE</text>
-            <!-- scoop ships climbing in from Jupiter -->
-            <path d="M796 70 Q 700 140 622 250" fill="none" stroke="#f1c485" stroke-opacity=".5" stroke-dasharray="4 5"/>
-            <g class="scoops" fill="#f1c485"><path d="M752 106l-9 1 5 7z"/><path d="M718 136l-9 1 5 7z"/><path d="M684 172l-9 1 5 7z"/></g>
-            <g fill="#f1c485" fill-opacity=".25"><circle cx="747" cy="110" r="6"/><circle cx="713" cy="140" r="6"/><circle cx="679" cy="176" r="6"/></g>
-            <text x="780" y="96" text-anchor="end" class="lbl-s" style="fill:#b98a4d">SCOOP SHIPS · UP FROM THE DIVE</text>
-            <g stroke="#a59b88" fill="none" stroke-width="1.2"><path d="M700 58h80M772 52l8 6-8 6"/></g>
-            <text x="694" y="62" text-anchor="end" class="lbl-s">JUPITER · 1.88 MILLION KM</text>
+            <!-- Callisto and Hell One. Flat line work in the corridor step's language (see README). The dotted bands and hatching in the hulls are the author's pen strokes. -->
+            <ellipse cx="290" cy="380" rx="290" ry="95" transform="rotate(-18 290 380)" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".45"/><clipPath id="l4c"><circle cx="290" cy="380" r="200"/></clipPath><circle cx="290" cy="380" r="200" fill="#171d29"/><g clip-path="url(#l4c)"><path d="M-320 570l400 -400M-310 570l400 -400M-300 570l400 -400M-290 570l400 -400M-280 570l400 -400M-270 570l400 -400M-260 570l400 -400M-250 570l400 -400M-240 570l400 -400M-230 570l400 -400M-220 570l400 -400M-210 570l400 -400M-200 570l400 -400M-190 570l400 -400M-180 570l400 -400M-170 570l400 -400M-160 570l400 -400M-150 570l400 -400M-140 570l400 -400M-130 570l400 -400M-120 570l400 -400M-110 570l400 -400M-100 570l400 -400M-90 570l400 -400M-80 570l400 -400M-70 570l400 -400M-60 570l400 -400M-50 570l400 -400M-40 570l400 -400M-30 570l400 -400M-20 570l400 -400M-10 570l400 -400M0 570l400 -400M10 570l400 -400M20 570l400 -400M30 570l400 -400M40 570l400 -400M50 570l400 -400M60 570l400 -400M70 570l400 -400M80 570l400 -400M90 570l400 -400M100 570l400 -400M110 570l400 -400M120 570l400 -400M130 570l400 -400M140 570l400 -400M150 570l400 -400M160 570l400 -400M170 570l400 -400M180 570l400 -400M190 570l400 -400M200 570l400 -400M210 570l400 -400M220 570l400 -400M230 570l400 -400M240 570l400 -400M250 570l400 -400M260 570l400 -400M270 570l400 -400M280 570l400 -400M290 570l400 -400M300 570l400 -400M310 570l400 -400M320 570l400 -400M330 570l400 -400M340 570l400 -400M350 570l400 -400M360 570l400 -400M370 570l400 -400M380 570l400 -400M390 570l400 -400M400 570l400 -400M410 570l400 -400M420 570l400 -400M430 570l400 -400M440 570l400 -400M450 570l400 -400M460 570l400 -400M470 570l400 -400M480 570l400 -400M490 570l400 -400" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".4"/><circle cx="345" cy="335" r="212" fill="#171d29"/><circle cx="250" cy="300" r="16" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="330" cy="440" r="24" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="200" cy="380" r="9" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="300" cy="250" r="7" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="420" cy="380" r="13" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="380" cy="470" r="8" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="260" cy="470" r="6" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="395" cy="262" r="13" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".8"/><path d="M386 256a12 12 0 0 1 14-5" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".8"/><circle cx="350" cy="340" r="5" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="230" cy="250" r="5" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/><circle cx="300" cy="520" r="11" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".5"/></g><g class="chit" data-item="moon"><rect x="20" y="76" width="220" height="58" fill="transparent"/><circle class="cln" cx="290" cy="380" r="200" fill="none" stroke="#efeee0" stroke-width="2.4"/><text class="cm" x="24" y="96">Callisto</text><text class="cs" x="24" y="113">Green Zone: about 0.01 rem a day,</text><text class="cs" x="24" y="128">1/8 gravity at the surface</text></g><path d="M 14.2 469.6 A 290 95 -18 0 0 565.8 290.4" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".6"/><path d="M548 300 Q 480 300 410 262" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-dasharray="1.5 4"/><g transform="translate(482 294) rotate(188) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#efeee0" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g><text class="cs" x="494" y="328">drop shuttles</text><g class="chit" data-item="skuld"><rect x="380" y="190" width="150" height="86" fill="transparent"/><path d="M399 257L438 214" stroke="#c3b8a3" stroke-width=".8"/><circle cx="395" cy="262" r="4" fill="#f1c485"/><text class="cm" x="444" y="212">Skuld City</text><text class="cs" x="444" y="228">in Skuld crater</text></g><g class="chit" data-item="hellone"><rect x="546" y="244" width="220" height="110" fill="transparent"/><g transform="translate(566 290)"><circle r="15" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-dasharray="6 5"/><rect class="cln" x="-7" y="-7" width="14" height="14" fill="#171d29" stroke="#efeee0" stroke-width="1.3" transform="rotate(45)"/></g><g transform="translate(604 314) rotate(205) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#efeee0" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g><g transform="translate(618 322) rotate(205) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#efeee0" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g><g transform="translate(632 330) rotate(205) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#efeee0" stroke-width="1.3" vector-effect="non-scaling-stroke"/></g><text class="cm" x="592" y="262">Hell One</text><text class="cs" x="592" y="278">Callisto Logistics Node One</text><text class="cs" x="646" y="346">slip queue</text></g><g class="chit" data-item="scoops"><rect x="520" y="96" width="280" height="100" fill="transparent"/><path d="M796 70 Q 700 140 622 250" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-dasharray="1.5 4"/><g class="scoops"><g transform="translate(752 106) rotate(140) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#f1c485" stroke-width="1.3" vector-effect="non-scaling-stroke"/><path d="M7 0H17" stroke="#f1c485" stroke-width=".8" vector-effect="non-scaling-stroke"/></g><g transform="translate(716 138) rotate(134) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#f1c485" stroke-width="1.3" vector-effect="non-scaling-stroke"/><path d="M7 0H17" stroke="#f1c485" stroke-width=".8" vector-effect="non-scaling-stroke"/></g><g transform="translate(682 176) rotate(128) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#f1c485" stroke-width="1.3" vector-effect="non-scaling-stroke"/><path d="M7 0H17" stroke="#f1c485" stroke-width=".8" vector-effect="non-scaling-stroke"/></g></g><text class="cm" x="668" y="128" text-anchor="end">Scoop ships</text><text class="cs" x="668" y="144" text-anchor="end">up from the dive</text></g><path d="M700 44H780M773 39l7 5l-7 5" fill="none" stroke="#c3b8a3" stroke-width=".8"/><text class="cs" x="692" y="48" text-anchor="end">Jupiter, 1.88 million km</text><text class="cs ckeep" x="20" y="546">Stylized, not to scale.</text>
           </svg>
 
           <!-- 07 PATROCLUS -->
           <svg class="layer" data-layer="6" viewBox="0 0 800 560" aria-hidden="true">
-            <defs><linearGradient id="wilds" x1="0" x2="1"><stop offset="0" stop-color="#171d29" stop-opacity="0"/><stop offset="1" stop-color="#05070a" stop-opacity=".95"/></linearGradient></defs>
-            <rect x="640" y="0" width="160" height="560" fill="url(#wilds)"/>
-            <text transform="translate(778 300) rotate(90)" text-anchor="middle" class="lbl" style="letter-spacing:.4em">THE WILDS</text>
-            <ellipse cx="430" cy="276" rx="150" ry="44" transform="rotate(-12 430 276)" fill="none" stroke="#4d4f52" stroke-dasharray="3 6"/>
-            <path d="M262 290 C 250 236 300 214 334 222 C 372 230 404 258 398 300 C 392 344 350 370 306 360 C 268 350 270 320 262 290Z" fill="#5d564d" stroke="#8d8579"/>
-            <path d="M474 248 C 470 208 512 190 546 200 C 584 212 600 246 586 282 C 572 314 530 322 502 306 C 480 294 476 272 474 248Z" fill="#544e46" stroke="#8d8579"/>
-            <text x="320" y="392" text-anchor="middle" class="lbl">PATROCLUS</text>
-            <text x="536" y="344" text-anchor="middle" class="lbl">MENOETIUS</text>
-            <!-- the hub in the calm between the lobes -->
-            <g transform="translate(436 266)">
-              <ellipse rx="18" ry="7" fill="none" stroke="#f1c485"/>
-              <rect x="-6" y="-5" width="12" height="10" fill="#1c2331" stroke="#f1c485"/>
-              <g fill="#f1c485"><circle cx="-14" cy="-2" r="1.4"/><circle cx="14" cy="2" r="1.4"/><circle cx="0" cy="-8" r="1.4"/></g>
-              <path d="M-18 0 H-36 M18 0 H34" stroke="#a59b88" stroke-dasharray="2 3"/>
-            </g>
-            <text x="436" y="236" text-anchor="middle" class="lbl-a" style="font-size:10.5px">THE HUB</text>
-            <!-- clusters built into rock -->
-            <g id="clusters"></g>
-            <text x="150" y="118" class="lbl-s">MELTED-ICE HABITATS</text>
-            <text x="560" y="500" class="lbl-s">RUBBLE WARRENS</text>
-            <!-- the yards: a hollowed rock -->
-            <path d="M92 318 C 96 296 132 288 156 300 C 176 312 172 344 150 352 C 126 360 96 350 92 318Z" fill="#4a4540" stroke="#8d8579"/>
-            <path d="M118 312 C 128 306 146 310 146 322 C 146 334 128 338 118 330Z" fill="#171d29"/>
-            <g class="sparks" fill="#f1c485"><circle cx="130" cy="320" r="1.4"/><circle cx="136" cy="326" r="1"/><circle cx="126" cy="326" r="1"/></g>
-            <text x="124" y="376" text-anchor="middle" class="lbl-s">THE YARDS</text>
-            <!-- a wandering fleet -->
-            <g class="fleet" fill="#efeee0"><path d="M300 92l8 3-8 3z"/><path d="M318 100l8 3-8 3z"/><path d="M336 94l8 3-8 3z"/><path d="M354 104l8 3-8 3z"/><path d="M372 96l8 3-8 3z"/></g>
-            <text x="300" y="80" class="lbl-s">WANDERING FLEET</text>
-            <g stroke="#a59b88" fill="none" stroke-width="1.2"><path d="M100 58h-80M28 52l-8 6 8 6"/><path d="M560 58h80M632 52l8 6-8 6"/></g>
-            <text x="106" y="62" class="lbl-s">JUPITER · 5.2 AU</text>
-            <text x="554" y="62" text-anchor="end" class="lbl-s">SATURN · THE OUTER SYSTEM</text>
+            <!-- Patroclus. Flat line work in the corridor step's language (see README). The dotted bands and hatching in the hulls are the author's pen strokes. -->
+            <ellipse cx="430" cy="276" rx="150" ry="44" transform="rotate(-12 430 276)" fill="none" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".45"/><g class="chit" data-item="pair"><clipPath id="l6a"><path d="M262 290 C 250 236 300 214 334 222 C 372 230 404 258 398 300 C 392 344 350 370 306 360 C 268 350 270 320 262 290Z"/></clipPath><path d="M262 290 C 250 236 300 214 334 222 C 372 230 404 258 398 300 C 392 344 350 370 306 360 C 268 350 270 320 262 290Z" fill="#171d29"/><g clip-path="url(#l6a)"><path d="M98 366l152 -152M107 366l152 -152M116 366l152 -152M125 366l152 -152M134 366l152 -152M143 366l152 -152M152 366l152 -152M161 366l152 -152M170 366l152 -152M179 366l152 -152M188 366l152 -152M197 366l152 -152M206 366l152 -152M215 366l152 -152M224 366l152 -152M233 366l152 -152M242 366l152 -152M251 366l152 -152M260 366l152 -152M269 366l152 -152M278 366l152 -152M287 366l152 -152M296 366l152 -152M305 366l152 -152M314 366l152 -152M323 366l152 -152M332 366l152 -152M341 366l152 -152M350 366l152 -152M359 366l152 -152M368 366l152 -152M377 366l152 -152M386 366l152 -152M395 366l152 -152" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".4"/><path d="M262 290 C 250 236 300 214 334 222 C 372 230 404 258 398 300 C 392 344 350 370 306 360 C 268 350 270 320 262 290Z" fill="#171d29" transform="translate(16 -14)"/></g><path class="cln" d="M262 290 C 250 236 300 214 334 222 C 372 230 404 258 398 300 C 392 344 350 370 306 360 C 268 350 270 320 262 290Z" fill="none" stroke="#efeee0" stroke-width="2.4"/><clipPath id="l6b"><path d="M474 248 C 470 208 512 190 546 200 C 584 212 600 246 586 282 C 572 314 530 322 502 306 C 480 294 476 272 474 248Z"/></clipPath><path d="M474 248 C 470 208 512 190 546 200 C 584 212 600 246 586 282 C 572 314 530 322 502 306 C 480 294 476 272 474 248Z" fill="#171d29"/><g clip-path="url(#l6b)"><path d="M338 320l130 -130M347 320l130 -130M356 320l130 -130M365 320l130 -130M374 320l130 -130M383 320l130 -130M392 320l130 -130M401 320l130 -130M410 320l130 -130M419 320l130 -130M428 320l130 -130M437 320l130 -130M446 320l130 -130M455 320l130 -130M464 320l130 -130M473 320l130 -130M482 320l130 -130M491 320l130 -130M500 320l130 -130M509 320l130 -130M518 320l130 -130M527 320l130 -130M536 320l130 -130M545 320l130 -130M554 320l130 -130M563 320l130 -130M572 320l130 -130M581 320l130 -130M590 320l130 -130" stroke="#c3b8a3" stroke-width=".8" stroke-opacity=".4"/><path d="M474 248 C 470 208 512 190 546 200 C 584 212 600 246 586 282 C 572 314 530 322 502 306 C 480 294 476 272 474 248Z" fill="#171d29" transform="translate(16 -14)"/></g><path class="cln" d="M474 248 C 470 208 512 190 546 200 C 584 212 600 246 586 282 C 572 314 530 322 502 306 C 480 294 476 272 474 248Z" fill="none" stroke="#efeee0" stroke-width="2.4"/><text class="cm" x="326" y="398" text-anchor="middle">Patroclus</text><text class="cm" x="536" y="350" text-anchor="middle">Menoetius</text></g><g class="chit" data-item="hub"><rect x="390" y="216" width="90" height="64" fill="transparent"/><g transform="translate(436 266)"><path d="M-18 0H-36M18 0H34" stroke="#c3b8a3" stroke-width=".8"/><ellipse class="cln" rx="18" ry="7" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><rect x="-5" y="-4" width="10" height="8" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/></g><text class="cm" x="464" y="236" text-anchor="end">The Hub</text></g><g class="chit" data-item="clusters"><rect x="510" y="448" width="136" height="68" fill="transparent"/><circle class="cln" cx="160" cy="150" r="7" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><path d="M151 145h.1M169 154h.1M162 140h.1" stroke="#c3b8a3" stroke-width="1.6" stroke-linecap="round"/><circle class="cln" cx="220" cy="470" r="7" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><path d="M211 465h.1M229 474h.1M222 460h.1" stroke="#c3b8a3" stroke-width="1.6" stroke-linecap="round"/><circle class="cln" cx="580" cy="462" r="7" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><path d="M571 457h.1M589 466h.1M582 452h.1" stroke="#c3b8a3" stroke-width="1.6" stroke-linecap="round"/><circle class="cln" cx="612" cy="176" r="7" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><path d="M603 171h.1M621 180h.1M614 166h.1" stroke="#c3b8a3" stroke-width="1.6" stroke-linecap="round"/><circle class="cln" cx="548" cy="140" r="7" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><path d="M539 135h.1M557 144h.1M550 130h.1" stroke="#c3b8a3" stroke-width="1.6" stroke-linecap="round"/><text class="cm" x="580" y="494" text-anchor="middle">The clusters</text><text class="cs" x="580" y="510" text-anchor="middle">rubble warrens</text><text class="cs" x="160" y="180" text-anchor="middle">melted-ice habitats</text></g><g class="chit" data-item="yards"><rect x="70" y="290" width="120" height="100" fill="transparent"/><path class="cln" d="M92 318 C 96 296 132 288 156 300 C 176 312 172 344 150 352 C 126 360 96 350 92 318Z" fill="#171d29" stroke="#efeee0" stroke-width="1.3"/><path d="M118 312 C 128 306 146 310 146 322 C 146 334 128 338 118 330Z" fill="none" stroke="#c3b8a3" stroke-width=".8"/><g class="sparks" stroke="#efeee0" stroke-width="1.6" stroke-linecap="round"><path d="M130 320h.1M136 326h.1M126 326h.1"/></g><text class="cm" x="128" y="382" text-anchor="middle">The yards</text></g><g class="chit" data-item="fleets"><rect x="250" y="58" width="260" height="60" fill="transparent"/><path d="M250 104H500" stroke="#c3b8a3" stroke-width=".8" stroke-dasharray="1.5 4"/><g class="fleet"><g transform="translate(286 104) rotate(0) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#f1c485" stroke-width="1.3" vector-effect="non-scaling-stroke"/><path d="M7 0H17" stroke="#f1c485" stroke-width=".8" vector-effect="non-scaling-stroke"/></g><g transform="translate(318 104) rotate(0) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#f1c485" stroke-width="1.3" vector-effect="non-scaling-stroke"/><path d="M7 0H17" stroke="#f1c485" stroke-width=".8" vector-effect="non-scaling-stroke"/></g><g transform="translate(350 104) rotate(0) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#f1c485" stroke-width="1.3" vector-effect="non-scaling-stroke"/><path d="M7 0H17" stroke="#f1c485" stroke-width=".8" vector-effect="non-scaling-stroke"/></g><g transform="translate(382 104) rotate(0) scale(1)"><path d="M-5 -4L4 0L-5 4" fill="none" stroke="#f1c485" stroke-width="1.3" vector-effect="non-scaling-stroke"/><path d="M7 0H17" stroke="#f1c485" stroke-width=".8" vector-effect="non-scaling-stroke"/></g></g><text class="cm" x="286" y="80">Wandering fleets</text></g><g class="chit" data-item="wilds"><rect x="650" y="20" width="150" height="520" fill="transparent"/><path d="M648 20V540" stroke="#c3b8a3" stroke-width=".8" stroke-dasharray="6 5"/><text class="cm" x="724" y="292" text-anchor="middle">The Wilds</text><text class="cs" x="724" y="309" text-anchor="middle">beyond L5</text></g><path d="M100 44H20M27 39l-7 5l7 5" fill="none" stroke="#c3b8a3" stroke-width=".8"/><text class="cs" x="108" y="48">Jupiter, 5.2 AU</text><path d="M560 44H636M629 39l7 5l-7 5" fill="none" stroke="#c3b8a3" stroke-width=".8"/><text class="cs" x="552" y="48" text-anchor="end">Saturn and the outer system</text><text class="cs ckeep" x="20" y="546">Stylized, not to scale.</text>
           </svg>
-        <div id="hots"></div>
       </div>
+      <p class="pnote" id="pnote" aria-live="off"><b></b><span></span></p>
+      <section class="ticker" id="ticker" aria-labelledby="tkname" hidden>
+        <div class="tk-head"><p class="tk-name" id="tkname"></p><span class="tk-unit" id="tkunit"></span></div>
+        <div class="tk-tape"><div class="tk-run" id="tkrun"></div></div>
+        <p class="tk-note" id="tknote"></p>
+      </section>
       <section class="dep" id="dep" aria-label="Departure timeline" hidden>
         <div class="dp-read">
           <div class="dp-clock" id="dp-clock">T- 00:20:00</div>
@@ -286,12 +231,6 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
       <p class="rule-label chips-label" id="listlabel">Places</p>
       <ul class="items chips" id="items" aria-labelledby="listlabel"></ul>
     </figure>
-
-    <section class="ticker" id="ticker" aria-labelledby="tkname" hidden>
-      <div class="tk-head"><p class="tk-name" id="tkname"></p><span class="tk-unit" id="tkunit"></span></div>
-      <div class="tk-tape"><div class="tk-run" id="tkrun"></div></div>
-      <p class="tk-note" id="tknote"></p>
-    </section>
 
     <div class="card" id="card" aria-live="polite"></div>
     <p class="wg-note" id="wgnote" hidden>Your mass never changes. What changes is how hard the floor pushes back, so this is what a scale would read on each tier. Pick a tier to open it.</p>
@@ -354,9 +293,27 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   &[data-view="deep"] .wm-f{display:none}
   &[data-view="first"] .wm-f,&[data-view="deep"] .wm-d{animation:wm-in .35s ease}
   /* Deep view: the locator and ladder, the drawing, the radio rail */
-  &[data-view="deep"]{grid-template-columns:200px minmax(0,1fr) 280px;column-gap:36px;grid-template-rows:auto 1fr;
-    grid-template-areas:"title title title" "left stage radio"}
+  &[data-view="deep"]{grid-template-columns:200px minmax(0,1fr);column-gap:36px;grid-template-rows:auto 1fr;
+    grid-template-areas:"title title" "left stage"}
   &[data-view="deep"] .wm-title{font-size:40px;margin-bottom:28px}
+  /* The first view sits in the same shell as every other: the rail, a header row, a framed drawing on the grid, a note, a panel */
+  @media (min-width:701px){
+    &[data-view="first"]{grid-template-columns:200px minmax(0,1fr);column-gap:36px;grid-template-rows:auto auto auto auto auto auto 1fr;
+      grid-template-areas:"title title" "left head" "left map" "left lede" "left hint" "left places" "left radio"}
+    &[data-view="first"] .wm-title{font-size:40px;margin-bottom:28px}
+    .home-head{grid-area:head}
+    &[data-view="first"] .wm-map{position:relative;align-items:center;border:1px solid var(--rule);padding:8px 0 30px;background:var(--void);
+      background-image:linear-gradient(rgba(195,184,163,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(195,184,163,.07) 1px,transparent 1px);background-size:5% 7.14286%;background-position:-1px -1px}
+    &[data-view="first"] .wm-map figcaption{position:absolute;left:21px;bottom:12px;margin:0;padding:0;font-size:14px}
+    &[data-view="first"] .wm-lede{margin:0;padding:10px 14px;border:1px solid var(--rule);border-top:0;font-size:15px;line-height:1.45;color:var(--cream)}
+    &[data-view="first"] .wm-lede b{color:var(--limb);font-weight:600;margin-right:.5em}
+    &[data-view="first"] .wm-hint{margin:22px 0 10px;font-size:17px;font-weight:600;color:var(--limb)}
+    &[data-view="first"] .wm-places{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;border:0}
+    &[data-view="first"] .wm-places li{border:1px solid var(--rule);padding:12px 14px}
+    &[data-view="first"] .wm-places li::before{left:-1px;top:-1px;bottom:-1px}
+  }
+  @media (max-width:700px){ &[data-view="first"] .wm-left,&[data-view] .home-head,&[data-view] .wm-lede b,&[data-view] .wm-hint{display:none} }
+  @media (min-width:701px) and (max-width:1000px){ &[data-view="first"] .wm-places{grid-template-columns:1fr} }
 
   /* ---- The place list ---- */
   .wm-places{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
@@ -374,7 +331,8 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .wm-places li.hov::before{opacity:1}
 
   /* ---- The map ---- */
-  .wm-map{margin:0;display:flex;flex-direction:column;align-items:flex-end}
+  /* the fly-in zoom is clipped to the map's own frame, so it never runs over the menu or the list */
+  .wm-map{overflow:hidden;margin:0;display:flex;flex-direction:column;align-items:flex-end}
   .sysmap,.moons{display:block}
   .sys-d{width:100%;max-width:600px;height:auto}
   .sys-p{display:none}
@@ -385,73 +343,70 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .mk:focus{outline:none}
   .mk:focus-visible .fr{stroke:var(--gold);stroke-width:3}
   .mk .ul{opacity:.9}
-  /* a slow ring off the three places that open (L4, L5, Callisto); Earth, Ceres and the other moons stay still */
-  .mk .pulse{fill:none;stroke:#F1C485;stroke-width:1.2;pointer-events:none;transform-box:fill-box;transform-origin:center;animation:wm-ring 3.2s ease-out infinite}
-  .mk[data-place="patroclus"] .pulse{animation-delay:1.1s}
-  .mk[data-place="callisto"] .pulse{animation-delay:2.1s}
   .mk.hov .lab,.mk:hover .lab{fill:var(--gold)}
   .mk.hov .ul,.mk:hover .ul{stroke-width:2}
   .sysmap.zoom{transition:transform .5s cubic-bezier(.4,.1,.6,1),opacity .5s ease;opacity:0}
 
   /* ---- The locator, the place and its ladder ---- */
-  .loc-link{display:block;width:200px;max-width:100%}
-  .loc{display:block;width:100%;height:auto;border:1px solid var(--rule);padding:8px;background:rgba(239,238,224,.02)}
+  /* the rail: a strip locator and one list of views, with Minerva's three scales tucked under it */
+  .rail{border:1px solid var(--rule);padding:14px;position:sticky;top:16px}
+  .rail-lab{margin:0 0 6px;font-size:13px;color:var(--cream)}
+  .loc-link{display:block;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+  .loc{display:block;width:100%;height:auto;border:1px solid var(--rule)}
   .loc-link:hover .loc{border-color:var(--cream)}
-  .home{display:inline-block;font-size:15px;margin-top:8px}
-  .place{font-weight:500;font-size:22px;margin:24px 0 0;line-height:1.25}
-  .place:focus{outline:none}
-  .sub{font-size:15px;line-height:1.4;margin:4px 0 0}
-  .ladder{list-style:none;margin:20px 0 0;padding:0;border-left:1px solid var(--rule)}
-  .ladder a{display:block;padding:7px 0 7px 14px;line-height:1.3;text-decoration:none;color:var(--cream)}
-  .ladder a b{display:block;font-weight:500;color:var(--limb);font-size:17px}
-  .ladder a span{font-size:14px}
-  .ladder a:hover b{text-decoration:underline;text-decoration-color:var(--gold)}
-  .ladder a[aria-current="step"]{box-shadow:inset 3px 0 0 var(--gold);margin-left:-1px;padding-left:15px}
-  .ladder a[aria-current="step"] b{color:var(--gold)}
-  .others{margin-top:22px;border-top:1px solid var(--rule);padding-top:12px;font-size:16px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-  .keys{font-size:14px;margin:20px 0 0;color:var(--cream)}
+  .loc text{font-size:12px;fill:var(--cream)}
+  .loc .lq{font-size:10px;fill-opacity:.8}
+  .loc .ld{fill:var(--void);stroke:var(--cream);stroke-width:1.3}
+  .loc .ld.on{fill:var(--gold);stroke:var(--gold)}
+  /* the locator turns with the view: the current place sits at the centre right, looking back at the Sun */
+  #lc-lab{transition:opacity .25s ease}
+  #lc-lab.swing{opacity:0;transition:opacity .12s ease}
+  .loc .on tspan,.loc tspan.on{fill:var(--limb);font-weight:600}
+  .loc text.on{fill:var(--limb);font-weight:600}
+  .navl,.scl{list-style:none;margin:0;padding:0}
+  .navl{display:flex;flex-direction:column;gap:2px}
+  .navl a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 8px;border-left:2px solid transparent;text-decoration:none;color:var(--cream);font-size:15px}
+  .navl a:hover,.navl a:focus-visible{color:var(--limb);text-decoration:underline;text-underline-offset:3px}
+  .navl a.on{color:var(--limb);font-weight:600;border-left-color:var(--gold)}
+  .navl .nsub{font-size:13px;font-weight:400;color:var(--cream);opacity:.85}
+  .scl{margin:2px 0 6px 12px;padding-left:10px;border-left:1px solid var(--rule)}
+  .scl a{display:block;padding:4px 6px;border-left:0;font-size:14px}
+  .scl a.on{border-left:0}
+  .scl a.on::before{content:"› ";color:var(--gold)}
+  .keys{font-size:13px;margin:14px 0 0;padding-top:10px;border-top:1px solid var(--rule);color:var(--cream)}
   kbd{font-family:var(--font-body);border:1px solid var(--line-strong);padding:0 .3rem;font-size:13px;color:var(--limb)}
 
   /* ---- The drawing ---- */
   .drawing{margin:0}
-  .canvas{position:relative;aspect-ratio:800/560;border:1px solid var(--rule);overflow:hidden;background:#1c2331;
-    background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
-    background-size:10% 14.2857%;background-position:-1px -1px}
-  .canvas::before{content:'';position:absolute;inset:0;background:rgba(23,29,41,.72);pointer-events:none}
-  .layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:transform .65s cubic-bezier(.3,.1,.2,1),opacity .5s ease,visibility 0s linear .65s}
-  .layer.on{opacity:1;visibility:visible;transition:transform .65s cubic-bezier(.3,.1,.2,1),opacity .5s ease .1s,visibility 0s}
-  .hud{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:1rem;padding:.6rem .8rem;font-size:13px;pointer-events:none;z-index:3}
-  .hud .field{color:var(--gold)}
-  .hot{position:absolute;z-index:2;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;border:0;background:transparent;cursor:pointer;padding:0}
-  .hot::before{content:'';position:absolute;inset:9px;border-radius:50%;border:1.5px solid var(--limb);box-shadow:0 0 0 4px rgba(239,238,224,.12)}
-  .hot[aria-pressed="true"]::before{border-color:var(--gold);box-shadow:0 0 0 5px rgba(241,196,133,.22);animation:wm-ping 2.4s ease-out infinite}
-  .hot.hov::before{border-color:var(--gold)}
-  .items button.hov{border-color:var(--limb);color:var(--limb)}
-  .hud .field.hov{color:var(--limb)}
-  .lbl{fill:#c3b8a3;font-size:12px;letter-spacing:.14em}
-  .lbl-s{fill:#a59b88;font-size:10.5px;letter-spacing:.12em}
-  .lbl-a{fill:#f1c485;font-size:12px;letter-spacing:.16em}
-  .lbl-c{fill:#efeee0;font-size:10.5px;letter-spacing:.12em}
-  .orbit{fill:none;stroke:#4d4f52;stroke-width:1.2;stroke-dasharray:6 6}
-  .thin{fill:none;stroke:#34373d;stroke-width:1}
-  .rock{fill:#c3b8a3;fill-opacity:.5}
-  .corr{stroke:#efeee0;stroke-width:1.3;stroke-dasharray:2 6;stroke-linecap:round;fill:none}
-  .burn{stroke:#f1c485;stroke-width:4;stroke-linecap:round}
-  .clad{fill:#7d6c5a;stroke:#a89077;stroke-width:1}
-  .lattice{fill:none;stroke:#efeee0;stroke-opacity:.55;stroke-width:.8}
-  .env{fill:rgba(239,238,224,.04);stroke:#efeee0;stroke-opacity:.5;stroke-dasharray:5 5}
-  .lane-dot{fill:#efeee0}
-  .strobe{fill:#f1c485;animation:wm-strobe 1.6s steps(2) infinite}
-  .strobe.b{animation-delay:.8s}
-  .lane{animation:wm-drift 26s linear infinite}
-  .lane.back{animation:wm-driftback 34s linear infinite}
-  .drones{transform-box:view-box;transform-origin:630px 460px;animation:wm-spin 18s linear infinite}
-  .drones.b{animation-duration:27s;animation-direction:reverse}
-  .crater{fill:#2a2621;stroke:#6b6055;stroke-opacity:.45}
-  .crock{fill:#5d564d}.clight{fill:#f1c485}
+  /* one ground for every drawing: the page colour and a faint drafting grid */
+  .canvas{position:relative;aspect-ratio:800/560;border:1px solid var(--rule);overflow:hidden;background:var(--void);
+    background-image:linear-gradient(rgba(195,184,163,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(195,184,163,.07) 1px,transparent 1px);
+    background-size:5% 7.14286%;background-position:-1px -1px}
+  /* a step change is sequenced: the old drawing fades out, then the new one fades in, so two never show at once */
+  .layer{position:absolute;inset:0;width:100%;height:100%;opacity:0;visibility:hidden;transition:transform .6s cubic-bezier(.3,.1,.2,1),opacity .22s ease,visibility 0s linear .6s}
+  .layer.on{opacity:1;visibility:visible;transition:transform .6s cubic-bezier(.3,.1,.2,1),opacity .34s ease .24s,visibility 0s}
+  /* the stage: a header row, the drawing, a one-line note butted under it, then the step's own panel */
+  .stage-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 16px;padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--rule)}
+  .stage-head h2{margin:0;font-weight:500;font-size:21px;line-height:1.3;color:var(--limb)}
+  .stage-head .field{margin:0;font-size:14px;color:var(--cream)}
+  .stage-head .field.hov{color:var(--limb)}
+  .pnote{margin:0;min-height:calc(2.9em + 22px);padding:10px 14px;border:1px solid var(--rule);border-top:0;font-size:15px;line-height:1.45;color:var(--cream)}
+  .pnote b{color:var(--limb);font-weight:600;margin-right:.5em}
+  @media (max-width:700px){.pnote{min-height:calc(4.35em + 22px)}}
   .scoops{animation:wm-climb 7s ease-in-out infinite alternate}
   .sparks{animation:wm-blink 1.3s steps(2) infinite}
   .fleet{animation:wm-drift 30s linear infinite}
+  /* drawing type and line work, shared by every step: sentence-case Literata, three line weights (2.4, 1.3,
+     .8), one meaning per dash pattern, and gold only for craft under way and clearance boundaries */
+  .layer .cm{font-size:15.5px;fill:var(--limb);font-weight:600}
+  .layer .cs{font-size:12.5px;fill:var(--cream)}
+  /* a label that crosses a line keeps a thin ground behind its letters */
+  .layer text{paint-order:stroke;stroke:var(--void);stroke-width:4px;stroke-linejoin:round}
+  .layer .chit,#cor-ship{cursor:pointer}
+  .layer .chit:hover .cm,.layer .chit.sel .cm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  .layer .chit:hover .cln{stroke:var(--gold)}
+  .layer .cpen{fill:none;stroke:var(--cream);stroke-opacity:.55;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:.1 3.8}
+  .layer .chat{fill:none;stroke:var(--cream);stroke-opacity:.4;stroke-width:.8;stroke-linecap:round}
   .reachmk{transition:transform 2.4s cubic-bezier(.4,.1,.2,1),opacity .6s ease}
 
   /* places under the drawing */
@@ -475,6 +430,8 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .facts dd{color:var(--limb)}
   .actions{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
   .wiki{font-size:16px}
+  .actions .wiki{flex-basis:100%}
+  .wiki.ext small{display:inline-block;width:100%;font-size:13px;color:var(--muted,#c3b8a3);text-decoration:none}
   .stagefoot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding-top:12px;border-top:1px solid var(--rule);font-size:14px}
   .motion,.tr-ctl button{font-family:var(--font-body);font-size:15px;background:none;color:var(--limb);border:1px solid var(--rule);padding:6px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
   .motion:hover,.tr-ctl button:hover{border-color:var(--cream)}
@@ -494,14 +451,14 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .wg-list button:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
   .wg-list button[aria-pressed="true"]{background:var(--faint);box-shadow:inset 3px 0 0 var(--gold)}
   .wg-list button[aria-pressed="true"] .wg-t{color:var(--gold)}
-  .wg-list .wg-g{font-size:15px;color:var(--cream)}
-  .wg-list .wg-w{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+  .wg-list .wg-g{font-size:15px;color:var(--cream);font-variant-numeric:tabular-nums}
+  .wg-list .wg-w{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;color:var(--limb)}
   .wg-spin{margin:12px 0 0;font-size:16px;color:var(--cream)}
   .wg-note{font-size:15.5px;margin:12px 0 0;max-width:560px}
 
   /* ---- The Skuld City exchange ---- */
-  .ticker{min-width:0;max-width:100%;overflow:hidden;border-top:1px solid var(--rule);margin-top:22px;padding-top:12px}
-  .tk-head{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.4rem}
+  .ticker{min-width:0;max-width:100%;overflow:hidden;border:1px solid var(--rule);margin-top:14px;padding:12px 16px}
+  .tk-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.1rem 1rem;margin-bottom:.4rem}
   .tk-name{margin:0;font-weight:600;font-size:17px;color:var(--limb)}
   .tk-unit{font-size:14px;color:var(--cream);text-align:right}
   .tk-tape{overflow:hidden;border-block:1px solid var(--rule);padding:.35rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
@@ -528,9 +485,10 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .live{flex:none;width:7px;height:7px;border-radius:50%;background:var(--gold)}
   .live.pulse{animation:wm-pulse 1s ease-out}
   .tr-lag{margin:2px 0 0 16px;font-size:14px;color:var(--cream)}
-  .tr-lag.off{visibility:hidden}
   /* a fixed window: its height never changes and it never scrolls; the newest call sits at the foot */
   .tr-log{list-style:none;margin:12px 0 0;padding:0;height:15rem;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+  /* once the window is full, the oldest call leaves under a short mask, so no line is cut through */
+  .tr-log.full{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 1.8rem);mask-image:linear-gradient(to bottom,transparent 0,#000 1.8rem)}
   .tr-log li{flex:none;font-size:15px;line-height:1.5;color:var(--cream);padding:8px 0;border-top:1px solid var(--rule);transition:transform .4s cubic-bezier(.25,.7,.25,1),opacity .4s ease}
   .tr-log li.gone{opacity:0}
   .tr-log li.fade{animation:wm-in .5s ease}
@@ -548,15 +506,19 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .tr-log li .who{color:var(--gold);font-size:13px}
   .tr-ctl{display:flex;gap:10px;margin-top:16px}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-  &[data-view="first"] .wm-radio{margin-top:30px}
-  &[data-view="first"] .tr-log{height:9.5rem}
-  &[data-view="deep"] .wm-radio{border-left:1px solid var(--rule);padding-left:22px;align-self:stretch}
-  &[data-view="deep"] .traffic{position:sticky;top:16px}
-  &[data-view="deep"] .tr-log{height:min(28rem,60vh)}
+  /* in a deep view the script moves the radio into the stage, under the drawing and its card */
+  &[data-view] .wm-radio{margin-top:24px;border:1px solid var(--rule);padding:14px 16px}
+  @media (min-width:701px){
+    &[data-view] .traffic{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;column-gap:16px}
+    &[data-view] .tr-body{grid-column:1/-1;grid-row:2}
+    &[data-view] .tr-ctl{grid-column:2;grid-row:1;margin:0}
+    &[data-view] .tr-ctl button{min-height:36px;padding:3px 10px;font-size:14px}
+  }
+  /* the log grows with its calls up to a fixed window, so a quiet channel leaves no blank space */
+  &[data-view] .tr-log{height:auto;max-height:10.5rem}
 
   /* ---- Motion off, and reduced motion ---- */
-  &.still .mk .pulse{display:none}
-  &.still .strobe,&.still .lane,&.still .drones,&.still .hot[aria-pressed="true"]::before,&.still .scoops,&.still .sparks,&.still .fleet,&.still .live{animation:none!important}
+  &.still .scoops,&.still .sparks,&.still .fleet,&.still .live{animation:none!important}
   &.still .layer,&.still .pod{transition:opacity .15s!important}
   &.still .reachmk{transition:opacity .2s}
   &.still .tk-run{animation:none;flex-wrap:wrap;white-space:normal;row-gap:.35rem}
@@ -564,17 +526,9 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   &.still .tk-tape{-webkit-mask-image:none;mask-image:none}
 
   /* ---- The corridor step: the to-scale drawing and its departure timeline. The radio rail is hidden here,
-     because the timeline carries its own exchange. ---- */
-  @media (min-width:1001px){ &[data-view="deep"][data-stop="2"]{grid-template-areas:"title title title" "left stage stage"} }
-  &[data-stop="2"] .wm-radio,&[data-stop="2"] #hots{display:none}
-  .cor .cm{font-size:15.5px;fill:var(--limb);font-weight:600}
-  .cor .cs{font-size:12.5px;fill:var(--cream)}
-  .cor .chit,#cor-ship{cursor:pointer}
-  .cor .chit:hover .cm{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
-  .cor .chit:hover .cln{stroke:var(--limb)}
-  .cor .cpen{fill:none;stroke:var(--cream);stroke-opacity:.55;stroke-width:1.5;stroke-linecap:round;stroke-dasharray:.1 3.8}
-  .cor .chat{fill:none;stroke:var(--cream);stroke-opacity:.4;stroke-width:.8;stroke-linecap:round}
-  .dep{margin-top:22px}
+     because the timeline carries its own exchange; every other step keeps it under the drawing. ---- */
+  &[data-stop="2"] .wm-radio{display:none}
+  .dep{margin-top:14px;border:1px solid var(--rule);padding:14px 16px}
   .dp-read{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px}
   .dp-clock{font-size:30px;color:var(--limb);font-weight:600;min-width:8.2em}
   .dp-ro{font-size:15px}
@@ -606,7 +560,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .dp-tip{position:absolute;bottom:88px;left:0;width:min(280px,92%);box-sizing:border-box;background:var(--void);border:1px solid var(--line-strong);padding:8px 12px 9px;font-size:13.5px;line-height:1.4;color:var(--cream);pointer-events:none;z-index:4}
   .dp-tip b{color:var(--limb);font-weight:600;display:block}
   .dp-tip[hidden]{display:none}
-  .dp-radio{position:relative;min-height:16.5em;margin-top:6px;padding-top:1px}
+  .dp-radio{position:relative;min-height:9em;margin-top:6px;padding-top:1px}
   .dp-caret{position:absolute;top:0;width:1px;height:14px;background:var(--cream);opacity:.7}
   .dp-card{position:relative;margin-top:14px;left:0;width:min(100%,470px);border-left:1px solid var(--line-strong);padding:2px 0 0 14px}
   .dp-card p{margin:0 0 8px;font-size:15px;line-height:1.45}
@@ -617,16 +571,16 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   .dp-card .chan{font-size:12.5px;margin:0 0 6px}
   .dp-card p.dim{opacity:.4}
   .dp-hint{margin:10px 0 0;font-size:14px;color:var(--cream)}
-  @media (max-width:1000px){ .cor .cm{font-size:18px} .cor .cs{font-size:14px} }
+  @media (max-width:1000px){ .layer .cm{font-size:18px} .layer .cs{font-size:14px} }
   @media (max-width:700px){
-    .cor .cm{font-size:27px}
-    .cor .cs{display:none}
-    .cor .cs.ckeep{display:inline;font-size:22px}
+    .layer .cm{font-size:27px}
+    .layer .cs{display:none}
+    .layer .cs.ckeep{display:inline;font-size:22px}
     .cor .ch1{transform:translate(-44px,92px)}
     .dp-clock{font-size:24px;min-width:0;width:100%}
     .dp-tc{margin-left:0}
     .dp-ev em{font-size:12.5px}
-    .dp-radio{min-height:19em}
+    .dp-radio{min-height:11em}
   }
 
   /* ---- Tablet ---- */
@@ -636,10 +590,8 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     .sys-d{max-width:640px;margin:0 auto}
     .wm-map figcaption{padding-left:0}
     .wm-places{margin-top:24px}
-    &[data-view="deep"]{grid-template-columns:180px minmax(0,1fr);grid-template-areas:"title title" "left stage" "left radio";grid-template-rows:none}
-    &[data-view="deep"] .wm-radio{border-left:0;padding-left:0;margin-top:32px;border-top:1px solid var(--rule);padding-top:20px}
-    &[data-view="deep"] .traffic{position:static}
-    &[data-view="deep"] .tr-log{height:14rem}
+    &[data-view="deep"]{grid-template-columns:180px minmax(0,1fr);grid-template-rows:none}
+    @media (min-width:701px){ &[data-view="first"]{grid-template-columns:180px minmax(0,1fr)} }
   }
 
   /* ---- Phone: one column, the radio a line pinned to the foot of the screen ---- */
@@ -655,15 +607,17 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     .wm-places{margin-top:16px}
     &[data-view="deep"]{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "left" "stage"}
     &[data-view="deep"] .wm-title{font-size:30px;margin-bottom:16px}
-    .wm-left{display:grid;grid-template-columns:112px minmax(0,1fr);column-gap:16px;align-items:start}
-    .loc-link{grid-row:1/span 3;width:112px}
-    .home{margin-top:0}
-    .place{margin-top:6px}
-    .ladder,.others{grid-column:1/-1}
-    .others{flex-direction:row;flex-wrap:wrap;gap:6px 20px;margin-top:14px}
+    .rail{position:static;padding:10px 12px}
+    .loc-link,.rail-lab{display:none}
+    .navl{flex-direction:row;flex-wrap:wrap;gap:2px 6px}
+    .navl a{border-left:0;border-bottom:2px solid transparent;padding:6px 6px}
+    .navl a.on{border-bottom-color:var(--gold)}
+    .navl>li:nth-child(2){display:contents}
+    .navl .nsub{display:none}
+    .scl{order:9;flex-basis:100%;display:flex;gap:2px 10px;margin:6px 0 0;padding:6px 0 0;border-left:0;border-top:1px solid var(--rule)}
+    .scl a{border-bottom:0}
     .keys{display:none}
     .wm-stage{margin-top:24px}
-    .hud{font-size:11px;padding:.4rem .5rem}
     .items{grid-template-columns:1fr 1fr}
     .wg-list button{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
     .wg-list .wg-w{grid-column:2;grid-row:1}
@@ -687,7 +641,6 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   }
 
   @media (prefers-reduced-motion:reduce){
-    .mk .pulse{display:none}
     .layer,.layer.on,.pod{transition:opacity .15s!important}
     .sysmap.zoom{transition:none}
   }
@@ -705,11 +658,11 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   // Steps of each place. The index is the step number used throughout (1 to 6); 0 is the first view.
   const STOPS = [
     null, // the system step is the first view now
-    { name: 'Leading Trojans', field: 'Field · L4, the leading Trojans · stylized', crumbs: ['Sun', 'L4'], focus: pc(360, 300), items: [
+    { name: 'Leading Trojans', field: 'L4, the leading Trojans · stylized', crumbs: ['Sun', 'L4'], focus: pc(360, 300), items: [
       { id: 'minerva', label: 'Minerva Station', at: pc(230, 380), kicker: 'USN anchor at L4', title: 'Minerva Station',
         html: '<p>A McKendree cylinder of carbon weave, small beside the Hercules cylinders: port, registry, seat of government and factory floor. Its Arachne spinnery weaves the filament that is building Hercules.</p>',
         facts: [['Type', 'McKendree cylinder'], ['Gravity', '0 at the axis to 1.2 gravity at the rim'], ['Governed by', 'The Directorate (USN)']],
-        wiki: ['minerva-station', 'Minerva Station'], zoom: [2, 'Zoom in on the corridor'] },
+        wiki: ['minerva-station', 'Minerva Station'], zoom: [2, 'Zoom in on the corridor'], ext: ['https://en.wikipedia.org/wiki/Jupiter_trojan', 'Jupiter L4 Trojans'] },
       { id: 'hercules', label: 'Hercules I', at: pc(362, 155), kicker: 'The Hercules yards · finished', title: 'Hercules I',
         html: '<p>The largest construction project in human history: habitat cylinders built from Trojan rock and Venusian carbon, each far bigger than Minerva. Hercules I is finished and clad. Minerva and the two cylinders sit at the corners of a triangle, about 50,000 km on a side.</p>',
         facts: [['Builder', 'Hercules Construction Authority'], ['From Minerva', 'about 50,000 km'], ['Entry', 'Waiting list · USN settlers first']],
@@ -718,14 +671,11 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
         html: '<p>The second cylinder, still bare lattice, the same distance from Minerva as from Hercules I. Ships bound for the yards cross the corridor to reach it.</p>',
         facts: [['From Minerva', 'about 50,000 km'], ['From Hercules I', 'about 50,000 km'], ['Status', 'active cladding runs']],
         wiki: ['hercules', 'Hercules'], zoom: [2, 'Zoom in on the corridor'] },
-      { id: 'achilles', label: 'Achilles', at: pc(120, 470), kicker: 'USN customs and parts', title: 'Achilles',
-        html: '<p>The USN’s customs complex and parts depot, where certified parts are sold at certified prices.</p>',
-        wiki: ['the-trojans', 'The Trojans'] },
       { id: 'hektor', label: 'Hektor', at: pc(682, 436), kicker: 'Titan Technate depot', title: 'Hektor',
         html: '<p>Where Titan’s nitrogen tankers deliver the air of L4. Minerva breathes nitrogen and oxygen shipped in through here.</p><p class="sci">624 Hektor is a real asteroid, the largest known Jupiter Trojan: a Trojan hero that ended up in the Greek camp.</p>',
         wiki: ['titan-technate', 'Titan Technate Collective'] },
     ]},
-    { name: 'The Corridor', field: 'Field · The corridor · to scale', crumbs: ['Sun', 'L4', 'Corridor'], focus: pc(160, 460), items: [
+    { name: 'The Corridor', field: 'The corridor · to scale', crumbs: ['Sun', 'L4', 'Corridor'], focus: pc(160, 460), items: [
       { id: 'stack', label: 'The holding stack', at: pc(250, 460), kicker: 'Minerva endcap · zero gravity', title: 'The holding stack',
         html: '<p>Ships queue off Minerva’s endcap for the locks, under strobing collar lights. On a bad day the stack backs up past the secondary collar, and a corporate hauler, dark on the public registry, can still cut straight to the front.</p>',
         facts: [['Cleared by', 'Minerva Traffic'], ['Weight', 'zero, on the docking axis']],
@@ -750,7 +700,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
         html: '<p>A settler transport, inbound from Luna City for Hercules I.</p>',
         wiki: ['hercules', 'Hercules'] },
     ]},
-    { name: 'Minerva', field: 'Field · Minerva, Axis to Rim · not to scale', crumbs: ['Sun', 'L4', 'Corridor', 'Minerva'], items: [
+    { name: 'Minerva', field: 'Minerva, Axis to Rim · not to scale', crumbs: ['Sun', 'L4', 'Corridor', 'Minerva'], items: [
       { id: 'axis', g: 0, label: 'The axis · 0 gravity', at: pc(400, 64), kicker: '0 gravity', title: 'The docking axis',
         html: '<p>Weightless. The holding stack, the Minerva locks and the endcap collars. Corridors run off the axis on radial arms, and radial elevators carry you down toward the rim.</p>',
         facts: [['Weight', 'zero']], wiki: ['spin-gravity', 'Spin gravity'] },
@@ -767,11 +717,11 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     // ---- Callisto branch (green v4). Card text is blue's red-checked set (/root/round4/blue.md), trimmed per the
     // coordinator: no Hell One structure, no pod-ride duration, no Patroclus sizes, and the yards are "Patroclus yards" (LEX-32).
     // Cards marked (green) are new, built from the same safe-texture list and run through red's five questions.
-    { name: 'Callisto', field: 'Field · Callisto and Hell One · stylized', items: [
+    { name: 'Callisto', field: 'Callisto and Hell One · stylized', items: [
       { id: 'moon', label: 'Callisto', at: pc(230, 450), kicker: 'Galilean moon · the Green Zone', title: 'Callisto from orbit',
         html: '<p>The quietest of Jupiter’s big moons, and the busiest sky. It sits outside the main radiation belts, so baseline people can live here, and its old, cold crust is the steadiest ground at Jupiter. Fuel comes up from it, scoop catch goes down to it, and workers on rotation pass through one logistics node overhead.</p>',
         facts: [['From Jupiter', '1.88 million km'], ['Surface dose', 'about 0.01 rem a day'], ['Surface gravity', 'about 1/8 gravity']],
-        wiki: ['callisto', 'Callisto'] },
+        wiki: ['callisto', 'Callisto'], ext: ['https://en.wikipedia.org/wiki/Callisto_(moon)', 'Callisto'] },
       { id: 'hellone', label: 'Hell One', at: pc(566, 290), kicker: 'Callisto Logistics Node One', title: 'Hell One',
         html: '<p>The workforce named it, and the name stuck. Hell One is the busiest port at Jupiter, always overbooked with refinery traffic, and the drop shuttles to Skuld City run from here.</p>',
         facts: [['Formal name', 'Callisto Logistics Node One'], ['Busiest with', 'refinery traffic and drop shuttles']],
@@ -787,11 +737,11 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
     ]},
     null, // the Skuld City cutaway is removed (ruling 24)
     // ---- L5 branch (green v4). Patroclus as a home: never a fortress or a refuge.
-    { name: 'Patroclus', field: 'Field · L5, Patroclus · stylized', items: [
+    { name: 'Patroclus', field: 'L5, Patroclus · stylized', items: [
       { id: 'pair', label: 'Patroclus', at: pc(320, 300), kicker: 'Jupiter L5 · the trailing Trojans', title: 'Patroclus',
         html: '<p>Two worlds orbiting each other, and a town in the calm between them. Patroclus and Menoetius are ice and frozen mud, lighter than water.</p><p class="sci">The pair is real: 617 Patroclus and Menoetius, a binary Trojan that NASA’s Lucy mission is set to visit.</p>',
         facts: [['Made of', 'ice and frozen mud'], ['Best departure point for', 'Saturn and the outer system']],
-        wiki: ['the-trojans', 'The Trojans'] },
+        wiki: ['the-trojans', 'The Trojans'], ext: ['https://en.wikipedia.org/wiki/617_Patroclus', '617 Patroclus'] },
       { id: 'hub', label: 'The Hub', at: pc(436, 266), kicker: 'The calm between the lobes', title: 'The Hub', // (green)
         html: '<p>The hub of the Capa at Jupiter sits between the two lobes: docks, an administrative block and a chartered terminal. The USN keeps a nominal presence. The Capa run it.</p>',
         wiki: ['capa', 'The Capa'] },
@@ -811,15 +761,14 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   ];
   STOPS[3].items.forEach((it) => { it.g = it.g || 0; });
 
+  // One sentence for each drawn thing, shown under the drawing on hover and on selection (README).
+  const LINES = {"1": {"minerva": "A McKendree cylinder of carbon weave at L4: port, registry, seat of government and factory floor.", "hercules": "The finished, clad cylinder of the Hercules yards, about 50,000 km from Minerva.", "twin": "The second Hercules cylinder, still bare lattice, about 50,000 km from both Minerva and Hercules I.", "hektor": "The Titan Technate depot, where nitrogen tankers deliver the air of L4."}, "2": {"stack": "Ships queue off Minerva’s endcap for the locks, weightless on the docking axis.", "burn": "One hard burn at the marker, 90 seconds at 1.2 gravity, then a coast of about 14 hours.", "hercules": "The finished cylinder, plated in rock mined from the Trojan swarm.", "twin": "Bare composite weave open to vacuum, with cladding runs under way.", "convoy": "Raw carbon from the cloud platforms of Venus, on a slow Hohmann transfer.", "cc": "A settler transport, inbound from Luna City for Hercules I."}, "4": {"moon": "The quietest of Jupiter’s big moons, outside the main radiation belts, at about 1/8 gravity.", "hellone": "Callisto Logistics Node One, the busiest port at Jupiter.", "scoops": "Capa crews dive into Jupiter’s upper atmosphere and bring their catch to Callisto.", "skuld": "A bright ring turning high on the inner wall of a ninety-kilometer crater, at 0.8 gravity."}, "6": {"pair": "Two worlds of ice and frozen mud orbiting each other, with a town in the calm between them.", "hub": "The hub of the Capa at Jupiter: docks, an administrative block and a chartered terminal.", "clusters": "Capa homes built into the rock: melted-ice habitats and fused-rubble warrens.", "yards": "Independent repair yards that keep the aging Belt fleet flying.", "fleets": "Religious breakaway communities and wandering fleets, often neutral ground between the USN and the Capa.", "wilds": "Beyond L5, where the lanes and the law run out."}};
+  Object.keys(LINES).forEach((n) => STOPS[n].items.forEach((it) => { it.line = LINES[n][it.id] || ''; }));
+
   // Deterministic scatter for the craters and clusters. The star fields are removed (cleanup pass).
   const rng = (seed) => { let s = seed; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; };
   const NS = 'http://www.w3.org/2000/svg';
   const dot = (g, x, y, r, cls = 'rock') => { const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', r.toFixed(2)); c.setAttribute('class', cls); g.appendChild(c); };
-  { const g = document.getElementById('craters'), r = rng(4711);
-    for (let i = 0; i < 90; i++) { const a = r() * Math.PI * 2, d = Math.sqrt(r()) * 186, x = 290 + d * Math.cos(a), y = 380 + d * Math.sin(a); if (y < 505) dot(g, x, y, .8 + r() * r() * 7, 'crater'); } }
-  { const g = document.getElementById('clusters');
-    [[160, 140], [220, 460], [600, 470], [690, 150], [560, 120]].forEach(([x, y]) => { dot(g, x, y, 7, 'crock'); [[-9, -4], [8, 3], [2, -9], [-4, 8]].forEach(([dx, dy]) => dot(g, x + dx, y + dy, 1.4, 'clight')); }); }
-
   // ---- Places, steps and addresses ----
   const PLACES = {
     minerva: { name: 'Minerva Station', sub: 'and the Hercules yards, at L4', steps: [1, 2, 3], ring: [490.5, 370] },
@@ -835,7 +784,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 
   const root = document.getElementById('wm');
   const sysmap = document.getElementById('sysmap');
-  const itemsEl = document.getElementById('items'), card = document.getElementById('card'), hots = document.getElementById('hots');
+  const itemsEl = document.getElementById('items'), card = document.getElementById('card');
   const drawing = document.getElementById('drawing'); const field = document.getElementById('field');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   const layerOf = (n) => document.querySelector(`.wm .layer[data-layer="${n}"]`);
@@ -865,53 +814,99 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   const resetMap = () => { sysmap.classList.remove('zoom'); sysmap.style.transform = ''; };
 
   // ---- The deep view: the left column ----
+  // The locator turns with the view: the current place takes the centre right, looking back at the Sun, and
+  // the other bodies swing round it. One eased turn; under reduced motion or with motion off it simply moves.
+  const LV = { minerva: { sx: 46, sy: 58, R: 76, rot: 60, sun: -1 }, callisto: { sx: 40, sy: 95, R: 78, rot: 0, sun: 0 }, patroclus: { sx: 46, sy: 132, R: 76, rot: -60, sun: 1 } };
+  LV.home = LV.callisto; // on the first view the locator faces Jupiter with nothing picked out
+  const lc = (id) => document.getElementById(id);
+  let lvNow = null, lvRaf = 0;
+  function lvDraw(s, place, labels) {
+    const pt = (deg) => { const a = (deg + s.rot) * Math.PI / 180; return [s.sx + s.R * Math.cos(a), s.sy + s.R * Math.sin(a)]; };
+    const M = pt(-60), J = pt(0), P = pt(60), f = (p) => p[0].toFixed(1) + ' ' + p[1].toFixed(1), S = [s.sx, s.sy];
+    lc('lc-arc').setAttribute('d', `M${f(M)}A${s.R} ${s.R} 0 0 1 ${f(P)}`);
+    lc('lc-tri').setAttribute('d', `M${f(S)}L${f(J)}M${f(S)}L${f(M)}M${f(S)}L${f(P)}M${f(J)}L${f(M)}M${f(J)}L${f(P)}`);
+    const at = (el, p) => { el.setAttribute('cx', p[0].toFixed(1)); el.setAttribute('cy', p[1].toFixed(1)); };
+    at(lc('lc-sun'), S); lc('lc-jup').setAttribute('transform', `translate(${f(J)})`); at(lc('lc-minerva'), M); at(lc('lc-patroclus'), P); at(lc('lc-callisto'), [J[0] + 14, J[1]]);
+    if (!labels) return;
+    const txt = (el, x, y, anchor) => { el.setAttribute('x', x.toFixed(1)); el.setAttribute('y', y.toFixed(1)); el.setAttribute('text-anchor', anchor || 'start'); [...el.children].forEach((t) => t.setAttribute('x', x.toFixed(1))); };
+    const body = (el, p) => { // a label sits to the right of a body on the Sun's far side, otherwise under or over it
+      if (s.sun === 0) txt(el, p[0] - 12, p[1] < s.sy ? p[1] - 12 : p[1] + 4, 'end'); // facing Jupiter: outside the triangle, left of the body
+      else if (p[0] - s.sx > s.R * 0.3) txt(el, p[0] + 11, Math.max(12, Math.min(172, p[1] - 3)));
+      else txt(el, Math.max(4, p[0] - 8), p[1] < s.sy ? p[1] - 31 : p[1] + 19);
+    };
+    body(lc('lt-minerva'), M); body(lc('lt-patroclus'), P); txt(lc('lt-jup'), J[0] + 22, J[1] - 4);
+    if (s.sun === 0) txt(lc('lt-sun'), s.sx - 10, s.sy + 4, 'end'); else txt(lc('lt-sun'), s.sx, s.sy + (s.sun < 0 ? -12 : 22), 'middle');
+    txt(lc('lt-au'), s.sx + s.R * 0.32, s.sy + (s.sun > 0 ? 13 : -6));
+    ['minerva', 'callisto', 'patroclus'].forEach((k) => { lc('lc-' + k).classList.toggle('on', k === place); lc('lt-' + k).classList.toggle('on', k === place); });
+  }
+  function swing(place) {
+    const to = LV[place]; cancelAnimationFrame(lvRaf);
+    if (!lvNow || calm() || lvNow.place === place) { lvNow = { ...to, place }; lvDraw(lvNow, place, true); lc('lc-lab').classList.remove('swing'); return; }
+    const from = { ...lvNow }, t0 = performance.now(), D = 900;
+    lc('lc-lab').classList.add('swing');
+    const step = (now) => {
+      const u = Math.min(1, (now - t0) / D), e = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2, mix = (k) => from[k] + (to[k] - from[k]) * e;
+      lvNow = { sx: mix('sx'), sy: mix('sy'), R: mix('R'), rot: mix('rot'), sun: to.sun, place };
+      lvDraw(lvNow, place, u === 1);
+      if (u < 1) lvRaf = requestAnimationFrame(step); else lc('lc-lab').classList.remove('swing');
+    };
+    lvRaf = requestAnimationFrame(step);
+  }
+  const TITLE = { 1: 'Minerva Station · L4 Trojans', 2: 'Minerva Station · the corridor', 3: 'Minerva Station · axis to rim', 4: 'Callisto', 6: 'Patroclus' };
+  function renderHome() {
+    swing('home');
+    document.querySelectorAll('#navl a').forEach((a) => { a.classList.toggle('on', a.dataset.nav === '0'); a.removeAttribute('aria-current'); });
+  }
   function renderLeft() {
     const p = PLACE_OF[stop], P = PLACES[p];
     document.getElementById('placename').textContent = P.name;
-    document.getElementById('placesub').textContent = P.sub;
-    document.getElementById('locring').setAttribute('transform', `translate(${P.ring[0]} ${P.ring[1]})`);
-    document.getElementById('ladder').innerHTML = P.steps.map((n) =>
-      `<li><a href="#${HASH[n]}"${n === stop ? ' aria-current="step"' : ''}><b>${RAIL[n][1]}</b><span>${RAIL[n][0]}</span></a></li>`).join('');
-    document.getElementById('others').innerHTML = Object.keys(PLACES).filter((k) => k !== p).map((k) => `<a href="#${HASH[PLACES[k].steps[0]]}">${PLACES[k].name}</a>`).join('');
+    document.getElementById('stagetitle').textContent = TITLE[stop];
+    swing(p);
+    document.querySelectorAll('#navl a').forEach((a) => {
+      const on = a.dataset.step ? +a.dataset.step === stop : a.dataset.nav === p;
+      a.classList.toggle('on', on);
+      if (a.dataset.step) { if (on) a.setAttribute('aria-current', 'step'); else a.removeAttribute('aria-current'); }
+    });
   }
 
   // One canon figure per place where the book has one; the rest stay bare (no numbering, no filler).
-  const FACT = { 'The turntable ring': '0.8 gravity', 'The Registry': 'in person', 'Skuld City': '90 km', 'Callisto': '1/8 gravity' };
+  const FACT = { 'The turntable ring': '0.8 gravity', 'The Registry': 'in person' };
   function renderItems() {
     const s = STOPS[stop];
-    itemsEl.innerHTML = ''; hots.innerHTML = '';
+    itemsEl.innerHTML = '';
     if (stop === 3) return; // Minerva's tiers are the stack itself
     s.items.forEach((it, i) => {
       const li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button'; b.innerHTML = `<span class="l">${it.label}</span>${FACT[it.label] ? `<span class="f">${FACT[it.label]}</span>` : ''}`;
       b.setAttribute('aria-pressed', i === sel); b.onclick = () => select(i); li.appendChild(b); itemsEl.appendChild(li);
-      const h = document.createElement('button');
-      h.type = 'button'; h.className = 'hot'; h.tabIndex = -1; h.setAttribute('aria-hidden', 'true');
-      h.style.left = it.at[0] + '%'; h.style.top = it.at[1] + '%'; h.setAttribute('aria-pressed', i === sel);
-      h.onclick = () => select(i); hots.appendChild(h);
-      // Hover lights the pair (the place's mark and its row) and names it in the drawing's header line, whose
-      // space is already reserved. Colour only: nothing moves and no label lands on the art.
-      const on = () => { h.classList.add('hov'); b.classList.add('hov'); field.textContent = it.label; field.classList.add('hov'); };
-      const off = () => { h.classList.remove('hov'); b.classList.remove('hov'); field.textContent = s.field; field.classList.remove('hov'); };
-      [h, b].forEach((el) => { el.addEventListener('mouseenter', on); el.addEventListener('mouseleave', off); });
+      // Hover and focus on a row name the place in the drawing's header line. Colour only: nothing moves.
+      const on = () => { b.classList.add('hov'); note(it); };
+      const off = () => { b.classList.remove('hov'); note(s.items[sel]); };
+      b.addEventListener('mouseenter', on); b.addEventListener('mouseleave', off);
       b.addEventListener('focus', on); b.addEventListener('blur', off);
     });
     field.textContent = s.field; field.classList.remove('hov');
   }
 
+  const pnote = document.getElementById('pnote');
+  const note = (it) => { pnote.firstChild.textContent = it ? it.title : ''; pnote.lastChild.textContent = it ? it.line || '' : ''; };
   let select = function (i) {
-    sel = i; const it = STOPS[stop].items[i];
+    sel = i; const it = STOPS[stop].items[i]; note(it);
     [...itemsEl.querySelectorAll('button')].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    [...hots.children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    document.querySelectorAll('.wm .layer .chit').forEach((g) => g.classList.toggle('sel', !!g.closest(`[data-layer="${stop}"]`) && g.dataset.item === it.id));
     const facts = it.facts ? `<dl class="facts">${it.facts.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : '';
     const zoom = it.zoom && HASH[it.zoom[0]] ? `<a class="btn" href="#${HASH[it.zoom[0]]}">${it.zoom[1]}</a>` : '';
-    card.innerHTML = `<p class="kicker">${it.kicker}</p><h2>${it.title}</h2>${it.html}${facts}<div class="actions">${zoom}<a class="wiki" href="${WIKI}${it.wiki[0]}/">Encyclopedia: ${it.wiki[1]}</a></div>`;
+    card.innerHTML = `<p class="kicker">${it.kicker}</p><h2>${it.title}</h2>${it.html}${facts}<div class="actions">${zoom}<a class="wiki" href="${WIKI}${it.wiki[0]}/">Encyclopedia: ${it.wiki[1]}</a>${it.ext ? `<a class="wiki ext" href="${it.ext[0]}" target="_blank" rel="noopener">Wikipedia: ${it.ext[1]} ↗<small>Leaves this site, opens in a new tab</small></a>` : ''}</div>`;
   };
 
-  // On the corridor step the drawing itself is the pointer target: a named thing opens its card.
-  layerOf(2).addEventListener('click', (e) => {
-    const g = e.target.closest('[data-item]'); if (!g || stop !== 2) return;
-    const i = STOPS[2].items.findIndex((it) => it.id === g.dataset.item); if (i >= 0) select(i);
+  // The drawn things and their labels are the pointer targets: a named thing opens its card. There are no
+  // hotspot rings; the list under the drawing is the keyboard's way in.
+  const itemAt = (e) => { const g = e.target.closest && e.target.closest('[data-item]'); return g && STOPS[stop] ? STOPS[stop].items.find((it) => it.id === g.dataset.item) : null; };
+  document.getElementById('canvas').addEventListener('mouseover', (e) => { const it = itemAt(e); if (it) note(it); });
+  document.getElementById('canvas').addEventListener('mouseout', (e) => { if (itemAt(e) && STOPS[stop]) note(STOPS[stop].items[sel]); });
+  document.getElementById('canvas').addEventListener('click', (e) => {
+    const g = e.target.closest('[data-item]'); if (!g || !STOPS[stop]) return;
+    const i = STOPS[stop].items.findIndex((it) => it.id === g.dataset.item); if (i >= 0) select(i);
   });
 
   // Between the steps of one place the drawing still dives in or pulls back, as it did live.
@@ -937,20 +932,21 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 
   // ---- Routing: every place and step has its own address; Back, Esc and the locator go home ----
   let lastPlace = null;
+  const radioEl = root.querySelector('.wm-radio'), stageFoot = root.querySelector('.stagefoot');
   function show(n, item) {
     if (!(n in HASH)) n = 0;
     const from = stop;
     if (n === from && item === undefined) return;
     stop = n; sel = 0;
     if (n === 0) {
-      root.dataset.view = 'first'; root.dataset.stop = 0;
-      resetMap();
+      root.dataset.view = 'first'; root.dataset.stop = 0; root.appendChild(radioEl);
+      resetMap(); renderHome();
       sync();
       if (lastPlace) { const a = document.querySelector(`.wm-places a[data-place="${lastPlace}"]`); if (a && document.activeElement !== a) a.focus({ preventScroll: true }); }
       return;
     }
     const entering = from === 0 || PLACE_OF[from] !== PLACE_OF[n];
-    root.dataset.view = 'deep'; root.dataset.stop = n;
+    root.dataset.view = 'deep'; root.dataset.stop = n; stageFoot.before(radioEl);
     swapLayer(entering ? null : from, n);
     renderLeft(); renderItems();
     select(Math.min(item || 0, STOPS[n].items.length - 1));
@@ -1269,6 +1265,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   function put(li, slide) { // add a call at the foot of the window; older calls slide up, the oldest fades out
     const kids = [...log.children], before = kids.map((k) => k.getBoundingClientRect().top);
     log.appendChild(li);
+    log.classList.toggle('full', [...log.children].reduce((h, k) => h + k.offsetHeight, 0) > log.clientHeight + 1);
     const top = log.getBoundingClientRect().top;
     if (slide) {
       kids.forEach((k, i) => { const d = before[i] - k.getBoundingClientRect().top; if (d) { k.style.transition = 'none'; k.style.transform = `translateY(${d}px)`; } });
@@ -1325,7 +1322,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   // platinum-group metals sell by the kilo. Rare earths stay dear: they are scattered thin through rock.
   // Rarity marks follow price tiers, a nod to the diamond marks of space games.
   const TICK = {
-    5: { name: 'Skuld City exchange', unit: 'He-3 against the standard · metals in shu per kg · ◆ scarcity', note: 'Helium-3 is cheapest at the wellhead, and every scoop run finished or called off moves it. Earth’s precious metals sank to its core; the Belt’s metal asteroids are broken cores, so out here platinum and iridium sell by the kilo. Rare earths are scattered thin through rock and stay dear.',
+    5: { name: 'Skuld City exchange', unit: 'He-3 against the standard · metals in shu\u00a0per\u00a0kg · ◆\u00a0scarcity', note: 'Helium-3 is cheapest at the wellhead, and every scoop run finished or called off moves it. Earth’s precious metals sank to its core; the Belt’s metal asteroids are broken cores, so out here platinum and iridium sell by the kilo. Rare earths are scattered thin through rock and stay dear.',
       rows: [['He-3', 'spot, Hell One dock', 0.91, 3], ['He-3', 'delivered Minerva', 0.97, 3], ['He-3', 'delivered Luna City', 1.06, 3], ['He-3', 'next-cycle contract', 0.93, 3],
         ['D', 'deuterium, per kg', 305.6, 1], ['RUNS', 'finished / called off', '14 / 3', 0], ['FRT', 'freight to Luna, per tonne', 976, 0],
         ['Fe', 'iron', 0.16, 2], ['Ni', 'nickel', 2.48, 2], ['Co', 'cobalt', 9.92, 2], ['W', 'tungsten', 14.64, 2], ['Ag', 'silver', 72.8, 1], ['Nd', 'neodymium', 33.6, 1],
@@ -1394,14 +1391,15 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   // ---- The radio's band follows the place and step; in the first view it plays Minerva Traffic, or the band
   // of the place under the pointer or focus ----
   const BAND = { 1: 'Minerva Traffic', 2: 'Minerva Traffic', 3: 'Minerva Civilian Control', 4: 'Hell One port', 6: 'Patroclus Terminal' };
+  // where each band is heard from; the Geneva figure is canon, the other two restate the place
+  const LAG = { 1: '41 light-minutes from Geneva', 2: '41 light-minutes from Geneva', 3: '41 light-minutes from Geneva', 4: 'Callisto, 1.88 million km from Jupiter', 6: 'L5, the trailing Trojans' };
   let band = 0;
   function tune() {
     const b = stop === 0 ? hoverBand : stop;
     if (b === band) return;
     const prev = band; band = b;
     document.querySelectorAll('.wm [data-band]').forEach((el) => { el.textContent = BAND[b]; });
-    // the canon figure is Geneva to Minerva; on other bands the line keeps its space so nothing moves
-    document.getElementById('trlag').classList.toggle('off', b > 3);
+    document.getElementById('trlag').textContent = LAG[b];
     call(prev === 0 || !onScreen); // the first call on a page load is already on the log
     schedule();
   }
@@ -1428,7 +1426,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
   // Start: the address decides the view. ?item=2 picks a place in the step; ?calls=6 fills the log (screenshots).
   const q = new URLSearchParams(location.search);
   const n0 = parse();
-  if (n0) { stop = -1; show(n0, +q.get('item') || 0); } else sync();
+  if (n0) { stop = -1; show(n0, +q.get('item') || 0); } else { renderHome(); sync(); }
   for (let i = 0; i < (+q.get('calls') || 0); i++) call(true);
 })();
 </script>
