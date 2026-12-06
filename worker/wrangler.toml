@@ -1,0 +1,11 @@
+# Cloudflare Worker that adds Markdown content negotiation in front of
+# GitHub Pages. Free plan: 100,000 requests a day. See worker/README.md.
+name = "books-markdown-negotiation"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "books.criticalhits.net/*", zone_name = "criticalhits.net" },
+]
