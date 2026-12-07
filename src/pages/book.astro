@@ -68,7 +68,7 @@ const jsonLd = [bookSchema(Astro.site!, new URL(coverImg.src, Astro.site).href),
   .grid { display: grid; gap: 2.5rem; }
   @media (min-width: 820px) { .grid { grid-template-columns: 340px minmax(0, 1fr); gap: 4rem; align-items: start; } }
   .side { max-width: 300px; width: 100%; margin-inline: auto; }
-  @media (min-width: 820px) { .side { max-width: none; position: sticky; top: 6rem; } }
+  @media (min-width: 820px) { .side { max-width: none; position: sticky; top: calc(1rem + var(--hdr, 0px)); transition: top 0.22s ease; } }
   .facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.3rem 1rem; margin: 1.5rem 0; font-size: 16px; }
   .facts dt { color: var(--muted); }
   .facts dd { margin: 0; }

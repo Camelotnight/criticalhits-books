@@ -392,7 +392,7 @@ const SENTENCE = 'Minerva Station sits sixty degrees ahead of Jupiter on its orb
 
   /* ---- The locator, the place and its ladder ---- */
   /* the rail: a strip locator and one list of views, with Minerva's three scales tucked under it */
-  .rail{border:1px solid var(--rule);padding:14px;position:sticky;top:16px}
+  .rail{border:1px solid var(--rule);padding:14px;position:sticky;top:calc(16px + var(--hdr,0px));transition:top .22s ease}
   .rail-lab{margin:0 0 6px;font-size:13px;color:var(--cream)}
   .loc-link{display:block;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
   .loc{display:block;width:100%;height:auto;border:1px solid var(--rule)}

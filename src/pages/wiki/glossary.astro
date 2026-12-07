@@ -137,7 +137,7 @@ const startHere = TERMS.filter((t) => t.start).sort((a, b) => a.start! - b.start
     border-bottom: 1px solid var(--line);
   }
   .controls[hidden] { display: none; }
-  @media (min-width: 720px) { .controls { position: sticky; top: 3.9rem; z-index: 2; } }
+  @media (min-width: 720px) { .controls { position: sticky; top: var(--hdr, 0px); transition: top 0.22s ease; z-index: 2; } }
   .field { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.85rem; color: var(--muted); }
   .field.grow { flex: 1 1 14rem; }
   select, input {

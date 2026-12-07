@@ -133,6 +133,26 @@ const isCurrent = (href: string) => {
           // The same goes for the Explore menu in the wide bar.
           document.addEventListener('click', (e) => { document.querySelectorAll('.menu[open], .explore[open]').forEach((m) => { if (!m.contains(e.target)) m.open = false; }); });
           document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; document.querySelectorAll('.menu[open], .explore[open]').forEach((m) => { m.open = false; m.querySelector('summary').focus(); }); });
+          // The masthead hides while the page is scrolled down and returns on a scroll up. --hdr tells
+          // anything pinned under it how much room it is taking.
+          (() => {
+            const h = document.querySelector('.site-header'), root = document.documentElement;
+            let last = scrollY, up = 0, queued = false;
+            const set = (away) => { h.classList.toggle('away', away); root.style.setProperty('--hdr', (away ? 0 : h.offsetHeight) + 'px'); };
+            const busy = () => h.querySelector('details[open]') || h.contains(document.activeElement);
+            const run = () => {
+              queued = false;
+              const y = Math.max(scrollY, 0), d = y - last; last = y;
+              h.classList.toggle('pinned', y > 4);
+              if (y <= h.offsetHeight) { up = 0; set(false); }
+              else if (d > 0) { up = 0; if (!busy()) set(true); }
+              else if (d < 0) { up -= d; if (up > 24) set(false); }
+            };
+            addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+            addEventListener('resize', run);
+            h.addEventListener('focusin', () => set(false));
+            run();
+          })();
         </script>
       </div>
     </header>
@@ -166,6 +186,13 @@ const isCurrent = (href: string) => {
     font-weight: 600;
   }
   .skip:focus { left: 8px; top: 8px; }
+
+  /* The masthead leaves as the page is read downward and comes back on any scroll upward, so the
+     way out of a long page is always one flick away. Without scripting it stays in the page as before. */
+  :global(html.js) .site-header { position: sticky; top: 0; z-index: 25; background: var(--void); transition: transform 0.22s ease; }
+  :global(html.js) .site-header.pinned { box-shadow: 0 1px 0 var(--rule), 0 10px 24px rgba(0, 0, 0, 0.4); }
+  :global(html.js) .site-header.away { transform: translateY(-100%); box-shadow: none; }
+  @media (prefers-reduced-motion: reduce) { :global(html.js) .site-header { transition: none; } }
 
   /* Masthead: the author's name set as the cover sets it */
   .bar {

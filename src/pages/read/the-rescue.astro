@@ -471,7 +471,7 @@ const words = PARAS.join(' ').replace(/<[^>]+>/g, '').split(/\s+/).length;
   .log,.legend{display:none}
 }
 @media (prefers-reduced-motion:reduce){.mk,.bee,.hullp,.wo,#hudsvg.off,#lane-in,#lane-out,#chevrons,#dual,.node,#traces,#reachship,#plume{transition:none!important}}
-/* site header is sticky from 720px: keep the display below it */
-@media (min-width:960px){.read .side{top:88px;max-height:calc(100vh - 96px)}}
-@media (min-width:720px) and (max-width:959px){.read .hud2{top:72px}}
+/* the site header comes and goes with the scroll: the display sits below it while it is showing */
+@media (min-width:960px){.read .side{top:calc(16px + var(--hdr,0px));max-height:calc(100vh - 24px - var(--hdr,0px));transition:top .22s ease}}
+@media (max-width:959px){.read .hud2{top:var(--hdr,0px);transition:top .22s ease}}
 </style>
